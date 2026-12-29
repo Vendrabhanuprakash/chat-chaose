@@ -1,19 +1,22 @@
-# Store Description — INBOX: Choose Your Chaos
+# Store listing — INBOX: Choose Your Chaos
 
-## Short Tagline
-One life, many choices. Begin in a village and discover where your story leads.
+## Short description
+One life, many choices. Grow up in a village, reconnect with old friends, and choose what happens next.
 
-## Full Description
-**INBOX: Choose Your Chaos** features an original village life campaign and 56 standalone texting scenarios across 12 genres: Workplace Comedy, Relationship Drama, Stranger Texts, Funny Misunderstandings, School & College, Friendship & Betrayal, Family Conversations, Mystery Investigations, Awkward Social, Celebrity Encounters, Group Chat Chaos, and Unexpected Secrets.
+## Full description
+Choose Mia, Leo, Asha or Arjun and explore a complete village-years season from childhood to age 16. Make friends, handle difficult school choices, help your family, face a storm, and discover how small decisions affect the people you meet again. Six possible outcomes reveal different opportunities and relationships.
 
-Accidentally roast your boss in a 14-person channel. Save your roommate from a purple ceiling-foam explosion. Keep an indie pop star's unreleased demo secret. Catch contradictions hidden inside evidence cards, jump between private DMs and frantic group chats, drop reaction stickers, and answer fictional incoming calls.
+Explore 56 additional standalone chat adventures, including comedy, mystery, relationships and interactive evidence puzzles. Across the game there are 57 authored stories, 196 discoverable endings and 19 illustrated recurring characters. Replay earlier decisions, collect endings, and save progress automatically.
 
-With 19 illustrated fictional characters, persistent memory callbacks, playable voice notes, unlockable story collections, smart recommendations, and instant checkpoint rewinds, every replay unlocks a fresh twist.
+The village campaign is the first life season. Later town, career and family seasons are not included in this release. Language: English. All characters and events are fictional.
 
-### Highlights
-- 53 distinct scenarios across all 12 categories (33 stored as modular JSON files)
-- 179 discoverable endings (Common, Rare, Secret & Chaos)
-- 11 illustrated adult characters + stickers, voice notes, photo attachments, calls, and evidence cards
-- Unlockable Story Collections, 17 achievements, daily challenges, and personalized story recommendations
-- Separate sound, ambient music, and vibration controls, plus 5 light & dark themes
-- No login, no waiting timers, and zero ads interrupting active conversations
+## How to play
+Tap or click a story. Read the messages and select a reply or action to change the outcome. Some mysteries contain evidence and ordering puzzles. Use the checkpoint button to revisit a decision. Your progress is saved on your device. Optional ads may appear between completed stories or offer hints when supported by the host; they never interrupt an active conversation.
+
+## Release metadata
+- Engine: React / TypeScript (custom HTML5)
+- Genre: Story / interactive fiction; select the closest available category
+- Language: English
+- Orientation: portrait and landscape only if the selected QA build passes both
+- Devices: desktop and mobile browsers, subject to Playgama QA; only declare tested devices
+- No in-game purchases or external account required.

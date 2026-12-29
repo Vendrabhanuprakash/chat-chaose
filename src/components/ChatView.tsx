@@ -621,7 +621,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
     <div className={`life-chat flex flex-col h-full bg-[var(--chat-bg)] ${isVillage?'life-village-chat':''}`} data-chapter={isVillage?villageChapter:undefined}>
       {/* Compact Messaging Header */}
       <header className="life-chat-header safe-top shrink-0 px-3 sm:px-5 bg-[var(--bg-surface)] border-b border-[var(--border-hairline)] flex items-center justify-between gap-2 z-20">
-        <div className="flex items-center gap-2.5 min-w-0">
+        <div className="life-chat-title flex items-center gap-2.5 min-w-0">
           <button
             type="button"
             onClick={onBack}
@@ -646,7 +646,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
               {typingChar
                 ? `${typingChar.name} is typing...`
                 : episode.isGroup
-                ? `${episode.participants.length} fictional members`
+                ? `${episode.participants.length} people`
                 : primaryChar.name}
             </p>
           </div>

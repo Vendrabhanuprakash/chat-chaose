@@ -20,7 +20,7 @@ export function LifeHero({progress,onOpen,compact=false}:{progress?:EpisodeProgr
     <div className="life-hero-shade"/>
     <div className="life-hero-content">
       <div className="life-hero-meta"><BookOpen size={15}/> Life story · Village years</div>
-      <h1>Where it all<br/>began.</h1>
+      <h1>Where it all{' '}<br/>began.</h1>
       <p>Every small choice shapes the life you will live.</p>
       <div className="life-hero-detail">{started&&!progress?.isFinished?'Chapter '+chapter+' of 4 · '+VILLAGE_CHAPTERS[chapter-1]:'Age 11–16 · Four connected chapters'}</div>
       <button className="life-main-action" type="button" onClick={()=>onOpen(VILLAGE_EPISODE)}>{label}<ArrowRight size={18}/></button>

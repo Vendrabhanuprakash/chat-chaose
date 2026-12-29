@@ -22,7 +22,7 @@ Choose Mia, Leo, Asha or Arjun and grow up in a fictional village with a cultura
 
 - `npm run dev` — start Vite development server.
 - `npm run build` — build production bundle into `dist/` (with `index.html` at root).
-- `npx tsx scripts/validate-stories.ts` — validate all 55 scenarios across all 12 categories.
+- `npx tsx scripts/validate-stories.ts` — validate all 57 scenarios across all 12 categories.
 - `npx tsx scripts/test-engine.ts` — run automated engine, storage, recommendation, and reachability tests.
 
 ## Adding New JSON Scenarios
@@ -31,7 +31,7 @@ Append a scenario object to any JSON file under `src/data/scenarios/` (or add a 
 
 ## Playgama Packaging
 
-An upload-ready archive is packaged at `inbox-choose-your-chaos-playgama.zip` (`index.html` at the archive root). Rebuild with `npm run build` and zip the contents of `dist/`.
+Use the newest successful GitHub Actions web-build artifact. Rebuild with `npm run build` and zip the contents of `dist/` so `index.html` is at the archive root. Do not upload historical ZIP exports.
 
 ## Investigation update
 

@@ -77,7 +77,7 @@ export const VILLAGE_EPISODE: Episode = {
   {id:'v29',speaker:'v_yusuf',text:'I understand. Thank you for being here today.',next:'v30'},
   {id:'v30',speaker:'system',type:'system',text:'Chapter 3 · The great storm · Age 15',sfx:'suspense',next:'v31'},
   {id:'v31',speaker:'v_ramesh',text:'The river is high. School is closed today. Stay away from flooded roads and wait in the house with your mother.',next:'v32'},
-  {id:'v32',speaker:'v_meera',text:'our neighbour Savitri called. She is worried about her mother, but the village volunteers are already on their way. We will help from here, safely.',checkpointLabel:'When the rain came',choices:[
+  {id:'v32',speaker:'v_meera',text:'Our neighbour Savitri called. She is worried about her mother, but the village volunteers are already on their way. We will help from here, safely.',checkpointLabel:'When the rain came',choices:[
    {id:'v_safehelp',text:'Help Mom organize food and dry clothes for the volunteer team.',next:'v33',tone:'kind',setFlags:['v_community'],relationships:[{characterId:'v_savitri',stat:'trust',delta:10}]},
    {id:'v_listen',text:'Stay home and check on friends with Mom’s help.',next:'v34',tone:'calm',relationships:[{characterId:'v_tara',stat:'trust',delta:8}]},
    {id:'v_study',text:'Make up missed schoolwork while the adults handle the emergency.',next:'v35',tone:'honest',setFlags:['v_study'],relationships:[{characterId:'v_lakshmi',stat:'respect',delta:5}]}
