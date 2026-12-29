@@ -115,6 +115,7 @@ export function clearSave(
 ): SaveData {
   try {
     window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem(LEGACY_STORAGE_KEY);
   } catch {
     // ignore
   }

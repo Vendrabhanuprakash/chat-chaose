@@ -10,6 +10,8 @@ import {
   appendUniqueFlags,
   applyRelationshipDeltas,
   createCheckpoint,
+  collectCaseClues,
+  buildHistoryEntry,
   createInitialEpisodeProgress,
   evaluateCondition,
   getAvailableChoices,
@@ -19,7 +21,7 @@ import {
   rewindToCheckpoint,
 } from '../src/engine/engine';
 import { haptics } from '../src/engine/haptics';
-import { createDefaultSave, loadSave, persistSave } from '../src/engine/storage';
+import { createDefaultSave, loadSave, persistSave, clearSave } from '../src/engine/storage';
 import { validateAllEpisodes } from '../src/engine/validator';
 
 let passed = 0;
@@ -31,7 +33,7 @@ function test(name: string, fn: () => void) {
 
 console.log('Running INBOX: Choose Your Chaos automated engine & content tests...\n');
 
-test('All 53 scenarios pass strict graph validation with zero errors or warnings', () => {
+test('All scenarios pass strict graph validation with zero errors or warnings', () => {
   const res = validateAllEpisodes(ALL_EPISODES, VALID_CHARACTER_IDS);
   assert.equal(res.errors.length, 0, `Errors: ${JSON.stringify(res.errors)}`);
   assert.equal(res.warnings.length, 0, `Warnings: ${JSON.stringify(res.warnings)}`);
@@ -207,7 +209,7 @@ test('Unique flag append helper preserves order and deduplicates', () => {
   assert.deepEqual(appendUniqueFlags(['a', 'b'], ['b', 'c', 'a', 'd']), ['a', 'b', 'c', 'd']);
 });
 
-test('Daily challenge generator returns valid deterministic scenario across all 53', () => {
+test('Daily challenge generator returns valid deterministic scenario across all scenarios', () => {
   const dc1 = getDailyChallenge([]);
   const dc2 = getDailyChallenge([dc1.dateKey]);
   assert.equal(dc1.episodeId, dc2.episodeId);
@@ -234,6 +236,65 @@ test('Every scenario path reaches a valid ending with zero dead-ends under BFS s
     }
     assert.equal(endingsFound.size, ep.endings.length, `Unreachable endings in ${ep.id}`);
   }
+});
+
+
+test('New case files require a real clue deduction for their special ending', () => {
+  const rels = buildInitialRelationships();
+  for (const ep of ALL_EPISODES.filter(e => e.number === 54 || e.number === 55)) {
+    const endings = new Set<string>();
+    const visit = (id: string, flags: string[]) => {
+      const node = getNodeById(ep, id);
+      assert.ok(node);
+      const nextFlags = appendUniqueFlags(flags, node.setFlags);
+      if (node.endingId) { endings.add(node.endingId); return; }
+      const choices = getAvailableChoices(node, nextFlags, [], rels);
+      if (choices.length) {
+        for (const choice of choices) visit(choice.next, appendUniqueFlags(nextFlags, choice.setFlags));
+      } else {
+        const next = resolveNextNodeId(node, nextFlags, [], rels);
+        assert.ok(next, `State-dependent dead end at ${ep.id}:${node.id}`);
+        visit(next, nextFlags);
+      }
+    };
+    visit(ep.startNodeId, []);
+    assert.equal(endings.size, ep.endings.length);
+    const gate = ep.nodes.find(n => n.choices?.some(ch => ch.condition?.flag));
+    assert.ok(gate);
+    const gated = gate.choices!.find(ch => ch.condition?.flag)!;
+    assert.ok(!getAvailableChoices(gate, [], [], rels).includes(gated));
+    assert.ok(getAvailableChoices(gate, [gated.condition!.flag!], [], rels).includes(gated));
+  }
+});
+
+test('Case notebook only contains received artifacts, deduplicates and respects rewind', () => {
+  const ep = ALL_EPISODES.find(e => e.number === 54)!;
+  const rels = buildInitialRelationships();
+  const checkpoint = ep.nodes.find(n => n.id === 'g03')!;
+  const clue = ep.nodes.find(n => n.id === 'g06')!;
+  const second = ep.nodes.find(n => n.id === 'g07')!;
+  const first = buildHistoryEntry(checkpoint);
+  const history = [first, buildHistoryEntry(clue), buildHistoryEntry(clue), buildHistoryEntry(second)];
+  const cp = createCheckpoint(checkpoint, 1, [], rels)!;
+  const later = createCheckpoint(ep.nodes.find(n => n.id === 'g09')!, 4, ['future'], rels)!;
+  const progress = { ...createInitialEpisodeProgress(ep), history, checkpoints:[cp,later] };
+  assert.equal(collectCaseClues(history).length, 2);
+  const rewound = rewindToCheckpoint(progress, cp);
+  assert.equal(rewound.history.at(-1)?.nodeId, checkpoint.id);
+  assert.deepEqual(rewound.checkpoints, [cp]);
+  assert.equal(collectCaseClues(rewound.history).length, 0);
+  const oldCp = {...cp, historyLength: 0};
+  assert.equal(rewindToCheckpoint(progress, oldCp).history.length, 1);
+});
+
+test('Reset removes legacy save so progress cannot resurrect', () => {
+  const original = (globalThis as { window?: unknown }).window;
+  const data = new Map([['chat_chaos_save_v1', JSON.stringify({globalFlags:['old']})]]);
+  try {
+    (globalThis as { window?: unknown }).window = {localStorage: {getItem:(key:string)=>data.get(key)??null, setItem:(key:string,value:string)=>data.set(key,value), removeItem:(key:string)=>data.delete(key)}};
+    clearSave(buildInitialRelationships());
+    assert.deepEqual(loadSave(buildInitialRelationships()).globalFlags, []);
+  } finally { (globalThis as { window?: unknown }).window = original; }
 });
 
 console.log(`\nALL ${passed} AUTOMATED TEST SUITES PASSED.`);

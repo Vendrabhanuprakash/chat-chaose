@@ -1,0 +1,39 @@
+name: Game quality
+on:
+  push:
+    branches: [main, chat-chaos-upgrade]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run validate
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inbox-choose-your-chaos-web-build
+          path: dist
+          retention-days: 14
+      - run: npm install --no-save --no-audit --no-fund playwright
+      - run: npx playwright install chromium
+      - run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node scripts/smoke-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inbox-browser-screenshots
+          path: screenshots
+          if-no-files-found: ignore
+          retention-days: 14

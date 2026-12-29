@@ -35,6 +35,8 @@ import {
   applyRelationshipDeltas,
   buildHistoryEntry,
   createCheckpoint,
+  collectCaseClues,
+  rewindToCheckpoint,
   formatNowTime,
   getAvailableChoices,
   getNodeById,
@@ -99,6 +101,11 @@ export const ChatView: React.FC<ChatViewProps> = ({
   const [newlyUnlockedAch, setNewlyUnlockedAch] = useState<string | null>(null);
   const [relToast, setRelToast] = useState<string | null>(null);
   const [showCheckpoints, setShowCheckpoints] = useState(false);
+  const [showCaseFile, setShowCaseFile] = useState(false);
+  const [hintBusy, setHintBusy] = useState(false);
+  const choiceLockRef = useRef(false);
+  const hintBusyRef = useRef(false);
+  const caseClues = useMemo(() => collectCaseClues(progress.history), [progress.history]);
   const [hintFeedback, setHintFeedback] = useState<string | null>(null);
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -133,6 +140,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
     setShowChoices(false);
     setHintFeedback(null);
     setShowCheckpoints(false);
+    setShowCaseFile(false);
     setNewlyUnlockedAch(null);
     finishedReportedRef.current = null;
 
@@ -183,8 +191,16 @@ export const ChatView: React.FC<ChatViewProps> = ({
     });
   }, [progress.history.length, typingSpeaker, showChoices, instantMode]);
 
+  useEffect(() => { choiceLockRef.current = false; }, [episode.id, progress.currentNodeId]);
+
+  const cancelTimer = () => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    timerRef.current = null;
+  };
+
   // Core message stepper
   useEffect(() => {
+    if (showCaseFile || showCheckpoints) { setTypingSpeaker(null); return; }
     if (progress.isFinished || !currentNode) {
       setTypingSpeaker(null);
       return;
@@ -199,10 +215,10 @@ export const ChatView: React.FC<ChatViewProps> = ({
       if (currentNode.endingId) {
         const ending = episode.endings.find((e) => e.id === currentNode.endingId);
         if (ending && finishedReportedRef.current !== `${episode.id}:${ending.id}`) {
-          finishedReportedRef.current = `${episode.id}:${ending.id}`;
           const delay = stateRef.current.instantMode ? 220 : 950;
           timerRef.current = window.setTimeout(() => {
             if (!mountedRef.current) return;
+            finishedReportedRef.current = `${episode.id}:${ending.id}`;
             const unlockedEndingIds = Array.from(
               new Set([...stateRef.current.progress.unlockedEndingIds, ending.id])
             );
@@ -227,7 +243,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
             onEpisodeFinished(episode, ending);
           }, delay);
         }
-        return;
+        return cancelTimer;
       }
 
       if (availableChoices.length > 0) {
@@ -254,7 +270,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
           });
         }, delay);
       }
-      return;
+      return cancelTimer;
     }
 
     // Current node needs to be displayed (with brief typing indicator for NPC messages)
@@ -307,7 +323,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
       // Create checkpoint if labeled
       let nextCheckpoints = curProg.checkpoints;
-      const cp = createCheckpoint(currentNode, updatedHistory.length - 1, nextFlags, nextRels);
+      const cp = createCheckpoint(currentNode, updatedHistory.length, nextFlags, nextRels);
       if (cp && !curProg.checkpoints.some((c) => c.nodeId === cp.nodeId)) {
         nextCheckpoints = [...curProg.checkpoints, cp];
       }
@@ -365,9 +381,13 @@ export const ChatView: React.FC<ChatViewProps> = ({
     progress.history.length,
     progress.isFinished,
     instantMode,
+    showCaseFile,
+    showCheckpoints,
   ]);
 
   const handleSelectChoice = (choice: ChoiceOption) => {
+    if (choiceLockRef.current || !showChoices || showCaseFile || showCheckpoints || pendingEnding) return;
+    choiceLockRef.current = true;
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
       timerRef.current = null;
@@ -435,9 +455,9 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
   // Keyboard shortcuts: 1-4 to pick reply option quickly
   useEffect(() => {
-    if (!showChoices || availableChoices.length === 0 || pendingEnding) return;
+    if (!showChoices || availableChoices.length === 0 || pendingEnding || showCaseFile || showCheckpoints) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       const idx = parseInt(e.key, 10) - 1;
       if (idx >= 0 && idx < availableChoices.length) {
         handleSelectChoice(availableChoices[idx]);
@@ -445,28 +465,31 @@ export const ChatView: React.FC<ChatViewProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [showChoices, availableChoices, pendingEnding]);
+  }, [showChoices, availableChoices, pendingEnding, showCaseFile, showCheckpoints]);
 
   const handleRequestHint = async () => {
-    if (!currentNode?.hintText) return;
+    if (!currentNode?.hintText || hintBusyRef.current) return;
     const hintKey = `${episode.id}:${currentNode.id}`;
+    const hint = currentNode.hintText;
     if (hintsUnlockedForNodes.includes(hintKey)) {
-      setHintFeedback(currentNode.hintText);
+      setHintFeedback(hint);
       return;
     }
-
-    if (playgama.canShowRewarded()) {
-      const result = await playgama.showRewardedAd();
+    hintBusyRef.current = true;
+    setHintBusy(true);
+    try {
+      const result = playgama.canShowRewarded() ? await playgama.showRewardedAd() : 'rewarded';
+      const latest = stateRef.current;
+      if (!mountedRef.current || latest.progress.currentNodeId !== currentNode.id || latest.progress.isFinished) return;
       if (result === 'rewarded') {
-        onUpdateProgress(progress, globalFlags, relationships, null, hintKey);
-        setHintFeedback(currentNode.hintText);
+        onUpdateProgress(latest.progress, undefined, undefined, null, hintKey);
+        setHintFeedback(hint);
       } else {
         setHintFeedback('Optional hint unavailable right now — trust your instincts.');
       }
-    } else {
-      // Outside Playgama ad environment, let players reveal the authored hint directly without faking an ad callback.
-      onUpdateProgress(progress, globalFlags, relationships, null, hintKey);
-      setHintFeedback(currentNode.hintText);
+    } finally {
+      hintBusyRef.current = false;
+      if (mountedRef.current) setHintBusy(false);
     }
   };
 
@@ -481,9 +504,14 @@ export const ChatView: React.FC<ChatViewProps> = ({
       stateRef.current.relationships,
       currentNode.relationships
     );
-    const updatedHistory = [...curProg.history, buildHistoryEntry(currentNode, false)];
+    const updatedHistory = [...curProg.history];
+    if (currentNode.reaction && updatedHistory.length) {
+      const index = updatedHistory.length - 1;
+      updatedHistory[index] = { ...updatedHistory[index], reaction: currentNode.reaction };
+    }
+    updatedHistory.push(buildHistoryEntry(currentNode, false));
     let nextCheckpoints = curProg.checkpoints;
-    const cp = createCheckpoint(currentNode, updatedHistory.length - 1, nextFlags, nextRels);
+    const cp = createCheckpoint(currentNode, updatedHistory.length, nextFlags, nextRels);
     if (cp && !curProg.checkpoints.some((c) => c.nodeId === cp.nodeId)) {
       nextCheckpoints = [...curProg.checkpoints, cp];
     }
@@ -512,19 +540,9 @@ export const ChatView: React.FC<ChatViewProps> = ({
     setPendingEnding(null);
     setShowChoices(false);
     finishedReportedRef.current = null;
-    onUpdateProgress(
-      {
-        ...progress,
-        currentNodeId: cp.nodeId,
-        history: progress.history.slice(0, cp.historyLength),
-        flags: [...cp.flags],
-        isFinished: false,
-        lastEndingId: undefined,
-        lastPlayedAt: Date.now(),
-      },
-      globalFlags,
-      cp.relationships
-    );
+    setShowCaseFile(false);
+    choiceLockRef.current = false;
+    onUpdateProgress(rewindToCheckpoint(progress, cp), globalFlags, cp.relationships);
   };
 
   const primaryChar = CHARACTERS[episode.primaryCharacter] ?? CHARACTERS.unknown;
@@ -621,7 +639,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
           {progress.checkpoints.length > 0 && (
             <button
               type="button"
-              onClick={() => setShowCheckpoints((v) => !v)}
+              onClick={() => { setShowCheckpoints((v) => !v); setShowCaseFile(false); }}
               className="w-10 h-10 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)] transition-colors"
               title="Jump to checkpoint"
               aria-label="Jump to checkpoint"
@@ -662,6 +680,34 @@ export const ChatView: React.FC<ChatViewProps> = ({
           </button>
         </div>
       </header>
+
+      <div className="cc-thread-tools">
+        <div className="min-w-0 truncate text-xs text-[var(--text-secondary)]">
+          <span className="font-semibold text-[var(--text-primary)]">{progress.history.filter((entry) => entry.choiceId).length} replies</span> · {progress.unlockedEndingIds.length}/{episode.endings.length} endings
+        </div>
+        <button type="button" onClick={() => { setShowCaseFile((value) => !value); setShowCheckpoints(false); }} aria-expanded={showCaseFile} className="cc-case-button">
+          <FileSearch className="w-4 h-4" /> Case file <span className="cc-count">{caseClues.length}</span>
+        </button>
+      </div>
+
+      {showCaseFile && (
+        <section className="cc-case-file animate-screen-fade" aria-label="Case file">
+          <div className="flex items-center justify-between gap-2">
+            <div><h3 className="text-base font-bold text-[var(--text-primary)]">Case file</h3><p className="text-xs text-[var(--text-secondary)]">Clues from this conversation only.</p></div>
+            <button type="button" className="w-11 h-11 flex items-center justify-center rounded-xl bg-[var(--bg-surface-muted)]" aria-label="Close case file" onClick={() => setShowCaseFile(false)}><X className="w-5 h-5" /></button>
+          </div>
+          {caseClues.length === 0 ? <p className="text-sm text-[var(--text-secondary)] py-3">No attachments yet. Photos, evidence and voice transcripts will appear here as the story unfolds.</p> : (
+            <div className="grid gap-2">
+              {caseClues.map(clue => <article key={clue.id} className="cc-clue">
+                <div className="flex items-center gap-2 text-xs text-[var(--teal)] font-semibold"><FileSearch className="w-4 h-4" /> {clue.type.toUpperCase()} <span className="ml-auto text-[var(--text-muted)] font-mono">{clue.timestamp}</span></div>
+                <h4 className="font-bold text-sm mt-1">{clue.title}</h4>
+                <p className="text-sm leading-relaxed text-[var(--text-secondary)] mt-1">{clue.detail}</p>
+                <p className="text-xs text-[var(--text-muted)] mt-1">{CHARACTERS[clue.source]?.name ?? clue.source}</p>
+              </article>)}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Checkpoint Quick Drawer */}
       {showCheckpoints && (
@@ -707,6 +753,9 @@ export const ChatView: React.FC<ChatViewProps> = ({
       <div
         ref={scrollRef}
         onClick={handleSkipCurrentTyping}
+        role="log"
+        aria-label="Conversation messages"
+        aria-live="polite"
         className="flex-1 min-h-0 overflow-y-auto thin-scroll chat-wallpaper px-3 sm:px-6 py-4 space-y-2.5"
       >
         <div className="max-w-2xl mx-auto space-y-2.5 pb-4">
@@ -957,7 +1006,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
       </div>
 
       {/* Bottom Reply Choice Drawer */}
-      <footer className="safe-bottom shrink-0 bg-[var(--bg-surface)] border-t border-[var(--border-hairline)] px-3 sm:px-6 py-3 z-20">
+      <footer className="cc-replies safe-bottom shrink-0 bg-[var(--bg-surface)] border-t border-[var(--border-hairline)] px-3 sm:px-6 py-3 z-20">
         <div className="max-w-2xl mx-auto">
           {showChoices && availableChoices.length > 0 ? (
             <div className="space-y-2 animate-screen-fade">
@@ -969,10 +1018,11 @@ export const ChatView: React.FC<ChatViewProps> = ({
                   <button
                     type="button"
                     onClick={handleRequestHint}
+                    disabled={hintBusy}
                     className="flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] hover:opacity-80 transition-opacity"
                   >
                     <Lightbulb className="w-3.5 h-3.5" />
-                    <span>{isHintUnlocked ? 'Hint shown' : 'Show hint'}</span>
+                    <span>{hintBusy ? 'Loading…' : isHintUnlocked ? 'Show hint again' : 'Show hint'}</span>
                   </button>
                 )}
               </div>
@@ -1007,7 +1057,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
                       key={choice.id}
                       type="button"
                       onClick={() => handleSelectChoice(choice)}
-                      className="group min-h-[48px] w-full text-left px-4 py-2.5 rounded-2xl bg-[var(--bg-surface-muted)] hover:bg-[var(--accent)] hover:text-white text-[var(--text-primary)] text-sm font-medium transition-all active:scale-[0.985] flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                      disabled={showCaseFile || showCheckpoints}
+                      className="group cc-reply min-h-[48px] w-full text-left px-4 py-2.5 rounded-2xl bg-[var(--bg-surface-muted)] hover:bg-[var(--accent)] hover:text-white text-[var(--text-primary)] text-sm font-medium transition-all active:scale-[0.985] flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                     >
                       <span className="w-6 h-6 rounded-md bg-black/5 dark:bg-white/10 group-hover:bg-white/20 text-[11px] font-mono tabular-nums flex items-center justify-center shrink-0 text-[var(--text-muted)] group-hover:text-white">
                         {KindIcon ? <KindIcon className="w-3.5 h-3.5" /> : idx + 1}

@@ -172,10 +172,15 @@ export function rewindToCheckpoint(
   progress: EpisodeProgress,
   checkpoint: CheckpointSnapshot
 ): EpisodeProgress {
+  // Snapshots in older saves used the index of the checkpoint message, while
+  // storing its already-applied flags and relationships. Retain that message.
+  const legacyOffset = progress.history[checkpoint.historyLength]?.nodeId === checkpoint.nodeId ? 1 : 0;
+  const historyLength = Math.max(0, checkpoint.historyLength + legacyOffset);
   return {
     ...progress,
     currentNodeId: checkpoint.nodeId,
-    history: progress.history.slice(0, Math.max(0, checkpoint.historyLength)),
+    history: progress.history.slice(0, historyLength),
+    checkpoints: progress.checkpoints.filter((cp) => cp.historyLength <= checkpoint.historyLength),
     flags: [...checkpoint.flags],
     isFinished: false,
     lastEndingId: undefined,
@@ -245,10 +250,38 @@ export function getRecommendedEpisodes(
       // Prefer variety slightly when user has finished everything in current category
       if (!completedIds.has(ep.id)) score += 3;
       // Deterministic tiny tie-breaker
-      score += (53 - ep.number) * 0.01;
+      score += 1 / (1 + ep.number) * 0.1;
       return { ep, score };
     })
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
     .map((item) => item.ep);
+}
+
+
+export interface CaseClue {
+  id: string;
+  title: string;
+  detail: string;
+  source: string;
+  type: 'evidence' | 'image' | 'voice' | 'call';
+  timestamp: string;
+}
+
+/** Only artifacts actually received on the current timeline belong in the case file. */
+export function collectCaseClues(history: HistoryEntry[]): CaseClue[] {
+  const clues = new Map<string, CaseClue>();
+  for (const entry of history) {
+    const base = { id: entry.nodeId, timestamp: entry.timestamp };
+    if (entry.evidence) {
+      clues.set(entry.nodeId, { ...base, type: 'evidence', title: entry.evidence.title, detail: entry.evidence.detail, source: entry.evidence.source ?? entry.speaker });
+    } else if (entry.image) {
+      clues.set(entry.nodeId, { ...base, type: 'image', title: 'Photo attachment', detail: entry.image.caption, source: entry.speaker });
+    } else if (entry.voice) {
+      clues.set(entry.nodeId, { ...base, type: 'voice', title: 'Voice note transcript', detail: entry.voice.transcript, source: entry.speaker });
+    } else if (entry.call) {
+      clues.set(entry.nodeId, { ...base, type: 'call', title: entry.call.label, detail: entry.call.note ?? entry.text, source: entry.speaker });
+    }
+  }
+  return [...clues.values()];
 }

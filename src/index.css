@@ -244,3 +244,37 @@ html, body, #root {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+
+/* Discovery & investigation polish. All controls work without external assets. */
+.cc-discover {
+  border-radius: 21px;
+  padding: 15px;
+  color: #fff;
+  background: radial-gradient(circle at 86% 0%, #b85b63 0%, transparent 47%), linear-gradient(145deg, #4b284d, #a34b44);
+  box-shadow: 0 6px 16px #442c4730;
+  display: grid;
+  gap: 12px;
+}
+.cc-discover-icon { display:grid; place-items:center; width:44px; height:44px; border-radius:15px; background:#ffffff20; flex:none; }
+.cc-quick-start { min-height:48px; display:flex; align-items:center; gap:9px; border-radius:13px; padding:0 13px; font-weight:750; font-size:14px; color:#492a47; background:#fff5ed; }
+.cc-quick-start:hover { background:#fff; }
+.cc-featured { min-height:48px; display:flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid #ffffff36; border-radius:13px; background:#ffffff15; }
+.cc-featured strong,.cc-featured small { display:block; font-size:12px; line-height:1.35; }
+.cc-featured small { font-size:11px; opacity:.82; }
+.cc-status-filters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; padding:3px; border-radius:12px; background:var(--bg-surface-muted); }
+.cc-status-filters button { min-height:44px; border-radius:9px; font-size:11px; font-weight:600; color:var(--text-secondary); }
+.cc-status-filters button.cc-filter-active { color:var(--accent); background:var(--bg-surface); box-shadow:0 1px 4px #00000010; }
+.cc-thread-tools { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:3px 12px; background:var(--bg-surface); border-bottom:1px solid var(--border-hairline); flex:none; }
+.cc-case-button { display:flex; align-items:center; gap:6px; min-height:44px; color:var(--teal); font-size:12px; font-weight:700; padding:0 9px; border-radius:11px; }
+.cc-case-button:hover,.cc-case-button[aria-expanded=true] { background:var(--teal-soft); }
+.cc-count { display:grid; place-items:center; min-width:22px; height:22px; border-radius:8px; padding:0 4px; background:var(--teal-soft); font-variant-numeric:tabular-nums; }
+.cc-case-file { flex:none; max-height:42dvh; overflow-y:auto; padding:12px; display:grid; gap:10px; background:var(--bg-surface); border-bottom:1px solid var(--border-hairline); box-shadow:0 4px 14px #0000000c; }
+.cc-clue { background:var(--bg-surface-muted); border:1px solid var(--border-hairline); padding:11px 13px; border-radius:13px; }
+.cc-replies { max-height:48dvh; overflow-y:auto; padding-bottom:max(12px,env(safe-area-inset-bottom)); }
+.cc-reply { border:1px solid var(--border-hairline); box-shadow:0 2px 0 var(--border-hairline); }
+.cc-reply:disabled { opacity:.65; cursor:default; }
+.cc-reply:disabled:hover { background:var(--bg-surface-muted); color:var(--text-primary); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-height: 520px) { .cc-case-file { max-height:38dvh; } .cc-replies { max-height:42dvh; } }
+@media (max-width: 360px) { .cc-thread-tools { padding-inline:8px; } .cc-status-filters button { font-size:10px; } }

@@ -7,7 +7,8 @@ import {
   Users,
   Settings,
   MessageSquare,
-  Lock,
+  Shuffle,
+  FileSearch,
 } from 'lucide-react';
 import { STORY_COLLECTIONS } from '../data/achievements';
 import { ALL_EPISODES, CATEGORY_META, CATEGORY_ORDER } from '../data/episodes';
@@ -41,6 +42,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
   const [category, setCategory] = useState<'all' | CategoryId>('all');
   const [collection, setCollection] = useState<'all' | CollectionId>('all');
   const [query, setQuery] = useState('');
+  const [status, setStatus] = useState<'all' | 'new' | 'progress' | 'complete'>('all');
 
   const completedEpisodes = getTotalCompletedEpisodes(save);
 
@@ -54,10 +56,22 @@ export const InboxView: React.FC<InboxViewProps> = ({
   }, [save.activeEpisodeId, save.episodes]);
 
   const dailyEpisode = ALL_EPISODES.find((e) => e.id === dailyChallenge.episodeId);
+  const featuredCase = ALL_EPISODES.find((e) => e.id === 'ep54_gallery_switch');
+  const quickPool = ALL_EPISODES.filter(ep => !save.episodes[ep.id] && !ep.isHidden);
+  const quickStart = () => {
+    const pool = quickPool.length ? quickPool : ALL_EPISODES.filter(ep => !ep.isHidden);
+    const ep = pool[Math.floor(Math.random() * pool.length)];
+    if (ep) onSelectEpisode(ep);
+  };
 
   const filteredEpisodes = useMemo(() => {
     const q = query.trim().toLowerCase();
     return ALL_EPISODES.filter((ep) => {
+      const prog = save.episodes[ep.id];
+      if (ep.isHidden) return false;
+      if (status === 'new' && prog) return false;
+      if (status === 'progress' && (!prog || prog.isFinished || !prog.history.length)) return false;
+      if (status === 'complete' && (!prog || !prog.completedCount)) return false;
       if (collection !== 'all' && ep.collectionId !== collection) return false;
       if (category !== 'all' && ep.category !== category) return false;
       if (!q) return true;
@@ -65,10 +79,11 @@ export const InboxView: React.FC<InboxViewProps> = ({
       return (
         ep.title.toLowerCase().includes(q) ||
         ep.tagline.toLowerCase().includes(q) ||
+        ep.previewText.toLowerCase().includes(q) ||
         catLabel.includes(q)
       );
     });
-  }, [category, collection, query]);
+  }, [category, collection, query, status, save.episodes]);
 
   return (
     <div className="flex flex-col h-full bg-[var(--bg-surface)] border-r border-[var(--border-hairline)]">
@@ -114,6 +129,19 @@ export const InboxView: React.FC<InboxViewProps> = ({
             </button>
           )}
 
+          {/* Give the player an immediate, meaningful route into a story. */}
+          <div className="cc-discover">
+            <div className="flex items-start gap-3">
+              <div className="cc-discover-icon"><Sparkles className="w-6 h-6" aria-hidden="true" /></div>
+              <div className="min-w-0 flex-1">
+                <h1 className="text-lg font-bold leading-tight">Pick your chaos.</h1>
+                <p className="text-xs opacity-85 mt-1">{quickPool.length ? `${quickPool.length} unread stories. One reply changes everything.` : 'Your inbox is full of paths to replay.'}</p>
+              </div>
+            </div>
+            <button type="button" className="cc-quick-start" onClick={quickStart}><Shuffle className="w-4 h-4" /> Surprise me <ChevronRight className="w-4 h-4 ml-auto" /></button>
+            {featuredCase && <button type="button" className="cc-featured" onClick={() => onSelectEpisode(featuredCase)}><FileSearch className="w-4 h-4 shrink-0" /><span className="flex-1 text-left"><strong>New case: The Midnight Gallery</strong><small>Inspect clues. Solve the switch.</small></span><ChevronRight className="w-4 h-4" /></button>}
+          </div>
+
           {/* Daily Challenge */}
           {dailyEpisode && !continueEpisode && (
             <button
@@ -146,17 +174,23 @@ export const InboxView: React.FC<InboxViewProps> = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={`Search ${ALL_EPISODES.length} scenarios...`}
-              className="w-full h-10 pl-9 pr-3 rounded-xl bg-[var(--bg-surface-muted)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+              className="w-full h-11 pl-9 pr-3 rounded-xl bg-[var(--bg-surface-muted)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
               aria-label="Search scenarios"
             />
           </div>
 
-          {/* Unlockable Collections Row */}
+          <div className="cc-status-filters" role="group" aria-label="Filter by story progress">
+            {([['all','All'], ['new','Unread'], ['progress','In progress'], ['complete','Played']] as const).map(([id,label]) =>
+              <button key={id} type="button" aria-pressed={status===id} onClick={() => setStatus(id)} className={status===id ? 'cc-filter-active' : ''}>{label}</button>
+            )}
+          </div>
+
+          {/* Story Collections Row */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             <button
               type="button"
               onClick={() => setCollection('all')}
-              className={`min-h-[32px] px-2.5 rounded-lg text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors ${
+              className={`min-h-[44px] px-2.5 rounded-lg text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors ${
                 collection === 'all'
                   ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
                   : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]'
@@ -165,20 +199,18 @@ export const InboxView: React.FC<InboxViewProps> = ({
               All collections
             </button>
             {STORY_COLLECTIONS.map((col) => {
-              const unlocked = completedEpisodes >= col.unlockCompletedCount;
               const isSelected = collection === col.id;
               return (
                 <button
                   key={col.id}
                   type="button"
                   onClick={() => setCollection(col.id)}
-                  className={`min-h-[32px] px-2.5 rounded-lg text-[11px] font-medium whitespace-nowrap shrink-0 flex items-center gap-1 transition-colors ${
+                  className={`min-h-[44px] px-2.5 rounded-lg text-[11px] font-medium whitespace-nowrap shrink-0 flex items-center gap-1 transition-colors ${
                     isSelected
                       ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
                       : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]'
                   }`}
                 >
-                  {!unlocked && <Lock className="w-3 h-3 opacity-70" />}
                   <span>{col.title}</span>
                 </button>
               );
@@ -190,7 +222,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
             <button
               type="button"
               onClick={() => setCategory('all')}
-              className={`min-h-[34px] px-3 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+              className={`min-h-[44px] px-3 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                 category === 'all'
                   ? 'bg-[var(--text-primary)] text-[var(--bg-surface)]'
                   : 'bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -203,7 +235,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
                 key={catId}
                 type="button"
                 onClick={() => setCategory(catId)}
-                className={`min-h-[34px] px-3 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                className={`min-h-[44px] px-3 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                   category === catId
                     ? 'bg-[var(--text-primary)] text-[var(--bg-surface)]'
                     : 'bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -223,9 +255,6 @@ export const InboxView: React.FC<InboxViewProps> = ({
             const statusText = getEpisodeStatusText(prog, ep.endings.length);
             const hasUnread = !prog && ep.unreadCount > 0;
             const isDone = Boolean(prog && prog.completedCount > 0);
-            const colMeta = STORY_COLLECTIONS.find((c) => c.id === ep.collectionId);
-            const isLockedCollection =
-              Boolean(colMeta && colMeta.unlockCompletedCount > completedEpisodes && !prog);
             const preview =
               prog && prog.history.length > 0
                 ? prog.history[prog.history.length - 1].text
@@ -267,14 +296,9 @@ export const InboxView: React.FC<InboxViewProps> = ({
                     >
                       {preview}
                     </p>
-                    {hasUnread && !isLockedCollection && (
+                    {hasUnread && (
                       <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-[var(--accent)] text-white text-[11px] font-mono tabular-nums font-semibold flex items-center justify-center shrink-0">
                         {ep.unreadCount}
-                      </span>
-                    )}
-                    {isLockedCollection && (
-                      <span className="text-[10px] text-[var(--text-muted)] shrink-0">
-                        Preview
                       </span>
                     )}
                   </div>

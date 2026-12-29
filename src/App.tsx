@@ -134,6 +134,9 @@ export default function App() {
             soundEngine.play('achievement');
           }
         }
+        const oldProgress = prev.episodes[nextProgress.episodeId];
+        const previousChoices = oldProgress?.history.filter((entry) => entry.choiceId).length ?? 0;
+        const newChoices = nextProgress.history.filter((entry) => entry.choiceId).length;
         const episodes = { ...prev.episodes, [nextProgress.episodeId]: nextProgress };
         const totalEndings = Object.values(episodes).reduce(
           (sum, e) => sum + e.unlockedEndingIds.length,
@@ -158,6 +161,7 @@ export default function App() {
           relationships: nextRelationships ?? prev.relationships,
           unlockedAchievements: Array.from(achievements),
           hintsUnlockedForNodes: hints,
+          totalChoicesMade: prev.totalChoicesMade + Math.max(0, newChoices - previousChoices),
         };
       });
     },
@@ -199,7 +203,7 @@ export default function App() {
             ...fresh,
             unlockedEndingIds: existing?.unlockedEndingIds ?? [],
             completedCount: existing?.completedCount ?? 0,
-            checkpoints: existing?.checkpoints ?? [],
+            checkpoints: [],
           },
         },
       };
@@ -317,6 +321,7 @@ export default function App() {
           />
         ) : activeEpisode && activeProgress ? (
           <ChatView
+            key={activeEpisode.id}
             episode={activeEpisode}
             progress={activeProgress}
             globalFlags={save.globalFlags}
@@ -333,7 +338,7 @@ export default function App() {
             onToggleInstant={() =>
               handleUpdateSettings({ instantMode: !save.settings.instantMode })
             }
-            onBack={() => setMobileShowPane(false)}
+            onBack={() => { setMobileShowPane(false); setActiveEpisodeId(null); }}
             onNextEpisode={handleNextEpisode}
             onOpenEpisode={handleSelectEpisode}
             onReplayEpisode={handleReplayEpisode}
