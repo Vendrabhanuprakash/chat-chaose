@@ -396,3 +396,21 @@ html, body, #root {
 @media(max-width:360px){.life-chat-header{flex-wrap:wrap;gap:0;padding-top:3px;padding-bottom:4px;}.life-chat-header>div:first-child{flex:1 1 100%;}.life-chat-controls{margin-left:auto;}.life-top{height:60px;}.life-hero--compact{min-height:288px;}.life-hero--compact h1{font-size:35px;}}
 @media(max-height:490px) and (orientation:landscape){.life-chat-header{min-height:50px;}.life-chapter-bar{padding-block:4px;}.life-chat-controls button{height:40px;}.life-hero{min-height:245px;}.life-top{height:55px;}.life-nav{height:54px;}}
 @media(prefers-reduced-motion:reduce){.life-main-action:hover{transform:none;}}
+
+/* Responsive refinements from the first screenshot review. */
+@media(min-width:1024px){
+  .life-inbox .life-hero--compact{min-height:114px;display:flex;align-items:stretch;box-shadow:none;border-radius:15px;}
+  .life-inbox .life-hero--compact .life-hero-content{padding:12px 14px;}
+  .life-inbox .life-hero--compact .life-hero-meta{font-size:10px;}
+  .life-inbox .life-hero--compact h1{font-size:20px;letter-spacing:-.035em;line-height:1.1;}
+  .life-inbox .life-hero--compact h1 br{display:none;}
+  .life-inbox .life-hero--compact .life-hero-detail{display:none;}
+  .life-inbox .life-hero--compact .life-main-action{margin-top:9px;min-height:44px;}
+}
+@media(max-width:600px){
+  .life-village-chat .life-chat-title>.relative.shrink-0{display:none;}
+  .life-village-chat .life-chat-title{gap:5px;}
+  .life-village-chat .life-chat-controls{gap:0;}
+  .life-village-chat .life-chat-header{min-height:60px;}
+}
+@media(hover:none){.life-choice:hover:not(:active){background:var(--bg-surface);color:var(--text-primary);border-color:var(--border-hairline);}}

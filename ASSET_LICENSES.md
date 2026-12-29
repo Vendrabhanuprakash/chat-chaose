@@ -4,6 +4,7 @@ All assets bundled in **INBOX: Choose Your Chaos** are original and free of thir
 
 | Asset | Type | Source / License |
 | --- | --- | --- |
+| Village landscape and eight village cast portraits (public/village/*.webp) | Original generated raster art | Created specifically for this project; converted to optimized local WebP |
 | Game hero cover (`src/assets/images/inbox_hero_cover_*.jpg`) | Original raster art | Generated specifically for this project |
 | Standalone app icon (`src/assets/images/inbox_app_icon_*.jpg`) | Original raster art | Generated specifically for this project |
 | Legacy cover & icon assets (`game_cover_chaos_*.jpg`, `game_icon_chaos_*.jpg`) | Original raster art | Generated specifically for this project |

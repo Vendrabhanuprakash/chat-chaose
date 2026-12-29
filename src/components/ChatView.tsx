@@ -572,7 +572,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
     return (
       <div className="flex flex-col h-full bg-[var(--bg-canvas)]">
         <header className="safe-top shrink-0 h-14 px-3 sm:px-5 bg-[var(--bg-surface)] border-b border-[var(--border-hairline)] flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="life-chat-title flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={onBack}
@@ -699,14 +699,14 @@ export const ChatView: React.FC<ChatViewProps> = ({
       </header>
 
       {isVillage&&<div className="life-chapter-bar" aria-label={`Chapter ${villageChapter} of 4: ${VILLAGE_CHAPTERS[villageChapter-1]}`}><div><span>{playerName??'Your life'} · Age {[11,13,15,16][villageChapter-1]}</span><strong>{VILLAGE_CHAPTERS[villageChapter-1]}</strong></div><div className="life-chapter-dots" aria-hidden="true">{VILLAGE_CHAPTERS.map((_,i)=><i key={i} className={i<villageChapter?'active':''}/>)}</div></div>}
-      <div className="cc-thread-tools">
+      {!isVillage&&<div className="cc-thread-tools">
         <div className="min-w-0 truncate text-xs text-[var(--text-secondary)]">
           <span className="font-semibold text-[var(--text-primary)]">{progress.history.filter((entry) => entry.choiceId).length} replies</span> · {progress.unlockedEndingIds.length}/{episode.endings.length} endings
         </div>
         <button type="button" onClick={() => { setShowCaseFile((value) => !value); setShowCheckpoints(false); }} aria-expanded={showCaseFile} className="cc-case-button">
           <FileSearch className="w-4 h-4" /> Case file <span className="cc-count">{caseClues.length}</span>
         </button>
-      </div>
+      </div>}
 
       {showCaseFile && (
         <section className="cc-case-file animate-screen-fade" aria-label="Case file">

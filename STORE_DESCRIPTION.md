@@ -1,14 +1,14 @@
 # Store Description — INBOX: Choose Your Chaos
 
 ## Short Tagline
-Fifty-six chaotic conversations. 190 endings. Every reply changes the story.
+One life, many choices. Begin in a village and discover where your story leads.
 
 ## Full Description
-Think fast before they stop typing. **INBOX: Choose Your Chaos** drops you straight into **56 original texting scenarios** across 12 genres: Workplace Comedy, Relationship Drama, Stranger Texts, Funny Misunderstandings, School & College, Friendship & Betrayal, Family Conversations, Mystery Investigations, Awkward Social, Celebrity Encounters, Group Chat Chaos, and Unexpected Secrets.
+**INBOX: Choose Your Chaos** features an original village life campaign and 56 standalone texting scenarios across 12 genres: Workplace Comedy, Relationship Drama, Stranger Texts, Funny Misunderstandings, School & College, Friendship & Betrayal, Family Conversations, Mystery Investigations, Awkward Social, Celebrity Encounters, Group Chat Chaos, and Unexpected Secrets.
 
 Accidentally roast your boss in a 14-person channel. Save your roommate from a purple ceiling-foam explosion. Keep an indie pop star's unreleased demo secret. Catch contradictions hidden inside evidence cards, jump between private DMs and frantic group chats, drop reaction stickers, and answer fictional incoming calls.
 
-With 11 illustrated fictional adult characters, persistent memory callbacks, playable voice notes, unlockable story collections, smart recommendations, and instant checkpoint rewinds, every replay unlocks a fresh twist.
+With 19 illustrated fictional characters, persistent memory callbacks, playable voice notes, unlockable story collections, smart recommendations, and instant checkpoint rewinds, every replay unlocks a fresh twist.
 
 ### Highlights
 - 53 distinct scenarios across all 12 categories (33 stored as modular JSON files)
