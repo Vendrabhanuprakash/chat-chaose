@@ -9,6 +9,8 @@ import {
   MessageSquare,
   Shuffle,
   FileSearch,
+  Play,
+  Compass,
 } from 'lucide-react';
 import { STORY_COLLECTIONS } from '../data/achievements';
 import { ALL_EPISODES, CATEGORY_META, CATEGORY_ORDER } from '../data/episodes';
@@ -47,19 +49,18 @@ export const InboxView: React.FC<InboxViewProps> = ({
   const completedEpisodes = getTotalCompletedEpisodes(save);
 
   const continueEpisode = useMemo(() => {
-    if (!save.activeEpisodeId) return null;
-    const ep = ALL_EPISODES.find((e) => e.id === save.activeEpisodeId);
-    if (!ep) return null;
-    const prog = save.episodes[ep.id];
-    if (!prog || prog.isFinished || prog.history.length === 0) return null;
-    return ep;
+    const unfinished = Object.values(save.episodes).filter(p => !p.isFinished && p.history.length > 0).sort((a,b) => b.lastPlayedAt - a.lastPlayedAt);
+    return ALL_EPISODES.find(e => e.id === unfinished[0]?.episodeId) ?? null;
   }, [save.activeEpisodeId, save.episodes]);
 
   const dailyEpisode = ALL_EPISODES.find((e) => e.id === dailyChallenge.episodeId);
   const featuredCase = ALL_EPISODES.find((e) => e.id === 'ep54_gallery_switch');
   const quickPool = ALL_EPISODES.filter(ep => !save.episodes[ep.id] && !ep.isHidden);
+  const starter = quickPool.find(ep => ep.number === 1) ?? quickPool.find(ep => ep.category === 'workplace_comedy' && ep.estimatedMinutes <= 4) ?? quickPool[0];
+  const campaign = ALL_EPISODES.find(ep => ep.id === 'ep56_midnight_relay');
   const quickStart = () => {
-    const pool = quickPool.length ? quickPool : ALL_EPISODES.filter(ep => !ep.isHidden);
+    const matched = quickPool.filter(ep => category === 'all' || ep.category === category);
+    const pool = matched.length ? matched : quickPool.length ? quickPool : ALL_EPISODES.filter(ep => !ep.isHidden && (category === 'all' || ep.category === category));
     const ep = pool[Math.floor(Math.random() * pool.length)];
     if (ep) onSelectEpisode(ep);
   };
@@ -134,11 +135,13 @@ export const InboxView: React.FC<InboxViewProps> = ({
             <div className="flex items-start gap-3">
               <div className="cc-discover-icon"><Sparkles className="w-6 h-6" aria-hidden="true" /></div>
               <div className="min-w-0 flex-1">
-                <h1 className="text-lg font-bold leading-tight">Pick your chaos.</h1>
+                <h1 className="text-lg font-bold leading-tight">Every reply changes the story.</h1>
                 <p className="text-xs opacity-85 mt-1">{quickPool.length ? `${quickPool.length} unread stories. One reply changes everything.` : 'Your inbox is full of paths to replay.'}</p>
               </div>
             </div>
-            <button type="button" className="cc-quick-start" onClick={quickStart}><Shuffle className="w-4 h-4" /> Surprise me <ChevronRight className="w-4 h-4 ml-auto" /></button>
+            {completedEpisodes === 0 && !continueEpisode && starter && <button type="button" className="cc-quick-start" onClick={() => onSelectEpisode(starter)}><Play className="w-4 h-4" /> Start your first story <ChevronRight className="w-4 h-4 ml-auto" /></button>}
+            <button type="button" className="cc-quick-start cc-surprise" onClick={quickStart}><Shuffle className="w-4 h-4" /> Surprise me <ChevronRight className="w-4 h-4 ml-auto" /></button>
+            {campaign && <button type="button" className="cc-featured" onClick={() => onSelectEpisode(campaign)}><Compass className="w-4 h-4 shrink-0" /><span className="flex-1 text-left"><strong>Story arc: The Midnight Relay</strong><small>Return to the gallery. Rebuild the timeline.</small></span><ChevronRight className="w-4 h-4" /></button>}
             {featuredCase && <button type="button" className="cc-featured" onClick={() => onSelectEpisode(featuredCase)}><FileSearch className="w-4 h-4 shrink-0" /><span className="flex-1 text-left"><strong>New case: The Midnight Gallery</strong><small>Inspect clues. Solve the switch.</small></span><ChevronRight className="w-4 h-4" /></button>}
           </div>
 

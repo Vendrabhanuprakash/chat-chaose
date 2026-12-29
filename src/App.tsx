@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { buildInitialRelationships } from './data/characters';
 import {
   ALL_EPISODES,
@@ -15,7 +15,7 @@ import {
   getTotalUnlockedEndings,
 } from './engine/engine';
 import { playgama } from './engine/playgama';
-import { clearSave, loadSave, persistSave } from './engine/storage';
+import { clearSave, loadSave, persistSave, normalizeSave, parseSaveBackup } from './engine/storage';
 import {
   EndingDef,
   Episode,
@@ -36,30 +36,73 @@ import { WelcomePane } from './components/WelcomePane';
 
 export default function App() {
   const initialRelationships = useMemo(() => buildInitialRelationships(), []);
-  const [save, setSave] = useState<SaveData>(() => loadSave(initialRelationships));
+  const [save, setRawSave] = useState<SaveData>(() => loadSave(initialRelationships));
+  const startingSave = useRef(save);
+  const setSave = useCallback((updater: React.SetStateAction<SaveData>) => {
+    setRawSave(prev => {
+      const next = typeof updater === 'function' ? updater(prev) : updater;
+      return next === prev ? prev : {...next, savedAt: Date.now()};
+    });
+  }, []);
+  const [storageAvailable, setStorageAvailable] = useState(true);
+  const [cloudReady, setCloudReady] = useState(false);
+  const [platformState, setPlatformState] = useState({paused:false,audioEnabled:true,adActive:false});
+  const [hidden, setHidden] = useState(() => document.hidden);
+  const isPaused = hidden || platformState.paused || platformState.adActive;
+  const lastAdAt = useRef(Date.now());
+  const nextBusy = useRef(false);
   const [activeTab, setActiveTab] = useState<NavTab>('inbox');
   const [activeEpisodeId, setActiveEpisodeId] = useState<string | null>(null);
   const [mobileShowPane, setMobileShowPane] = useState(false);
+  const activeEpisodeRef = useRef(activeEpisodeId);
+  activeEpisodeRef.current = activeEpisodeId;
 
-  // Initialize Playgama Bridge SDK and tab visibility pause/resume
+  // Load platform progress once. Never overwrite a local interaction that occurred while loading.
   useEffect(() => {
-    playgama.init();
+    let mounted = true;
+    const unsubscribe = playgama.subscribe(setPlatformState);
+    void playgama.init().then(async () => {
+      const result = await playgama.loadProgress();
+      if (!mounted || !result.ok) return;
+      let value=result.data;
+      if(typeof value==='string'){try{value=JSON.parse(value);}catch{value=null;}}
+      const remote=value && typeof value==='object' && 'version' in value ? normalizeSave(value,initialRelationships) : null;
+      if(remote) setRawSave(prev=>{
+        if(prev!==startingSave.current) return prev;
+        const localTime=prev.savedAt??0, remoteTime=remote.savedAt??0;
+        return remoteTime>localTime || (!Object.keys(prev.episodes).length&&Object.keys(remote.episodes).length>0&&localTime===0) ? remote : prev;
+      });
+      else if(value!==null && value!==undefined) return; // avoid overwriting an unrecognized remote record
+      setCloudReady(true);
+    });
+    const onVisibility=()=>setHidden(document.hidden);
+    document.addEventListener('visibilitychange',onVisibility);
+    return ()=>{mounted=false;unsubscribe();document.removeEventListener('visibilitychange',onVisibility);};
+  }, [initialRelationships]);
 
-    const handleVisibility = () => {
-      if (document.hidden) {
-        soundEngine.pause();
-      } else {
-        soundEngine.resume();
-      }
-    };
-    document.addEventListener('visibilitychange', handleVisibility);
-    return () => document.removeEventListener('visibilitychange', handleVisibility);
-  }, []);
-
-  // Persist save changes safely
   useEffect(() => {
-    persistSave(save);
-  }, [save]);
+    setStorageAvailable(persistSave(save));
+    if (!cloudReady) return;
+    const timer=window.setTimeout(()=>{void playgama.saveProgress(save);},700);
+    return ()=>window.clearTimeout(timer);
+  }, [save,cloudReady]);
+
+  useEffect(() => {
+    if(isPaused || !platformState.audioEnabled) soundEngine.pause();
+    else soundEngine.resume();
+  }, [isPaused,platformState.audioEnabled]);
+
+  const handleExport = useCallback(() => {
+    const url=URL.createObjectURL(new Blob([JSON.stringify(save,null,2)],{type:'application/json'}));
+    const link=document.createElement('a');link.href=url;link.download='inbox-chaos-backup.json';link.click();
+    window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+  },[save]);
+  const handleImport = useCallback((text:string):boolean => {
+    const imported=parseSaveBackup(text,initialRelationships);
+    if(!imported)return false;
+    setSave(imported);setActiveEpisodeId(null);setActiveTab('inbox');setMobileShowPane(false);
+    return true;
+  },[initialRelationships,setSave]);
 
   // Apply theme, dark variant, contrast, reduced motion, and text scale to <html>
   useEffect(() => {
@@ -76,9 +119,9 @@ export default function App() {
 
   // Sync audio & haptics engine preferences
   useEffect(() => {
-    soundEngine.configure(save.settings.sfxEnabled, save.settings.musicEnabled);
-    haptics.configure(save.settings.hapticsEnabled);
-  }, [save.settings.sfxEnabled, save.settings.musicEnabled, save.settings.hapticsEnabled]);
+    soundEngine.configure(save.settings.sfxEnabled && platformState.audioEnabled, save.settings.musicEnabled && platformState.audioEnabled);
+    haptics.configure(save.settings.hapticsEnabled && !isPaused);
+  }, [save.settings.sfxEnabled, save.settings.musicEnabled, save.settings.hapticsEnabled, platformState.audioEnabled, isPaused]);
 
   const dailyChallenge = useMemo(
     () => getDailyChallenge(save.dailyCompletedDates),
@@ -211,16 +254,23 @@ export default function App() {
   }, [activeEpisodeId]);
 
   const handleNextEpisode = useCallback(async () => {
-    if (!activeEpisodeId) return;
-    // Natural-break interstitial only between completed episodes (never mid-conversation)
-    if (save.episodesCompletedSinceAd >= 2 && playgama.canShowInterstitial()) {
-      await playgama.showInterstitialAd();
-      setSave((prev) => ({ ...prev, episodesCompletedSinceAd: 0 }));
-    }
-    const idx = ALL_EPISODES.findIndex((e) => e.id === activeEpisodeId);
-    const next = ALL_EPISODES[idx + 1] ?? ALL_EPISODES[0];
-    handleSelectEpisode(next);
-  }, [activeEpisodeId, save.episodesCompletedSinceAd, handleSelectEpisode]);
+    if (!activeEpisodeId || nextBusy.current) return;
+    nextBusy.current=true;
+    const previous=activeEpisodeId;
+    try {
+      // Natural breaks only, a minimum session interval, never a first-story ad.
+      if (save.episodesCompletedSinceAd >= 3 && Date.now()-lastAdAt.current >= 180000 && playgama.canShowInterstitial()) {
+        const result=await playgama.showInterstitialAd();
+        lastAdAt.current=Date.now();
+        if(result==='shown')setSave(prev=>({...prev,episodesCompletedSinceAd:0}));
+      }
+      if(activeEpisodeRef.current!==previous)return;
+      const current=EPISODE_BY_ID[previous];
+      const connected=current?.id==='ep54_gallery_switch'?EPISODE_BY_ID.ep56_midnight_relay:undefined;
+      const next=connected??getRecommendedEpisodes(ALL_EPISODES,save,current,1)[0]??ALL_EPISODES[0];
+      handleSelectEpisode(next);
+    } finally{nextBusy.current=false;}
+  },[activeEpisodeId,save,handleSelectEpisode,setSave]);
 
   const handleUpdateSettings = useCallback((patch: Partial<GameSettings>) => {
     soundEngine.unlock();
@@ -249,9 +299,7 @@ export default function App() {
   const activeProgress = activeEpisode
     ? save.episodes[activeEpisode.id] ?? createInitialEpisodeProgress(activeEpisode)
     : null;
-  const hasNextEpisode = activeEpisode
-    ? ALL_EPISODES.findIndex((e) => e.id === activeEpisode.id) < ALL_EPISODES.length - 1
-    : false;
+  const hasNextEpisode = Boolean(activeEpisode && ALL_EPISODES.length > 1);
   const recommendations = useMemo(
     () => (activeEpisode ? getRecommendedEpisodes(ALL_EPISODES, save, activeEpisode, 3) : []),
     [activeEpisode, save]
@@ -311,6 +359,10 @@ export default function App() {
             settings={save.settings}
             unlockedThemes={save.unlockedThemes}
             completedEpisodes={completedEpisodesCount}
+            storageAvailable={storageAvailable}
+            cloudReady={cloudReady}
+            onExport={handleExport}
+            onImport={handleImport}
             onUpdateSettings={handleUpdateSettings}
             onUnlockTheme={handleUnlockTheme}
             onResetProgress={handleResetProgress}
@@ -329,6 +381,7 @@ export default function App() {
             hintsUnlockedForNodes={save.hintsUnlockedForNodes}
             sfxEnabled={save.settings.sfxEnabled}
             instantMode={save.settings.instantMode}
+            paused={isPaused}
             hasNextEpisode={hasNextEpisode}
             recommendations={recommendations}
             onUpdateProgress={handleUpdateProgress}

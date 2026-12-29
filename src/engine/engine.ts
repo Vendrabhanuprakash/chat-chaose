@@ -285,3 +285,8 @@ export function collectCaseClues(history: HistoryEntry[]): CaseClue[] {
   }
   return [...clues.values()];
 }
+
+/** Exact permutation match; no guessing reward or time pressure. */
+export function isCorrectOrder(selection: string[], expected: string[]): boolean {
+  return selection.length === expected.length && new Set(selection).size === selection.length && selection.every((id, index) => id === expected[index]);
+}

@@ -233,6 +233,10 @@ export const SettingsView: React.FC<
     settings: GameSettings;
     unlockedThemes: ThemeId[];
     completedEpisodes: number;
+    storageAvailable: boolean;
+    cloudReady: boolean;
+    onExport: () => void;
+    onImport: (text:string) => boolean;
     onUpdateSettings: (patch: Partial<GameSettings>) => void;
     onUnlockTheme: (themeId: ThemeId) => void;
     onResetProgress: () => void;
@@ -241,6 +245,10 @@ export const SettingsView: React.FC<
   settings,
   unlockedThemes,
   completedEpisodes,
+  storageAvailable,
+  cloudReady,
+  onExport,
+  onImport,
   onUpdateSettings,
   onUnlockTheme,
   onResetProgress,
@@ -248,6 +256,9 @@ export const SettingsView: React.FC<
 }) => {
   const [confirmReset, setConfirmReset] = useState(false);
   const [themeMsg, setThemeMsg] = useState<string | null>(null);
+  const [backupText,setBackupText]=useState<string|null>(null);
+  const [backupMessage,setBackupMessage]=useState('');
+  const [themeBusy,setThemeBusy]=useState(false);
 
   const handleSelectTheme = async (themeId: ThemeId, unlockReq?: number) => {
     const isUnlocked =
@@ -260,8 +271,11 @@ export const SettingsView: React.FC<
       return;
     }
 
+    if (themeBusy) return;
     if (playgama.canShowRewarded()) {
-      const res = await playgama.showRewardedAd();
+      setThemeBusy(true);
+      const res = await playgama.showRewardedAd().catch(()=> 'failed');
+      setThemeBusy(false);
       if (res === 'rewarded') {
         onUnlockTheme(themeId);
         onUpdateSettings({ theme: themeId });
@@ -340,9 +354,10 @@ export const SettingsView: React.FC<
                   <button
                     type="button"
                     role="switch"
+                    aria-label={item.title}
                     aria-checked={active}
                     onClick={() => onUpdateSettings({ [item.key]: !active })}
-                    className={`w-12 h-7 rounded-full p-0.5 transition-colors shrink-0 ${
+                    className={`w-12 h-7 rounded-full p-0.5 transition-colors shrink-0 cc-switch ${
                       active ? 'bg-[var(--accent)]' : 'bg-black/15 dark:bg-white/20'
                     }`}
                   >
@@ -404,6 +419,7 @@ export const SettingsView: React.FC<
                   <button
                     key={theme.id}
                     type="button"
+                    disabled={themeBusy}
                     onClick={() => handleSelectTheme(theme.id, theme.unlockByAdOrCount)}
                     className={`p-3.5 rounded-2xl border text-left flex items-center gap-3 transition-colors ${
                       isActive
@@ -427,7 +443,7 @@ export const SettingsView: React.FC<
                       <div className="text-xs text-[var(--text-secondary)] truncate">
                         {isUnlocked
                           ? theme.description
-                          : `Play ${theme.unlockByAdOrCount} episodes`}
+                          : playgama.canShowRewarded() ? `Watch ad or play ${theme.unlockByAdOrCount} episodes` : `Play ${theme.unlockByAdOrCount} episodes`}
                       </div>
                     </div>
                     {isActive ? (
@@ -441,6 +457,16 @@ export const SettingsView: React.FC<
             </div>
           </section>
 
+          <section className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-4 space-y-3">
+            <h2 className="text-base font-semibold">Save & restore</h2>
+            <p className="text-sm text-[var(--text-secondary)]">{cloudReady ? 'Platform storage is available. Local backup is also supported.' : storageAvailable ? 'Progress is saved on this device. Export a backup to move it to another device.' : 'Browser storage is unavailable. Export a backup before leaving to keep your progress.'}</p>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className="cc-settings-action" onClick={onExport}>Export backup</button>
+              <label className="cc-settings-action cursor-pointer">Choose backup<input type="file" accept=".json,application/json" className="sr-only" aria-label="Choose backup file" onChange={async(event)=>{const f=event.target.files?.[0];event.currentTarget.value='';if(!f)return;if(f.size>4_000_000){setBackupMessage('Backup is too large.');return;}try{setBackupText(await f.text());setBackupMessage('Backup selected. Replacing your save cannot be undone.');}catch{setBackupMessage('Unable to read the backup.');}}}/></label>
+            </div>
+            {backupText!==null && <div className="flex flex-wrap gap-2"><button type="button" className="cc-settings-action" onClick={()=>{if(onImport(backupText)){setBackupText(null);setBackupMessage('Backup restored.');}else{setBackupMessage('Invalid backup. Existing progress was kept.');setBackupText(null);}}}>Replace current save</button><button type="button" className="cc-settings-action" onClick={()=>{setBackupText(null);setBackupMessage('Import cancelled.');}}>Cancel</button></div>}
+            {backupMessage && <p role="status" className="text-xs text-[var(--text-secondary)]">{backupMessage}</p>}
+          </section>
           {/* Reset Save */}
           <section className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-4 flex items-center justify-between gap-4">
             <div>

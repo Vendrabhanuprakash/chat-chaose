@@ -1,7 +1,7 @@
 import { CharacterDef, RelationshipStat } from '../engine/types';
 
-export const COVER_IMAGE_URL = '/src/assets/images/inbox_hero_cover_1798525011073.jpg';
-export const GAME_ICON_URL = '/src/assets/images/inbox_app_icon_1798525011412.jpg';
+export const COVER_IMAGE_URL = './src/assets/images/inbox_hero_cover_1798525011073.jpg';
+export const GAME_ICON_URL = './src/assets/images/inbox_app_icon_1798525011412.jpg';
 
 export const CHARACTERS: Record<string, CharacterDef> = {
   maya: {
@@ -11,7 +11,7 @@ export const CHARACTERS: Record<string, CharacterDef> = {
     age: '26',
     bio: 'Expressive, dramatic in the funniest way, and fiercely loyal. Sends three texts before you finish reading the first one.',
     textingStyle: 'Double-texts, exclamation marks, warm chaos.',
-    avatarUrl: '/src/assets/images/avatar_maya_1798308815480.jpg',
+    avatarUrl: './src/assets/images/avatar_maya_1798308815480.jpg',
     avatarType: 'image',
     bgColor: '#F7E1CC',
     accentColor: '#C8602D',
@@ -26,7 +26,7 @@ export const CHARACTERS: Record<string, CharacterDef> = {
     age: '28',
     bio: 'Deadpan comedian disguised as a functioning adult. Unpredictable under pressure, somehow always finds a terrible pun.',
     textingStyle: 'Lowercase bursts, dry irony, risky timing.',
-    avatarUrl: '/src/assets/images/avatar_alex_1798308815752.jpg',
+    avatarUrl: './src/assets/images/avatar_alex_1798308815752.jpg',
     avatarType: 'image',
     bgColor: '#D6DDD4',
     accentColor: '#4B6350',
@@ -41,7 +41,7 @@ export const CHARACTERS: Record<string, CharacterDef> = {
     age: '29',
     bio: 'Warm, easygoing, and always ready with coffee — until a conversation gets too specific and he quietly changes the subject.',
     textingStyle: 'Calm phrasing, curious questions, occasional ellipses.',
-    avatarUrl: '/src/assets/images/avatar_ryan_1798308815589.jpg',
+    avatarUrl: './src/assets/images/avatar_ryan_1798308815589.jpg',
     avatarType: 'image',
     bgColor: '#CFDAE6',
     accentColor: '#3A5F80',
@@ -56,7 +56,7 @@ export const CHARACTERS: Record<string, CharacterDef> = {
     age: '28',
     bio: 'Sharp, observant, and impossible to bluff. Notices when timestamps do not match and cares deeply beneath the composure.',
     textingStyle: 'Crisp punctuation, zero fluff, razor-sharp receipts.',
-    avatarUrl: '/src/assets/images/avatar_nina_1798308817622.jpg',
+    avatarUrl: './src/assets/images/avatar_nina_1798308817622.jpg',
     avatarType: 'image',
     bgColor: '#D4EAE1',
     accentColor: '#1D6F63',
@@ -71,7 +71,7 @@ export const CHARACTERS: Record<string, CharacterDef> = {
     age: '44',
     bio: 'Intimidatingly concise in email and terrifyingly calm in group chats. Secretly appreciates competence and devastating dry humor.',
     textingStyle: 'Short sentences. Full periods. Occasional mercy.',
-    avatarUrl: '/src/assets/images/avatar_victor_1798308818089.jpg',
+    avatarUrl: './src/assets/images/avatar_victor_1798308818089.jpg',
     avatarType: 'image',
     bgColor: '#DDD3C7',
     accentColor: '#3F424A',
@@ -86,7 +86,7 @@ export const CHARACTERS: Record<string, CharacterDef> = {
     age: '27',
     bio: 'Impulsive, fearless, and permanently packing for a weekend trip that turns into an incident. Sends voice notes from strange places.',
     textingStyle: 'Rapid-fire ideas, impulsive voice notes, bold honesty.',
-    avatarUrl: '/src/assets/images/avatar_zoe_1798477887657.jpg',
+    avatarUrl: './src/assets/images/avatar_zoe_1798477887657.jpg',
     avatarType: 'image',
     bgColor: '#F5DFD6',
     accentColor: '#B84A39',
@@ -101,7 +101,7 @@ export const CHARACTERS: Record<string, CharacterDef> = {
     age: '30',
     bio: 'Quietly thoughtful and fiercely private. Chooses every word carefully, which makes his late-night texts hit twice as hard.',
     textingStyle: 'Measured sentences, reflective pauses, sincere warmth.',
-    avatarUrl: '/src/assets/images/avatar_adrian_1798477888074.jpg',
+    avatarUrl: './src/assets/images/avatar_adrian_1798477888074.jpg',
     avatarType: 'image',
     bgColor: '#DCE0EC',
     accentColor: '#48527A',
@@ -116,7 +116,7 @@ export const CHARACTERS: Record<string, CharacterDef> = {
     age: '31',
     bio: 'Confident, competitive, and allergic to weak excuses. Hard to impress, exhilarating to win over.',
     textingStyle: 'Direct, brisk, loves a bold comeback.',
-    avatarUrl: '/src/assets/images/avatar_elena_1798477889223.jpg',
+    avatarUrl: './src/assets/images/avatar_elena_1798477889223.jpg',
     avatarType: 'image',
     bgColor: '#EBDDE6',
     accentColor: '#7C3E5E',
@@ -131,7 +131,7 @@ export const CHARACTERS: Record<string, CharacterDef> = {
     age: '25',
     bio: 'Chart-topping vocalist hiding behind bad disguises and impulsive midnight DMs. Desperately craves one brutally normal friend.',
     textingStyle: 'Lowercase rush, chaotic voice notes, secret demo links.',
-    avatarUrl: '/src/assets/images/avatar_juno_1798525009297.jpg',
+    avatarUrl: './src/assets/images/avatar_juno_1798525009297.jpg',
     avatarType: 'image',
     bgColor: '#F9DFC4',
     accentColor: '#C8523B',
@@ -146,7 +146,7 @@ export const CHARACTERS: Record<string, CharacterDef> = {
     age: '24',
     bio: 'Runs entirely on iced coffee and suspicious confidence. Somehow turns every minor campus error into a minor legend.',
     textingStyle: 'Fast meme reactions, fake calm, questionable excuses.',
-    avatarUrl: '/src/assets/images/avatar_dev_1798525012426.jpg',
+    avatarUrl: './src/assets/images/avatar_dev_1798525012426.jpg',
     avatarType: 'image',
     bgColor: '#D6E1E6',
     accentColor: '#3B6E5C',
@@ -161,7 +161,7 @@ export const CHARACTERS: Record<string, CharacterDef> = {
     age: '27',
     bio: 'Knows everyone’s coffee order and half the neighborhood’s secrets. Never wastes an exclamation mark when a smirk works better.',
     textingStyle: 'Minimalist one-liners, crisp timing, dry warmth.',
-    avatarUrl: '/src/assets/images/avatar_cam_1798525012436.jpg',
+    avatarUrl: './src/assets/images/avatar_cam_1798525012436.jpg',
     avatarType: 'image',
     bgColor: '#CCD6D8',
     accentColor: '#385C66',

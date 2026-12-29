@@ -1,10 +1,10 @@
 # INBOX: Choose Your Chaos
 
-A commercial-style HTML5 branching chat simulation game built for Playgama and mobile/desktop web browsers. Players jump straight into **55 original scenarios** across **12 story categories**, where every reply shifts relationships, triggers cross-episode memory, and unlocks one of **186 distinct endings**.
+A commercial-style HTML5 branching chat simulation game built for Playgama and mobile/desktop web browsers. Players jump straight into **56 original scenarios** across **12 story categories**, where every reply shifts relationships, triggers cross-episode memory, and unlocks one of **190 distinct endings**.
 
 ## Highlights
 
-- **55 Unique Playable Scenarios** (**568 authored dialogue nodes**, **320 player choices**, **186 endings**):
+- **56 Unique Playable Scenarios** (**587 authored dialogue nodes**, **329 player choices**, **190 endings**):
   - **20 deep core episodes** (`src/data/episodes/`) with cross-episode memory flags (**43 unique flags**)
   - **33 structured JSON scenarios and 2 original case files** (`src/data/scenarios/*.json`) easily extendable without touching UI code
 - **All 12 Story Categories** (4–5 unique scenarios each): Workplace Comedy, Relationship Drama, Stranger Texts, Funny Misunderstandings, School & College, Friendship & Betrayal, Family Conversations, Mystery Investigations, Awkward Social, Celebrity Encounters, Group Chat Chaos, and Unexpected Secrets.
@@ -36,3 +36,6 @@ An upload-ready archive is packaged at `inbox-choose-your-chaos-playgama.zip` (`
 - The case-file notebook shows only received clues from the current conversation; rewinding clears later clues.
 - Surprise Me, unread/in-progress/played filters, and an immediate featured case make discovery easier.
 - GitHub Actions validates the graphs, runs engine tests and creates a fresh build artifact. The older ZIPs in the repository are historical exports, not this updated build.
+
+## Quality update
+The Midnight Relay adds two optional timeline-ordering investigations and a connected story arc. Save backups are available in Settings; valid platform storage can supplement local storage. CI validates the graph and engine, builds a production bundle and exercises browser gameplay. Publishing approval and real-player retention require separate measurement.

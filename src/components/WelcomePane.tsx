@@ -38,7 +38,7 @@ export const WelcomePane: React.FC<WelcomePaneProps> = ({
               alt="INBOX: Choose Your Chaos illustrated cover"
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover" decoding="async"
             />
           ) : (
             <div className="w-full h-full bg-gradient-to-br from-[#C8602D] via-[#8C4332] to-[#1D4E56]" />
@@ -67,7 +67,7 @@ export const WelcomePane: React.FC<WelcomePaneProps> = ({
               INBOX: Choose Your Chaos
             </h1>
             <p className="mt-2 text-sm sm:text-[15px] text-white/85 max-w-lg leading-relaxed">
-              Wrong group chats, awkward dates, celebrity DMs, campus blunders, and midnight secrets — every reply changes what happens next.
+              Reply to fictional messages, discover surprising outcomes, and return to earlier decisions to explore a different ending.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <button
@@ -75,7 +75,7 @@ export const WelcomePane: React.FC<WelcomePaneProps> = ({
                 onClick={() => onStartEpisode(firstEp)}
                 className="min-h-[46px] px-6 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold flex items-center gap-2 transition-colors shadow-sm whitespace-nowrap shrink-0"
               >
-                <span>Start Episode 1</span>
+                <span>Start your first story</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

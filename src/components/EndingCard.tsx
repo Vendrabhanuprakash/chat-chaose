@@ -35,7 +35,7 @@ export const EndingCard: React.FC<EndingCardProps> = ({
   onJumpCheckpoint,
   onBackToInbox,
 }) => {
-  const [shareState, setShareState] = useState<'idle' | 'done'>('idle');
+  const [shareState, setShareState] = useState<'idle' | 'done' | 'unavailable'>('idle');
   const achievement = newlyUnlockedAchievementId
     ? ACHIEVEMENTS.find((a) => a.id === newlyUnlockedAchievementId)
     : undefined;
@@ -48,7 +48,7 @@ export const EndingCard: React.FC<EndingCardProps> = ({
     if (res === 'shared' || res === 'copied') {
       setShareState('done');
       window.setTimeout(() => setShareState('idle'), 2200);
-    }
+    } else { setShareState('unavailable'); }
   };
 
   return (
@@ -117,6 +117,7 @@ export const EndingCard: React.FC<EndingCardProps> = ({
                   {unlockedEndingIds.length}/{episode.endings.length}
                 </span>
               </div>
+              <div className="cc-ending-progress" role="progressbar" aria-label="Endings discovered" aria-valuemin={0} aria-valuemax={episode.endings.length} aria-valuenow={unlockedEndingIds.length}><div style={{width:`${Math.min(100,100*unlockedEndingIds.length/episode.endings.length)}%`,background:ending.accentColor}} /></div>
               <div className="grid grid-cols-1 gap-1.5">
                 {episode.endings.map((ed) => {
                   const found = unlockedEndingIds.includes(ed.id);
@@ -150,7 +151,7 @@ export const EndingCard: React.FC<EndingCardProps> = ({
                   onClick={onNextEpisode}
                   className="min-h-[46px] px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
                 >
-                  <span>Next Story</span>
+                  <span>{episode.id==='ep54_gallery_switch'?'Continue story arc':'Next Story'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               )}
@@ -187,7 +188,7 @@ export const EndingCard: React.FC<EndingCardProps> = ({
                 ) : (
                   <>
                     <Share2 className="w-3.5 h-3.5" />
-                    <span>Share Ending</span>
+                    <span>{shareState === 'unavailable' ? 'Sharing unavailable · retry' : 'Share Ending'}</span>
                   </>
                 )}
               </button>

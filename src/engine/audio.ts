@@ -20,9 +20,10 @@ class SoundEngine {
   private musicEnabled = false;
   private musicTimer: number | null = null;
   private musicStep = 0;
+  private blocked = false;
 
   private ensureContext(): AudioContext | null {
-    if (typeof window === 'undefined') return null;
+    if (this.blocked || typeof window === 'undefined') return null;
     if (!this.ctx) {
       const AC =
         window.AudioContext ||
@@ -48,7 +49,7 @@ class SoundEngine {
     this.sfxEnabled = sfxEnabled;
     const wasMusic = this.musicEnabled;
     this.musicEnabled = musicEnabled;
-    if (musicEnabled && !wasMusic) {
+    if (musicEnabled && !wasMusic && !this.blocked) {
       this.startAmbient();
     } else if (!musicEnabled && wasMusic) {
       this.stopAmbient();
@@ -56,6 +57,7 @@ class SoundEngine {
   }
 
   public pause(): void {
+    this.blocked = true;
     this.stopAmbient();
     if (this.ctx && this.ctx.state === 'running') {
       this.ctx.suspend().catch(() => {});
@@ -63,13 +65,14 @@ class SoundEngine {
   }
 
   public resume(): void {
+    this.blocked = false;
     if (this.musicEnabled) {
       this.startAmbient();
     }
   }
 
   public play(name: SfxName): void {
-    if (!this.sfxEnabled) return;
+    if (this.blocked || !this.sfxEnabled) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
 

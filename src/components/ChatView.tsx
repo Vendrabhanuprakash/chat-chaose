@@ -49,6 +49,7 @@ import { Avatar, GroupAvatar } from './Avatar';
 import { ImageAttachmentCard, VoiceNoteCard } from './AttachmentCard';
 import { StickerCard } from './StickerCard';
 import { EndingCard } from './EndingCard';
+import { OrderingPuzzle } from './OrderingPuzzle';
 
 interface ChatViewProps {
   episode: Episode;
@@ -58,6 +59,7 @@ interface ChatViewProps {
   hintsUnlockedForNodes: string[];
   sfxEnabled: boolean;
   instantMode: boolean;
+  paused?: boolean;
   hasNextEpisode: boolean;
   recommendations: Episode[];
   onUpdateProgress: (
@@ -84,6 +86,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
   hintsUnlockedForNodes,
   sfxEnabled,
   instantMode,
+  paused = false,
   hasNextEpisode,
   recommendations,
   onUpdateProgress,
@@ -102,6 +105,9 @@ export const ChatView: React.FC<ChatViewProps> = ({
   const [relToast, setRelToast] = useState<string | null>(null);
   const [showCheckpoints, setShowCheckpoints] = useState(false);
   const [showCaseFile, setShowCaseFile] = useState(false);
+  const [showPuzzle, setShowPuzzle] = useState(false);
+  const [readingHistory, setReadingHistory] = useState(false);
+  const followLatestRef = useRef(true);
   const [hintBusy, setHintBusy] = useState(false);
   const choiceLockRef = useRef(false);
   const hintBusyRef = useRef(false);
@@ -141,6 +147,9 @@ export const ChatView: React.FC<ChatViewProps> = ({
     setHintFeedback(null);
     setShowCheckpoints(false);
     setShowCaseFile(false);
+    setShowPuzzle(false);
+    followLatestRef.current = true;
+    setReadingHistory(false);
     setNewlyUnlockedAch(null);
     finishedReportedRef.current = null;
 
@@ -187,11 +196,11 @@ export const ChatView: React.FC<ChatViewProps> = ({
     const el = scrollRef.current;
     if (!el) return;
     window.requestAnimationFrame(() => {
-      el.scrollTo({ top: el.scrollHeight, behavior: instantMode ? 'auto' : 'smooth' });
+      if (followLatestRef.current) el.scrollTo({ top: el.scrollHeight, behavior: 'auto' });
     });
   }, [progress.history.length, typingSpeaker, showChoices, instantMode]);
 
-  useEffect(() => { choiceLockRef.current = false; }, [episode.id, progress.currentNodeId]);
+  useEffect(() => { choiceLockRef.current = false; setShowPuzzle(false); }, [episode.id, progress.currentNodeId]);
 
   const cancelTimer = () => {
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
@@ -200,7 +209,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
   // Core message stepper
   useEffect(() => {
-    if (showCaseFile || showCheckpoints) { setTypingSpeaker(null); return; }
+    if (paused || showCaseFile || showCheckpoints) { setTypingSpeaker(null); return; }
     if (progress.isFinished || !currentNode) {
       setTypingSpeaker(null);
       return;
@@ -383,10 +392,11 @@ export const ChatView: React.FC<ChatViewProps> = ({
     instantMode,
     showCaseFile,
     showCheckpoints,
+    paused,
   ]);
 
   const handleSelectChoice = (choice: ChoiceOption) => {
-    if (choiceLockRef.current || !showChoices || showCaseFile || showCheckpoints || pendingEnding) return;
+    if (paused || choiceLockRef.current || !showChoices || showCaseFile || showCheckpoints || pendingEnding) return;
     choiceLockRef.current = true;
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
@@ -455,7 +465,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
   // Keyboard shortcuts: 1-4 to pick reply option quickly
   useEffect(() => {
-    if (!showChoices || availableChoices.length === 0 || pendingEnding || showCaseFile || showCheckpoints) return;
+    if (paused || !showChoices || availableChoices.length === 0 || pendingEnding || showCaseFile || showCheckpoints) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       const idx = parseInt(e.key, 10) - 1;
@@ -465,7 +475,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [showChoices, availableChoices, pendingEnding, showCaseFile, showCheckpoints]);
+  }, [showChoices, availableChoices, pendingEnding, showCaseFile, showCheckpoints, paused]);
 
   const handleRequestHint = async () => {
     if (!currentNode?.hintText || hintBusyRef.current) return;
@@ -494,7 +504,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
   };
 
   const handleSkipCurrentTyping = () => {
-    if (!typingSpeaker || !currentNode || timerRef.current === null) return;
+    if (paused || !typingSpeaker || !currentNode || timerRef.current === null) return;
     window.clearTimeout(timerRef.current);
     timerRef.current = null;
     const curProg = stateRef.current.progress;
@@ -541,6 +551,9 @@ export const ChatView: React.FC<ChatViewProps> = ({
     setShowChoices(false);
     finishedReportedRef.current = null;
     setShowCaseFile(false);
+    setShowPuzzle(false);
+    followLatestRef.current = true;
+    setReadingHistory(false);
     choiceLockRef.current = false;
     onUpdateProgress(rewindToCheckpoint(progress, cp), globalFlags, cp.relationships);
   };
@@ -752,6 +765,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
       {/* Message Stream */}
       <div
         ref={scrollRef}
+        onScroll={(event) => { const el=event.currentTarget; const near=el.scrollHeight-el.scrollTop-el.clientHeight < 96; followLatestRef.current=near; setReadingHistory(!near); }}
         onClick={handleSkipCurrentTyping}
         role="log"
         aria-label="Conversation messages"
@@ -1005,10 +1019,11 @@ export const ChatView: React.FC<ChatViewProps> = ({
         </div>
       </div>
 
+      {readingHistory && <button type="button" className="cc-latest" onClick={() => { followLatestRef.current = true; setReadingHistory(false); const el=scrollRef.current; if(el) el.scrollTop=el.scrollHeight; }}>↓ Latest messages</button>}
       {/* Bottom Reply Choice Drawer */}
       <footer className="cc-replies safe-bottom shrink-0 bg-[var(--bg-surface)] border-t border-[var(--border-hairline)] px-3 sm:px-6 py-3 z-20">
         <div className="max-w-2xl mx-auto">
-          {showChoices && availableChoices.length > 0 ? (
+          {paused ? <div role="status" className="min-h-[44px] flex items-center justify-center text-sm text-[var(--text-secondary)]">Conversation paused</div> : showChoices && availableChoices.length > 0 ? (
             <div className="space-y-2 animate-screen-fade">
               <div className="flex items-center justify-between gap-2 px-1">
                 <span className="text-[11px] font-medium text-[var(--text-muted)]">
@@ -1022,11 +1037,15 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     className="flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] hover:opacity-80 transition-opacity"
                   >
                     <Lightbulb className="w-3.5 h-3.5" />
-                    <span>{hintBusy ? 'Loading…' : isHintUnlocked ? 'Show hint again' : 'Show hint'}</span>
+                    <span>{hintBusy ? 'Loading…' : isHintUnlocked ? 'Show hint again' : playgama.canShowRewarded() ? 'Watch ad for hint' : 'Show hint'}</span>
                   </button>
                 )}
               </div>
 
+              {currentNode?.orderingPuzzle && <div className="space-y-2">
+                <button type="button" className="cc-puzzle-toggle" aria-expanded={showPuzzle} onClick={() => setShowPuzzle(v=>!v)}>{showPuzzle ? 'Hide puzzle' : progress.flags.includes(currentNode.orderingPuzzle.solvedFlag) ? 'Review completed puzzle' : 'Open investigation puzzle'}</button>
+                {showPuzzle && <OrderingPuzzle key={currentNode.id} puzzle={currentNode.orderingPuzzle} solved={progress.flags.includes(currentNode.orderingPuzzle.solvedFlag)} onSolve={() => { if (paused || showCaseFile || showCheckpoints) return; const latest=stateRef.current.progress; if(latest.currentNodeId!==currentNode.id || !currentNode.orderingPuzzle) return; soundEngine.play('achievement'); onUpdateProgress({...latest,flags:appendUniqueFlags(latest.flags,[currentNode.orderingPuzzle.solvedFlag]),lastPlayedAt:Date.now()}); }} />}
+              </div>}
               {hintFeedback && (
                 <div className="px-3 py-2 rounded-xl bg-[var(--accent-soft)] text-xs text-[var(--text-primary)]">
                   {hintFeedback}
@@ -1071,9 +1090,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
             </div>
           ) : (
             <div className="min-h-[44px] flex items-center justify-center text-xs text-[var(--text-muted)]">
-              {typingChar
-                ? `Tap chat to skip · ${typingChar.name} is replying...`
-                : 'Following conversation...'}
+              {typingChar ? <button type="button" className="min-h-[44px] px-3" onClick={handleSkipCurrentTyping}>Skip typing · {typingChar.name} is replying…</button> : 'Following conversation...'}
             </div>
           )}
         </div>

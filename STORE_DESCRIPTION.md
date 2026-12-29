@@ -1,10 +1,10 @@
 # Store Description — INBOX: Choose Your Chaos
 
 ## Short Tagline
-Fifty-three chaotic conversations. 179 endings. Every reply changes the story.
+Fifty-six chaotic conversations. 190 endings. Every reply changes the story.
 
 ## Full Description
-Think fast before they stop typing. **INBOX: Choose Your Chaos** drops you straight into **53 original texting scenarios** across 12 genres: Workplace Comedy, Relationship Drama, Stranger Texts, Funny Misunderstandings, School & College, Friendship & Betrayal, Family Conversations, Mystery Investigations, Awkward Social, Celebrity Encounters, Group Chat Chaos, and Unexpected Secrets.
+Think fast before they stop typing. **INBOX: Choose Your Chaos** drops you straight into **56 original texting scenarios** across 12 genres: Workplace Comedy, Relationship Drama, Stranger Texts, Funny Misunderstandings, School & College, Friendship & Betrayal, Family Conversations, Mystery Investigations, Awkward Social, Celebrity Encounters, Group Chat Chaos, and Unexpected Secrets.
 
 Accidentally roast your boss in a 14-person channel. Save your roommate from a purple ceiling-foam explosion. Keep an indie pop star's unreleased demo secret. Catch contradictions hidden inside evidence cards, jump between private DMs and frantic group chats, drop reaction stickers, and answer fictional incoming calls.
 

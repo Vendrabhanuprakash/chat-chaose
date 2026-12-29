@@ -8,6 +8,7 @@ import {
 } from '../src/data/episodes';
 import {
   appendUniqueFlags,
+  isCorrectOrder,
   applyRelationshipDeltas,
   createCheckpoint,
   collectCaseClues,
@@ -21,7 +22,7 @@ import {
   rewindToCheckpoint,
 } from '../src/engine/engine';
 import { haptics } from '../src/engine/haptics';
-import { createDefaultSave, loadSave, persistSave, clearSave } from '../src/engine/storage';
+import { createDefaultSave, loadSave, persistSave, clearSave, normalizeSave, parseSaveBackup } from '../src/engine/storage';
 import { validateAllEpisodes } from '../src/engine/validator';
 
 let passed = 0;
@@ -295,6 +296,44 @@ test('Reset removes legacy save so progress cannot resurrect', () => {
     clearSave(buildInitialRelationships());
     assert.deepEqual(loadSave(buildInitialRelationships()).globalFlags, []);
   } finally { (globalThis as { window?: unknown }).window = original; }
+});
+
+test('Relay puzzles are valid permutations and unlock genuine conditional choices', () => {
+  const ep=ALL_EPISODES.find(e=>e.number===56)!;
+  const rels=buildInitialRelationships();
+  const puzzles=ep.nodes.filter(n=>n.orderingPuzzle);
+  assert.equal(puzzles.length,2);
+  for(const node of puzzles){
+    const p=node.orderingPuzzle!;
+    const ids=p.items.map(i=>i.id);
+    assert.equal(new Set(ids).size,ids.length);
+    assert.deepEqual([...ids].sort(),[...p.correctOrder].sort());
+    assert.ok(isCorrectOrder(p.correctOrder,p.correctOrder));
+    assert.ok(!isCorrectOrder([...p.correctOrder].reverse(),p.correctOrder));
+    assert.ok(!isCorrectOrder([p.correctOrder[0]],p.correctOrder));
+    const gated=node.choices!.find(ch=>ch.condition?.flag===p.solvedFlag)!;
+    assert.ok(gated);
+    assert.ok(!getAvailableChoices(node,[],[],rels).includes(gated));
+    assert.ok(getAvailableChoices(node,[p.solvedFlag],[],rels).includes(gated));
+  }
+  const node=ep.nodes.find(n=>n.id==='r13')!;
+  assert.equal(resolveNextNodeId(node,['relay_delivery','relay_ordered'],[],rels),'r15');
+  assert.equal(resolveNextNodeId(node,['relay_delivery'],[],rels),'r14');
+});
+
+test('Save normalization and backup reject malformed progress without losing valid discoveries',()=>{
+  const initial=buildInitialRelationships();
+  assert.equal(normalizeSave(null,initial),null);
+  assert.equal(parseSaveBackup('not json',initial),null);
+  assert.equal(parseSaveBackup('{"version":3,"episodes":[]}',initial),null);
+  const ep=ALL_EPISODES.find(e=>e.number===56)!;
+  const raw={...createDefaultSave(initial),settings:{textSize:'invalid',musicEnabled:'yes'},episodes:{[ep.id]:{currentNodeId:'gone',unlockedEndingIds:['relay_both','fake'],completedCount:1}}};
+  const cleaned=normalizeSave(raw,initial)!;
+  assert.equal(cleaned.settings.textSize,'md');
+  assert.equal(cleaned.settings.musicEnabled,false);
+  assert.equal(cleaned.episodes[ep.id].currentNodeId,ep.startNodeId);
+  assert.deepEqual(cleaned.episodes[ep.id].unlockedEndingIds,['relay_both']);
+  assert.ok(parseSaveBackup(JSON.stringify(cleaned),initial));
 });
 
 console.log(`\nALL ${passed} AUTOMATED TEST SUITES PASSED.`);

@@ -138,6 +138,15 @@ export interface ChoiceOption {
   sfx?: 'incoming' | 'outgoing' | 'comedy' | 'suspense' | 'emotional' | 'shock' | 'ping' | 'achievement';
 }
 
+export interface OrderingPuzzle {
+  title: string;
+  prompt: string;
+  items: { id: string; label: string }[];
+  correctOrder: string[];
+  solvedFlag: string;
+  successText: string;
+}
+
 export interface DialogueNode {
   id: string;
   speaker: string; // characterId or 'player' or 'system'
@@ -164,6 +173,7 @@ export interface DialogueNode {
   endingId?: string;
   unlockAchievement?: string;
   hintText?: string;
+  orderingPuzzle?: OrderingPuzzle;
   memoryTag?: string; // optional label shown subtly when a past-episode flag fires
   condition?: Condition; // if unmet, node may be skipped by conditionalNext or shown fallback
 }
@@ -297,6 +307,7 @@ export interface DailyChallenge {
 
 export interface SaveData {
   version: number;
+  savedAt?: number;
   activeEpisodeId: string | null;
   episodes: Record<string, EpisodeProgress>;
   globalFlags: string[];
