@@ -1,0 +1,661 @@
+[
+  {
+    "id": "sc36_mom_marketplace",
+    "number": 36,
+    "title": "The $4 Vintage Chair",
+    "category": "family",
+    "collectionId": "social_chaos",
+    "tagline": "Mom accidentally priced Dad's prized patio chair at $4 instead of $400.",
+    "previewText": "WHY ARE THREE STRANGERS IN OUR DRIVEWAY?",
+    "previewTime": "08:52",
+    "unreadCount": 4,
+    "isGroup": true,
+    "participants": ["mom", "uncle", "tessa"],
+    "primaryCharacter": "mom",
+    "estimatedMinutes": 2,
+    "mood": "bright",
+    "startNodeId": "fam1_01",
+    "nodes": [
+      {
+        "id": "fam1_01",
+        "speaker": "mom",
+        "text": "URGENT. I listed your father's restored teak chair for $4 instead of $400. Four collectors and a golden retriever just parked outside.",
+        "expression": "shocked",
+        "next": "fam1_02"
+      },
+      {
+        "id": "fam1_02",
+        "speaker": "uncle",
+        "text": "Ask for $450 and call it an auction... I've seen this on TV.",
+        "expression": "smirk",
+        "next": "fam1_03"
+      },
+      {
+        "id": "fam1_03",
+        "speaker": "tessa",
+        "text": "One guy is holding a crisp $5 bill like he's winning a championship.",
+        "expression": "amused",
+        "choices": [
+          { "id": "fam1_c1", "text": "Tell Mom to politely mark the listing 'Sold' and apologize for the typo", "next": "fam1_polite", "tone": "calm" },
+          { "id": "fam1_c2", "text": "Run Uncle Dan's driveway auction plan immediately", "next": "fam1_auction", "tone": "bold" },
+          { "id": "fam1_c3", "text": "Swap it for the squeaky plastic stool and see who notices", "next": "fam1_stool", "tone": "funny" }
+        ]
+      },
+      {
+        "id": "fam1_polite",
+        "speaker": "mom",
+        "text": "They laughed, wished us well, and one lady even traded me two zucchini loaves for our trouble! Love, Mom",
+        "expression": "happy",
+        "endingId": "end_fam1_bread",
+        "unlockAchievement": "family_peacemaker"
+      },
+      {
+        "id": "fam1_auction",
+        "speaker": "uncle",
+        "text": "Sold for $460! Your father thinks we are geniuses! I deserve a trophy.",
+        "expression": "happy",
+        "endingId": "end_fam1_profit"
+      },
+      {
+        "id": "fam1_stool",
+        "speaker": "tessa",
+        "text": "Someone offered $12 for the squeaky stool because they thought it was 'ironic mid-century.' Dad is crying laughing.",
+        "expression": "amused",
+        "endingId": "end_fam1_stool"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_fam1_bread",
+        "title": "Zucchini Bread Diplomacy",
+        "subtitle": "Polite honesty pays in snacks",
+        "summary": "Owning the typo diffused the driveway stampede peacefully and netted fresh homemade loaves.",
+        "speaker": "mom",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#2E6F52",
+        "quote": "Traded me two zucchini loaves for our trouble!"
+      },
+      {
+        "id": "end_fam1_profit",
+        "title": "Driveway Sotheby's",
+        "subtitle": "Sold above asking price",
+        "summary": "Uncle Dan actually sold the chair for $60 over the intended price before Dad even finished his coffee.",
+        "speaker": "uncle",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#9A6330",
+        "quote": "Sold for $460! I deserve a trophy."
+      },
+      {
+        "id": "end_fam1_stool",
+        "title": "Ironic Mid-Century",
+        "subtitle": "Sold the wrong chair",
+        "summary": "Dad kept his prized teak chair AND somehow made $12 off a garage stool nobody wanted.",
+        "speaker": "tessa",
+        "expression": "amused",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "They thought it was ironic mid-century."
+      }
+    ]
+  },
+  {
+    "id": "sc37_sibling_coverup",
+    "number": 37,
+    "title": "Dog in a Grad Cap",
+    "category": "family",
+    "collectionId": "social_chaos",
+    "tagline": "Tessa needs an instant alibi for why the dog is dressed as a scholar.",
+    "previewText": "Say it was for a documentary. Do not ask.",
+    "previewTime": "14:55",
+    "unreadCount": 2,
+    "isGroup": false,
+    "participants": ["tessa", "mom"],
+    "primaryCharacter": "tessa",
+    "estimatedMinutes": 2,
+    "mood": "bright",
+    "startNodeId": "fam2_01",
+    "nodes": [
+      {
+        "id": "fam2_01",
+        "speaker": "tessa",
+        "text": "Emergency. I borrowed Dad's old graduation tassel for Biscuit's photo shoot. Mom just walked in with her phone out.",
+        "expression": "worried",
+        "next": "fam2_02"
+      },
+      {
+        "id": "fam2_02",
+        "speaker": "tessa",
+        "text": "If she sends it to Uncle Dan it becomes our Christmas card. What's the cover story?",
+        "expression": "embarrassed",
+        "choices": [
+          { "id": "fam2_c1", "text": "Lean in: 'Congratulate Biscuit on graduating obedience school with honors'", "next": "fam2_honors", "tone": "funny" },
+          { "id": "fam2_c2", "text": "Tell her it's a heartfelt tribute to Dad's alma mater", "next": "fam2_tribute", "tone": "sly" },
+          { "id": "fam2_c3", "text": "Just admit it's ridiculously cute and accept Christmas card destiny", "next": "fam2_card", "tone": "honest" }
+        ]
+      },
+      {
+        "id": "fam2_honors",
+        "speaker": "tessa",
+        "text": "Uncle Dan just texted 'Proud of our first valedictorian.' I hate how well that worked.",
+        "expression": "amused",
+        "endingId": "end_fam2_valedictorian"
+      },
+      {
+        "id": "fam2_tribute",
+        "speaker": "tessa",
+        "text": "Dad teared up and bought Biscuit a steak treat. We are officially untouchable.",
+        "expression": "happy",
+        "endingId": "end_fam2_steak"
+      },
+      {
+        "id": "fam2_card",
+        "speaker": "mom",
+        "text": "Too late, already ordered 80 holiday cards! Biscuit looks very handsome. Love, Mom",
+        "expression": "happy",
+        "endingId": "end_fam2_card"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_fam2_valedictorian",
+        "title": "Class Valedictorian",
+        "subtitle": "Magna Cum Woof",
+        "summary": "The whole extended family proudly cheered Biscuit's completely fictional honors degree.",
+        "speaker": "tessa",
+        "expression": "amused",
+        "rarity": "chaos",
+        "accentColor": "#9B3D60",
+        "quote": "Proud of our first valedictorian."
+      },
+      {
+        "id": "end_fam2_steak",
+        "title": "Alumni Immunity",
+        "subtitle": "Emotional deflection succeeded",
+        "summary": "Dad loved the tribute so much nobody got grounded—and Biscuit dined like royalty.",
+        "speaker": "tessa",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#2E6F52",
+        "quote": "We are officially untouchable."
+      },
+      {
+        "id": "end_fam2_card",
+        "title": "80 Holiday Cards",
+        "subtitle": "Resistance was futile",
+        "summary": "By December, Biscuit's tiny graduation cap hung on every refrigerator in three states.",
+        "speaker": "mom",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#9A6330",
+        "quote": "Already ordered 80 holiday cards!"
+      }
+    ]
+  },
+  {
+    "id": "sc38_grandma_crypto",
+    "number": 38,
+    "title": "Nice Family Tacos",
+    "category": "family",
+    "collectionId": "social_chaos",
+    "tagline": "Mom heard the group talking about NFTs and planned Tuesday dinner around it.",
+    "previewText": "I bought cilantro and corn tortillas for everyone's NFT night!",
+    "previewTime": "16:12",
+    "unreadCount": 3,
+    "isGroup": true,
+    "participants": ["mom", "uncle", "tessa"],
+    "primaryCharacter": "mom",
+    "estimatedMinutes": 2,
+    "mood": "bright",
+    "startNodeId": "fam3_01",
+    "nodes": [
+      {
+        "id": "fam3_01",
+        "speaker": "mom",
+        "text": "I heard you kids talking about NFTs! So I bought fresh tortillas and salsa for Nice Family Tacos tonight!",
+        "expression": "happy",
+        "next": "fam3_02"
+      },
+      {
+        "id": "fam3_02",
+        "speaker": "tessa",
+        "text": "PLEASE do not correct her. I am begging you on my knees.",
+        "expression": "embarrassed",
+        "choices": [
+          { "id": "fam3_c1", "text": "Celebrate enthusiastically: 'Best investment we've ever made!'", "next": "fam3_taco", "tone": "kind" },
+          { "id": "fam3_c2", "text": "Ask Uncle Dan to explain blockchain over guacamole", "next": "fam3_guac", "tone": "funny" },
+          { "id": "fam3_c3", "text": "Gently explain the acronym—and still demand tacos", "next": "fam3_real", "tone": "honest" }
+        ]
+      },
+      {
+        "id": "fam3_taco",
+        "speaker": "mom",
+        "text": "See? I ALWAYS understand internet trends! Extra lime for everyone. Love, Mom",
+        "expression": "happy",
+        "endingId": "end_fam3_taco"
+      },
+      {
+        "id": "fam3_guac",
+        "speaker": "uncle",
+        "text": "Blockchain is basically when you put two chains on a bicycle so nobody steals the guac...",
+        "expression": "smirk",
+        "endingId": "end_fam3_guac"
+      },
+      {
+        "id": "fam3_real",
+        "speaker": "mom",
+        "text": "Oh, digital pictures? Goodness, my tacos are MUCH better value. Dinner at 6:30!",
+        "expression": "amused",
+        "endingId": "end_fam3_value"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_fam3_taco",
+        "title": "Permanent Taco Tradition",
+        "subtitle": "Never ruin a great misunderstanding",
+        "summary": "Your family silently agreed to keep Mom's definition forever. NFT Tuesdays are now mandatory.",
+        "speaker": "mom",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#2E6F52",
+        "quote": "I ALWAYS understand internet trends!"
+      },
+      {
+        "id": "end_fam3_guac",
+        "title": "Guacamole Economics",
+        "subtitle": "Zero accuracy, maximum confidence",
+        "summary": "Uncle Dan delivered a 14-minute keynote about bicycle chains while everyone finished the chips.",
+        "speaker": "uncle",
+        "expression": "smirk",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "Two chains so nobody steals the guac."
+      },
+      {
+        "id": "end_fam3_value",
+        "title": "Tangible Assets",
+        "subtitle": "Mom wins economics",
+        "summary": "Even after learning the truth, everyone agreed crispy tacos beat digital tokens hands down.",
+        "speaker": "mom",
+        "expression": "amused",
+        "rarity": "rare",
+        "accentColor": "#9A6330",
+        "quote": "My tacos are MUCH better value."
+      }
+    ]
+  },
+  {
+    "id": "sc39_autocorrect_vows",
+    "number": 39,
+    "title": "Autocorrected Sink",
+    "category": "misunderstandings",
+    "collectionId": "essentials",
+    "tagline": "You asked your landlord to fix the 'leaky sink.' Autocorrect sent poetry.",
+    "previewText": "I am deeply flattered, though I am also married.",
+    "previewTime": "12:04",
+    "unreadCount": 2,
+    "isGroup": false,
+    "participants": ["victor"],
+    "primaryCharacter": "victor",
+    "estimatedMinutes": 2,
+    "mood": "bright",
+    "startNodeId": "m1_01",
+    "nodes": [
+      {
+        "id": "m1_01",
+        "speaker": "system",
+        "type": "system",
+        "text": "Sent earlier: 'Hey, my kitchen heart still drips every night when I think of you. Can you come squeeze my pipe Tuesday?'",
+        "next": "m1_02"
+      },
+      {
+        "id": "m1_02",
+        "speaker": "victor",
+        "text": "I am assuming your phone is possessed. Also, I own this office floor, not your kitchen—though I appreciate the lyrical urgency.",
+        "expression": "shocked",
+        "choices": [
+          { "id": "m1_c1", "text": "Send a screaming sweat-smile sticker and apologize 4 times rapidly", "next": "m1_panic", "tone": "funny" },
+          { "id": "m1_c2", "text": "Politely send the exact screenshot of your cracked faucet and move on", "next": "m1_photo", "tone": "calm" },
+          { "id": "m1_c3", "text": "Claim you're testing a dramatic romance script for marketing", "next": "m1_script", "tone": "sly" }
+        ]
+      },
+      {
+        "id": "m1_panic",
+        "speaker": "victor",
+        "text": "Breathe. It happens. My plumber cousin actually works Tuesdays—sending his number, plus a recommendation to disable predictive text.",
+        "expression": "amused",
+        "endingId": "end_m1_plumber"
+      },
+      {
+        "id": "m1_photo",
+        "speaker": "victor",
+        "text": "Crystal clear. Definitely a leak, zero poetry. Let's never speak of 'kitchen heart' in a Monday standup.",
+        "expression": "smirk",
+        "endingId": "end_m1_truce"
+      },
+      {
+        "id": "m1_script",
+        "speaker": "victor",
+        "text": "Honestly? That tagline was better than our Q3 copy. Keep writing. Send the plumber invoice to maintenance, not HR.",
+        "expression": "happy",
+        "endingId": "end_m1_copy"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_m1_plumber",
+        "title": "Plumber Referral",
+        "subtitle": "Embarrassment turned practical",
+        "summary": "Your director laughed it off and connected you with the fastest plumber in the city.",
+        "speaker": "victor",
+        "expression": "amused",
+        "rarity": "common",
+        "accentColor": "#3F424A",
+        "quote": "Recommendation to disable predictive text."
+      },
+      {
+        "id": "end_m1_truce",
+        "title": "Standup Silence Pact",
+        "subtitle": "Mutual amnesia agreed",
+        "summary": "Both of you professionally erased the words 'kitchen heart' from human memory forever.",
+        "speaker": "victor",
+        "expression": "smirk",
+        "rarity": "rare",
+        "accentColor": "#2E6F52",
+        "quote": "Definitely a leak, zero poetry."
+      },
+      {
+        "id": "end_m1_copy",
+        "title": "Viral Tagline",
+        "subtitle": "Autocorrect got a promotion",
+        "summary": "Your disastrous typo accidentally inspired a cheeky ad pitch that stole the whole brainstorm.",
+        "speaker": "victor",
+        "expression": "happy",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "Better than our Q3 copy."
+      }
+    ]
+  },
+  {
+    "id": "sc40_barista_cup",
+    "number": 40,
+    "title": "Cup Margin Mystery",
+    "category": "misunderstandings",
+    "collectionId": "essentials",
+    "tagline": "Cam wrote '7PM — RED DOOR' on your iced oat latte and vanished.",
+    "previewText": "Wait. That cup belonged to the theater stagehand.",
+    "previewTime": "15:18",
+    "unreadCount": 2,
+    "isGroup": false,
+    "participants": ["cam"],
+    "primaryCharacter": "cam",
+    "estimatedMinutes": 2,
+    "mood": "warm",
+    "startNodeId": "m2_01",
+    "nodes": [
+      {
+        "id": "m2_01",
+        "speaker": "cam",
+        "text": "Quick panic check: did your iced oat latte say '7PM — RED DOOR' in black sharpie?",
+        "expression": "embarrassed",
+        "next": "m2_02"
+      },
+      {
+        "id": "m2_02",
+        "speaker": "cam",
+        "text": "Because either you just got accidentally invited to an underground jazz rehearsal... or I wrote it on the wrong cup.",
+        "expression": "smirk",
+        "choices": [
+          { "id": "m2_c1", "text": "Show up at 7PM anyway—it sounds cooler than laundry", "next": "m2_show", "tone": "bold" },
+          { "id": "m2_c2", "text": "Offer to return the cup note so the real guest isn't lost", "next": "m2_return", "tone": "kind" },
+          { "id": "m2_c3", "text": "Joke that your secret spy mission starts at dusk", "next": "m2_spy", "tone": "funny" }
+        ]
+      },
+      {
+        "id": "m2_show",
+        "speaker": "cam",
+        "text": "Honestly, you can come. It's my friend's rooftop vinyl set above the bakery. Dress warm, bring curiosity.",
+        "expression": "happy",
+        "endingId": "end_m2_jazz"
+      },
+      {
+        "id": "m2_return",
+        "speaker": "cam",
+        "text": "You're genuinely thoughtful. The real guest just grabbed it laughing—and left a pair of spare passes for you as a thank-you.",
+        "expression": "happy",
+        "endingId": "end_m2_pass"
+      },
+      {
+        "id": "m2_spy",
+        "speaker": "cam",
+        "text": "Password is 'oat milk extra foam.' Don't blow your cover in front of the espresso grinder.",
+        "expression": "amused",
+        "endingId": "end_m2_spy"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_m2_jazz",
+        "title": "Rooftop Vinyl Invite",
+        "subtitle": "Wrong cup, right evening",
+        "summary": "A sharpie mix-up led you to the best secret rooftop acoustic set in the whole neighborhood.",
+        "speaker": "cam",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#385C66",
+        "quote": "Dress warm, bring curiosity."
+      },
+      {
+        "id": "end_m2_pass",
+        "title": "Guest List Karma",
+        "subtitle": "Kindness opens red doors",
+        "summary": "Doing the polite thing earned you two VIP passes anyway—zero trespassing required.",
+        "speaker": "cam",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#2E6F52",
+        "quote": "Left a pair of spare passes for you."
+      },
+      {
+        "id": "end_m2_spy",
+        "title": "Operation Oat Milk",
+        "subtitle": "Undercover café regular",
+        "summary": "Cam still greets you with the secret codeword every single Tuesday morning.",
+        "speaker": "cam",
+        "expression": "amused",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "Password is 'oat milk extra foam.'"
+      }
+    ]
+  },
+  {
+    "id": "sc41_delivery_swap",
+    "number": 41,
+    "title": "Inflatable Flamingo Ransom",
+    "category": "misunderstandings",
+    "collectionId": "essentials",
+    "tagline": "Your neighbor received a giant flamingo box labeled with your flat number.",
+    "previewText": "I opened the wrong box and now I live with a 6-foot bird.",
+    "previewTime": "17:44",
+    "unreadCount": 2,
+    "isGroup": false,
+    "participants": ["ryan"],
+    "primaryCharacter": "ryan",
+    "estimatedMinutes": 2,
+    "mood": "bright",
+    "startNodeId": "m3_01",
+    "nodes": [
+      {
+        "id": "m3_01",
+        "speaker": "ryan",
+        "text": "I ripped open a box on my mat without checking the label. I am now making eye contact with a 6-foot inflatable pink flamingo.",
+        "expression": "amused",
+        "next": "m3_02"
+      },
+      {
+        "id": "m3_02",
+        "speaker": "ryan",
+        "text": "And I believe my electric kettle is currently sitting on your doorstep. Trade terms?",
+        "expression": "smirk",
+        "choices": [
+          { "id": "m3_c1", "text": "Demand he name the flamingo before you surrender the kettle", "next": "m3_name", "tone": "funny" },
+          { "id": "m3_c2", "text": "Swap cleanly in the hallway—maybe brew tea with the kettle first?", "next": "m3_tea", "tone": "kind" },
+          { "id": "m3_c3", "text": "Admit the flamingo is actually for Maya's balcony surprise", "next": "m3_party", "tone": "honest" }
+        ]
+      },
+      {
+        "id": "m3_name",
+        "speaker": "ryan",
+        "text": "I christen him Sir Reginald Float. He looks glorious beside my bookshelf.",
+        "expression": "happy",
+        "endingId": "end_m3_sir"
+      },
+      {
+        "id": "m3_tea",
+        "speaker": "ryan",
+        "text": "Deal. Kettle swap plus chamomile tea on the hallway rug? Best shipping error of the month.",
+        "expression": "happy",
+        "endingId": "end_m3_tea"
+      },
+      {
+        "id": "m3_party",
+        "speaker": "ryan",
+        "text": "Wait—I have string lights and a speaker! Let's turn your balcony into a tropical masterpiece before Maya gets home.",
+        "expression": "happy",
+        "endingId": "end_m3_balcony"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_m3_sir",
+        "title": "Sir Reginald Float",
+        "subtitle": "New hallway mascot crowned",
+        "summary": "The inflatable flamingo was officially knighted and now greets delivery drivers from Ryan's window.",
+        "speaker": "ryan",
+        "expression": "happy",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "He looks glorious beside my bookshelf."
+      },
+      {
+        "id": "end_m3_tea",
+        "title": "Hallway Tea Trade",
+        "subtitle": "Good neighbors, hot kettle",
+        "summary": "A parcel swap became a relaxed hour of chamomile tea and easy conversation.",
+        "speaker": "ryan",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#3A5F80",
+        "quote": "Best shipping error of the month."
+      },
+      {
+        "id": "end_m3_balcony",
+        "title": "Instant Rooftop Luau",
+        "subtitle": "Surprise upgraded",
+        "summary": "Ryan jumped right into decorating duty, and Maya walked in to fairy lights and a giant flamingo.",
+        "speaker": "ryan",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#2E6F52",
+        "quote": "A tropical masterpiece before Maya gets home."
+      }
+    ]
+  },
+  {
+    "id": "sc53_gym_text",
+    "number": 53,
+    "title": "Wrong Protein Recipient",
+    "category": "misunderstandings",
+    "collectionId": "essentials",
+    "tagline": "You meant to ask Mom for extra protein powder. You texted your gym crush.",
+    "previewText": "I do carry vanilla whey, if you're brave enough.",
+    "previewTime": "18:09",
+    "unreadCount": 2,
+    "isGroup": false,
+    "participants": ["zoe"],
+    "primaryCharacter": "zoe",
+    "estimatedMinutes": 2,
+    "mood": "warm",
+    "startNodeId": "m4_01",
+    "nodes": [
+      {
+        "id": "m4_01",
+        "speaker": "system",
+        "type": "system",
+        "text": "Sent earlier: 'Bring the big tub of chocolate muscle dust tonight please and do NOT forget my fuzzy socks.'",
+        "next": "m4_02"
+      },
+      {
+        "id": "m4_02",
+        "speaker": "zoe",
+        "text": "I can grab chocolate whey on my way over. The fuzzy socks might need a negotiation.",
+        "expression": "amused",
+        "choices": [
+          { "id": "m4_c1", "text": "Own the blunder completely and laugh at yourself", "next": "m4_laugh", "tone": "honest" },
+          { "id": "m4_c2", "text": "Flirt back smoothly: 'Smoothies after leg day?'", "next": "m4_smoothie", "tone": "bold" },
+          { "id": "m4_c3", "text": "Blame cold gym hands and offer a coffee truce", "next": "m4_coffee", "tone": "calm" }
+        ]
+      },
+      {
+        "id": "m4_laugh",
+        "speaker": "zoe",
+        "text": "Honestly, 'chocolate muscle dust' just made my entire week. Bring the comedy to the squat rack tomorrow.",
+        "expression": "happy",
+        "endingId": "end_m4_rack"
+      },
+      {
+        "id": "m4_smoothie",
+        "speaker": "zoe",
+        "text": "Smoothies after leg day sounds dangerously good. Only if you wear your weirdest fuzzy socks.",
+        "expression": "smirk",
+        "endingId": "end_m4_date"
+      },
+      {
+        "id": "m4_coffee",
+        "speaker": "zoe",
+        "text": "Accepted. Iced Americano first, dignity recovery second.",
+        "expression": "happy",
+        "endingId": "end_m4_coffee"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_m4_date",
+        "title": "Post-Workout Smoothies",
+        "subtitle": "Confidence beat autocorrect",
+        "summary": "Instead of retreating behind embarrassment, you turned the wrong-chat text into an effortless first hangout.",
+        "speaker": "zoe",
+        "expression": "smirk",
+        "rarity": "rare",
+        "accentColor": "#B84A39",
+        "quote": "Only if you wear your weirdest fuzzy socks."
+      },
+      {
+        "id": "end_m4_rack",
+        "title": "Squat Rack Comedian",
+        "subtitle": "Humor saves everything",
+        "summary": "Your gym crush saved your contact as 'Muscle Dust'—and smiled every time you walked in.",
+        "speaker": "zoe",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#2E6F52",
+        "quote": "Made my entire week."
+      },
+      {
+        "id": "end_m4_coffee",
+        "title": "Dignity Recovery Club",
+        "subtitle": "Iced coffee cures panic",
+        "summary": "Clean recovery, zero awkwardness, and a standing Saturday coffee date.",
+        "speaker": "zoe",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#385C66",
+        "quote": "Iced Americano first, dignity recovery second."
+      }
+    ]
+  }
+]

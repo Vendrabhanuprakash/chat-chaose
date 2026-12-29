@@ -1,0 +1,246 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #F5F3EF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #EFECE6;
+  --bg-bubble-in: #FFFFFF;
+  --bg-bubble-out: #E85D2A;
+  --text-bubble-in: #18181B;
+  --text-bubble-out: #FFFFFF;
+  --text-primary: #18181B;
+  --text-secondary: #57534E;
+  --text-muted: #78716C;
+  --border-hairline: rgba(24, 24, 27, 0.08);
+  --accent: #E85D2A;
+  --accent-hover: #D44E1E;
+  --accent-soft: rgba(232, 93, 42, 0.10);
+  --teal: #1D6F63;
+  --teal-soft: rgba(29, 111, 99, 0.10);
+  --chat-bg: #ECE8E0;
+}
+
+.dark {
+  --bg-canvas: #121316;
+  --bg-surface: #1A1C21;
+  --bg-surface-muted: #22252C;
+  --bg-bubble-in: #23262E;
+  --bg-bubble-out: #E86A3A;
+  --text-bubble-in: #F4F4F5;
+  --text-bubble-out: #FFFFFF;
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --accent: #F07142;
+  --accent-hover: #FF8254;
+  --accent-soft: rgba(240, 113, 66, 0.15);
+  --teal: #34A899;
+  --teal-soft: rgba(52, 168, 153, 0.14);
+  --chat-bg: #0E0F12;
+}
+
+/* Unlockable cosmetic themes */
+[data-theme="matcha"] {
+  --bg-canvas: #F2F5F0;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #E6ECE2;
+  --bg-bubble-out: #2E6F52;
+  --accent: #2E6F52;
+  --accent-hover: #245840;
+  --accent-soft: rgba(46, 111, 82, 0.11);
+  --chat-bg: #E6EBE3;
+}
+
+[data-theme="berry"] {
+  --bg-canvas: #F8F2F4;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #F0E4E8;
+  --bg-bubble-out: #B23A5D;
+  --accent: #B23A5D;
+  --accent-hover: #972E4D;
+  --accent-soft: rgba(178, 58, 93, 0.11);
+  --chat-bg: #EFE5E8;
+}
+
+[data-theme="slate"] {
+  --bg-canvas: #0F141A;
+  --bg-surface: #161D26;
+  --bg-surface-muted: #1E2733;
+  --bg-bubble-in: #1E2733;
+  --bg-bubble-out: #2E7DA1;
+  --text-bubble-in: #F1F5F9;
+  --text-bubble-out: #FFFFFF;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --accent: #3898C4;
+  --accent-hover: #4CACD6;
+  --accent-soft: rgba(56, 152, 196, 0.16);
+  --chat-bg: #0B0F14;
+}
+
+.high-contrast {
+  --border-hairline: rgba(24, 24, 27, 0.35);
+  --text-secondary: #27272A;
+  --text-muted: #3F3F46;
+}
+.dark.high-contrast {
+  --border-hairline: rgba(255, 255, 255, 0.35);
+  --text-secondary: #E4E4E7;
+  --text-muted: #D4D4D8;
+}
+
+html, body, #root {
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Text size accessibility scale */
+.text-scale-sm .chat-msg-text { font-size: 0.875rem; line-height: 1.45; }
+.text-scale-md .chat-msg-text { font-size: 0.96rem; line-height: 1.48; }
+.text-scale-lg .chat-msg-text { font-size: 1.1rem; line-height: 1.5; }
+
+/* Subtle chat wallpaper pattern (pure CSS, zero external requests) */
+.chat-wallpaper {
+  background-color: var(--chat-bg);
+  background-image: radial-gradient(circle at 1px 1px, rgba(120, 113, 108, 0.085) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+.dark .chat-wallpaper,
+[data-theme="slate"] .chat-wallpaper {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.045) 1px, transparent 0);
+}
+
+/* Message reveal animations */
+@keyframes msg-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes msg-out {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) translateX(8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+  }
+}
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+@keyframes reaction-pop {
+  0% { opacity: 0; transform: scale(0.4); }
+  70% { opacity: 1; transform: scale(1.18); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes subtle-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+@keyframes screen-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-msg-in {
+  animation: msg-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-msg-out {
+  animation: msg-out 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-typing-dot {
+  animation: typing-bounce 1.1s infinite ease-in-out;
+}
+.animate-reaction-pop {
+  animation: reaction-pop 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-subtle-shake {
+  animation: subtle-shake 0.32s ease-in-out;
+}
+.animate-screen-fade {
+  animation: screen-fade 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-msg-in,
+  .animate-msg-out,
+  .animate-typing-dot,
+  .animate-reaction-pop,
+  .animate-subtle-shake,
+  .animate-screen-fade {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.reduced-motion .animate-msg-in,
+.reduced-motion .animate-msg-out,
+.reduced-motion .animate-typing-dot,
+.reduced-motion .animate-reaction-pop,
+.reduced-motion .animate-subtle-shake,
+.reduced-motion .animate-screen-fade {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Clean custom scrollbars */
+.thin-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.25);
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 113, 108, 0.45);
+}
+
+/* Hide scrollbars where needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

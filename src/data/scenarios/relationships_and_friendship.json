@@ -1,0 +1,586 @@
+[
+  {
+    "id": "sc26_ex_netflix",
+    "number": 26,
+    "title": "Streaming Custody",
+    "category": "relationship_drama",
+    "collectionId": "after_hours",
+    "tagline": "Your ex texts after 6 months to negotiate custody of a shared TV profile.",
+    "previewText": "Why is my 'Continue Watching' all pastry competitions?",
+    "previewTime": "21:05",
+    "unreadCount": 2,
+    "isGroup": false,
+    "participants": ["adrian"],
+    "primaryCharacter": "adrian",
+    "estimatedMinutes": 3,
+    "mood": "warm",
+    "startNodeId": "r1_01",
+    "nodes": [
+      {
+        "id": "r1_01",
+        "speaker": "adrian",
+        "text": "I wasn't going to text, truly, but someone watched fourteen hours of French pastry competitions on my profile.",
+        "expression": "confused",
+        "next": "r1_02"
+      },
+      {
+        "id": "r1_02",
+        "speaker": "adrian",
+        "text": "My algorithm thinks I'm opening a bakery in Lyon.",
+        "expression": "amused",
+        "choices": [
+          {
+            "id": "r1_c1",
+            "text": "Offer to log out politely—and ask which pastry show actually won him over",
+            "next": "r1_warm",
+            "tone": "kind",
+            "relationships": [{ "characterId": "adrian", "stat": "romance", "delta": 12 }]
+          },
+          {
+            "id": "r1_c2",
+            "text": "Claim joint custody until Friday's finale airs",
+            "next": "r1_finale",
+            "tone": "funny"
+          },
+          {
+            "id": "r1_c3",
+            "text": "Be direct: 'Did you really text about a TV profile, or just to say hi?'",
+            "next": "r1_direct",
+            "tone": "honest",
+            "relationships": [{ "characterId": "adrian", "stat": "trust", "delta": 10 }]
+          }
+        ]
+      },
+      {
+        "id": "r1_warm",
+        "speaker": "adrian",
+        "text": "...Okay, Episode 4 with the spun sugar swan. Don't tell anyone. Coffee tomorrow to officially hand over the password?",
+        "expression": "smirk",
+        "choices": [
+          { "id": "r1_w1", "text": "Only if we review the croissant episode together", "next": "r1_end_spark", "tone": "bold" },
+          { "id": "r1_w2", "text": "Password reset is easier, wish you the best", "next": "r1_end_closure", "tone": "calm" }
+        ]
+      },
+      {
+        "id": "r1_finale",
+        "speaker": "adrian",
+        "text": "Wait, the finale is Friday? Fine. Temporary truce. Tell me who wins before Sunday or I change the PIN.",
+        "expression": "happy",
+        "endingId": "end_r1_truce"
+      },
+      {
+        "id": "r1_direct",
+        "speaker": "adrian",
+        "text": "Fair shot. Half the pastry thing, half realizing I still miss debating which endings were rigged.",
+        "expression": "embarrassed",
+        "endingId": "end_r1_spark",
+        "unlockAchievement": "hopeless_romantic"
+      },
+      {
+        "id": "r1_end_spark",
+        "speaker": "adrian",
+        "text": "Deal. I'll even bring real croissants so we can critique them professionally.",
+        "expression": "happy",
+        "endingId": "end_r1_spark",
+        "unlockAchievement": "hopeless_romantic"
+      },
+      {
+        "id": "r1_end_closure",
+        "speaker": "adrian",
+        "text": "Respect that. Take care of yourself—and enjoy the finale.",
+        "expression": "neutral",
+        "endingId": "end_r1_closure"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_r1_spark",
+        "title": "Croissant Truce",
+        "subtitle": "Second chapters start with bad excuses",
+        "summary": "A shared streaming algorithm accidentally reminded you both why talking to each other was effortless.",
+        "speaker": "adrian",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#48527A",
+        "quote": "I'll bring real croissants to critique professionally."
+      },
+      {
+        "id": "end_r1_truce",
+        "title": "Joint Finale Custody",
+        "subtitle": "One more episode for old times' sake",
+        "summary": "You negotiated a civilized Friday ceasefire—with zero spoilers allowed before Sunday.",
+        "speaker": "adrian",
+        "expression": "amused",
+        "rarity": "common",
+        "accentColor": "#E85D2A",
+        "quote": "Tell me who wins or I change the PIN."
+      },
+      {
+        "id": "end_r1_closure",
+        "title": "Clean Log-Out",
+        "subtitle": "Healthy boundaries look good on you",
+        "summary": "You kept it warm, respectful, and closed the account without reopening old complications.",
+        "speaker": "adrian",
+        "expression": "neutral",
+        "rarity": "common",
+        "accentColor": "#57534E",
+        "quote": "Respect that. Take care of yourself."
+      }
+    ]
+  },
+  {
+    "id": "sc27_wedding_plus_one",
+    "number": 27,
+    "title": "Fake Plus-One",
+    "category": "relationship_drama",
+    "collectionId": "after_hours",
+    "tagline": "Ryan accidentally introduced you to his mom as his serious partner.",
+    "previewText": "I panicked at the seating chart. Don't hate me.",
+    "previewTime": "18:40",
+    "unreadCount": 3,
+    "isGroup": false,
+    "participants": ["ryan"],
+    "primaryCharacter": "ryan",
+    "estimatedMinutes": 3,
+    "mood": "warm",
+    "startNodeId": "r2_01",
+    "nodes": [
+      {
+        "id": "r2_01",
+        "speaker": "ryan",
+        "text": "I panicked when my aunt asked if I was still single. Long story short, my mom already reserved the couple's photo booth slot.",
+        "expression": "embarrassed",
+        "next": "r2_02"
+      },
+      {
+        "id": "r2_02",
+        "speaker": "ryan",
+        "text": "Also she thinks you speak light Italian. Please tell me you're not going to throw me into the fountain.",
+        "expression": "worried",
+        "choices": [
+          {
+            "id": "r2_c1",
+            "text": "Play along for free cake—on the condition we tell the truth right after dinner",
+            "next": "r2_play",
+            "tone": "calm"
+          },
+          {
+            "id": "r2_c2",
+            "text": "Ask quietly: 'Did you wish it were a little bit real?'",
+            "next": "r2_real",
+            "tone": "bold",
+            "relationships": [{ "characterId": "ryan", "stat": "romance", "delta": 18 }]
+          },
+          {
+            "id": "r2_c3",
+            "text": "Practice saying 'ciao' like a villain and commit to the bit completely",
+            "next": "r2_bit",
+            "tone": "funny"
+          }
+        ]
+      },
+      {
+        "id": "r2_play",
+        "speaker": "ryan",
+        "text": "Deal. Two hours of smiling, zero fountain incidents, and I owe you the nicest brunch in the city.",
+        "expression": "happy",
+        "endingId": "end_r2_deal"
+      },
+      {
+        "id": "r2_real",
+        "speaker": "ryan",
+        "text": "...I probably wouldn't have picked your name out of thin air if it didn't already feel easy to imagine.",
+        "expression": "embarrassed",
+        "endingId": "end_r2_spark",
+        "unlockAchievement": "hopeless_romantic"
+      },
+      {
+        "id": "r2_bit",
+        "speaker": "ryan",
+        "text": "My mom just bought us a matching vintage toaster because you complimented her tiramisu with an accent. We are doomed.",
+        "expression": "amused",
+        "endingId": "end_r2_toaster"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_r2_spark",
+        "title": "Not So Fake After All",
+        "subtitle": "The photo booth caught a real smile",
+        "summary": "A nervous seating-chart fib turned into the honest conversation you two had been circling for months.",
+        "speaker": "ryan",
+        "expression": "embarrassed",
+        "rarity": "secret",
+        "accentColor": "#3A5F80",
+        "quote": "It already felt easy to imagine."
+      },
+      {
+        "id": "end_r2_deal",
+        "title": "Champagne Alibi",
+        "subtitle": "Clean execution, great cake",
+        "summary": "You nailed the wedding dinner, gracefully revealed the joke during dessert, and left with a free Sunday brunch.",
+        "speaker": "ryan",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#2E6F52",
+        "quote": "Zero fountain incidents."
+      },
+      {
+        "id": "end_r2_toaster",
+        "title": "The Vintage Toaster",
+        "subtitle": "Committed too hard to the bit",
+        "summary": "Your dramatic Italian accent earned two applause breaks and an heirloom appliance neither of you can legally return.",
+        "speaker": "ryan",
+        "expression": "amused",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "We are doomed."
+      }
+    ]
+  },
+  {
+    "id": "sc28_secret_screenshot",
+    "number": 28,
+    "title": "Badly Cropped",
+    "category": "friendship_betrayal",
+    "collectionId": "social_chaos",
+    "tagline": "Maya sent a screenshot to vent—and forgot to crop the preview bubble.",
+    "previewText": "LOOK AT THIS EXCUSE LOL (wait don't zoom)",
+    "previewTime": "16:22",
+    "unreadCount": 2,
+    "isGroup": false,
+    "participants": ["maya"],
+    "primaryCharacter": "maya",
+    "estimatedMinutes": 2,
+    "mood": "warm",
+    "startNodeId": "f1_01",
+    "nodes": [
+      {
+        "id": "f1_01",
+        "speaker": "maya",
+        "text": "look at what Alex texted me about skipping brunch!! wait ignore the top notification ignore it!!",
+        "expression": "worried",
+        "next": "f1_02"
+      },
+      {
+        "id": "f1_02",
+        "speaker": "system",
+        "type": "evidence",
+        "text": "Top preview bubble in Maya's screenshot reads: 'Don't invite them to the lake house yet, they spill everything.'",
+        "evidence": {
+          "title": "Uncropped Banner",
+          "detail": "Preview shows a side thread titled 'Lake House (no spoilers)' mentioning you by name.",
+          "source": "Screenshot top edge",
+          "isContradiction": true
+        },
+        "choices": [
+          {
+            "id": "f1_c1",
+            "text": "Call it out calmly: 'What's the Lake House thread?'",
+            "next": "f1_calm",
+            "tone": "honest"
+          },
+          {
+            "id": "f1_c2",
+            "text": "Play it cool and let her realize what she sent",
+            "next": "f1_cool",
+            "tone": "calm"
+          },
+          {
+            "id": "f1_c3",
+            "text": "Send back a side-eye sticker and zero words",
+            "next": "f1_eye",
+            "tone": "bold"
+          }
+        ]
+      },
+      {
+        "id": "f1_calm",
+        "speaker": "maya",
+        "text": "OH NO. I ruined it!! It's a surprise birthday lake trip FOR YOU next month. I meant 'don't invite them to the planning chat yet!'",
+        "expression": "shocked",
+        "endingId": "end_f1_surprise"
+      },
+      {
+        "id": "f1_cool",
+        "speaker": "maya",
+        "text": "Wait... you're being way too quiet. I just saw the top banner. I swear on my iced coffee it's a surprise party FOR YOU—please forget you read the word lake!",
+        "expression": "embarrassed",
+        "endingId": "end_f1_forget"
+      },
+      {
+        "id": "f1_eye",
+        "speaker": "player",
+        "type": "sticker",
+        "text": "Side-eye sticker",
+        "sticker": { "id": "side_eye", "caption": "EXPLAIN", "tone": "shock" },
+        "next": "f1_eye_2"
+      },
+      {
+        "id": "f1_eye_2",
+        "speaker": "maya",
+        "text": "FINE! We rented a cabin with a canoe for your birthday! Happy now? Act shocked on Saturday or Alex loses a $50 bet!",
+        "expression": "amused",
+        "endingId": "end_f1_bet"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_f1_surprise",
+        "title": "Accidental Whistleblower",
+        "subtitle": "Zero betrayal, 100% panic",
+        "summary": "What looked like gossip turned out to be the world's clumsiest surprise party planning thread.",
+        "speaker": "maya",
+        "expression": "shocked",
+        "rarity": "common",
+        "accentColor": "#2E6F52",
+        "quote": "I meant don't invite them to the planning chat!"
+      },
+      {
+        "id": "end_f1_forget",
+        "title": "Selective Amnesia",
+        "subtitle": "Act surprised for cake",
+        "summary": "You graciously pretended you never saw the banner—and earned an extra night at the lake house for your silence.",
+        "speaker": "maya",
+        "expression": "embarrassed",
+        "rarity": "rare",
+        "accentColor": "#48527A",
+        "quote": "Please forget you read the word lake."
+      },
+      {
+        "id": "end_f1_bet",
+        "title": "The $50 Surprise Bet",
+        "subtitle": "One sticker broke the secret",
+        "summary": "You promised to scream in convincing astonishment on Saturday—and split Alex's bet winnings 50/50 with Maya.",
+        "speaker": "maya",
+        "expression": "amused",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "Act shocked on Saturday!"
+      }
+    ]
+  },
+  {
+    "id": "sc29_borrowed_jacket",
+    "number": 29,
+    "title": "The Missing Denim Jacket",
+    "category": "friendship_betrayal",
+    "collectionId": "social_chaos",
+    "tagline": "Alex swore he lost your favorite jacket in a taxi. It just appeared online.",
+    "previewText": "Hey funny question—who's wearing my pinned concert jacket?",
+    "previewTime": "14:07",
+    "unreadCount": 2,
+    "isGroup": false,
+    "participants": ["alex"],
+    "primaryCharacter": "alex",
+    "estimatedMinutes": 2,
+    "mood": "crisp",
+    "startNodeId": "f2_01",
+    "nodes": [
+      {
+        "id": "f2_01",
+        "speaker": "alex",
+        "text": "look before you jump to conclusions, it might simply be a strikingly identical vintage jacket with the exact same moth patch",
+        "expression": "worried",
+        "next": "f2_02"
+      },
+      {
+        "id": "f2_02",
+        "speaker": "alex",
+        "text": "...okay my cousin begged to wear it for a band shoot. I panicked because I forgot to ask.",
+        "expression": "embarrassed",
+        "choices": [
+          {
+            "id": "f2_c1",
+            "text": "Demand it dry-cleaned plus front-row tickets to the cousin's gig",
+            "next": "f2_deal",
+            "tone": "bold"
+          },
+          {
+            "id": "f2_c2",
+            "text": "Tell him the honesty mattered more—just ask first next time",
+            "next": "f2_grace",
+            "tone": "kind",
+            "relationships": [{ "characterId": "alex", "stat": "trust", "delta": 14 }]
+          },
+          {
+            "id": "f2_c3",
+            "text": "Charge a ridiculous $12/hour fashion rental fee starting last Tuesday",
+            "next": "f2_invoice",
+            "tone": "funny"
+          }
+        ]
+      },
+      {
+        "id": "f2_deal",
+        "speaker": "alex",
+        "text": "Fair bargain. Wait—their album actually hits vinyl next week, so you're officially listed under 'Special Wardrobe Thanks.'",
+        "expression": "happy",
+        "endingId": "end_f2_credits"
+      },
+      {
+        "id": "f2_grace",
+        "speaker": "alex",
+        "text": "Seriously appreciate you not roasting me into orbit. Dropping it off washed, ironed, and with apologetic tacos tonight.",
+        "expression": "happy",
+        "endingId": "end_f2_tacos"
+      },
+      {
+        "id": "f2_invoice",
+        "speaker": "alex",
+        "text": "That comes out to $1,440. Do you accept IOUs written on concert napkins and eternal loyalty?",
+        "expression": "amused",
+        "endingId": "end_f2_stylist"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_f2_credits",
+        "title": "Album Liner Legend",
+        "subtitle": "Your jacket made the back cover",
+        "summary": "The band loved the look so much they credited you in the vinyl sleeve and slipped you VIP tickets.",
+        "speaker": "alex",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#4B6350",
+        "quote": "Special Wardrobe Thanks."
+      },
+      {
+        "id": "end_f2_tacos",
+        "title": "Apology Tacos",
+        "subtitle": "Trust restored cleanly",
+        "summary": "A quick honest talk saved the friendship—and delivered the best street tacos on the block.",
+        "speaker": "alex",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#2E6F52",
+        "quote": "Washed, ironed, and with apologetic tacos."
+      },
+      {
+        "id": "end_f2_stylist",
+        "title": "Accidental Stylist",
+        "subtitle": "Hourly rate pending",
+        "summary": "Alex paid your absurd invoice in coffee credits and now checks with you before borrowing a single sock.",
+        "speaker": "alex",
+        "expression": "amused",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "Do you accept IOUs written on concert napkins?"
+      }
+    ]
+  },
+  {
+    "id": "sc30_voice_note_leak",
+    "number": 30,
+    "title": "Pocket Voice Note",
+    "category": "friendship_betrayal",
+    "collectionId": "social_chaos",
+    "tagline": "A 47-second pocket recording dropped right into the quiet brunch chat.",
+    "previewText": "Voice message (0:47) — sent by Zoe",
+    "previewTime": "11:48",
+    "unreadCount": 2,
+    "isGroup": true,
+    "participants": ["zoe", "elena", "maya"],
+    "primaryCharacter": "zoe",
+    "estimatedMinutes": 2,
+    "mood": "warm",
+    "startNodeId": "f3_01",
+    "nodes": [
+      {
+        "id": "f3_01",
+        "speaker": "zoe",
+        "type": "voice",
+        "text": "Voice note",
+        "voice": {
+          "durationSec": 47,
+          "mood": "whisper",
+          "transcript": "Honestly I only agreed to the marathon because Elena dared me, and my left knee already files complaints when I climb stairs..."
+        },
+        "next": "f3_02"
+      },
+      {
+        "id": "f3_02",
+        "speaker": "elena",
+        "text": "You know I'm in this chat, right?",
+        "expression": "smirk",
+        "choices": [
+          {
+            "id": "f3_c1",
+            "text": "Jump in with Zoe: 'Honestly half of us only signed up for the free banana'",
+            "next": "f3_banana",
+            "tone": "funny"
+          },
+          {
+            "id": "f3_c2",
+            "text": "Convert the dare into a fun 5K coffee walk instead",
+            "next": "f3_walk",
+            "tone": "calm"
+          },
+          {
+            "id": "f3_c3",
+            "text": "Mute the chaos and privately DM Zoe a survival escape plan",
+            "next": "f3_escape",
+            "tone": "sly",
+            "kind": "dm"
+          }
+        ]
+      },
+      {
+        "id": "f3_banana",
+        "speaker": "elena",
+        "text": "Fine. Truth be told, I bought running shoes yesterday and walked 12 minutes before ordering fries.",
+        "expression": "amused",
+        "endingId": "end_f3_fries"
+      },
+      {
+        "id": "f3_walk",
+        "speaker": "maya",
+        "text": "Motion seconded unanimously. 5K iced latte stroll beats knee surgery every time.",
+        "expression": "happy",
+        "endingId": "end_f3_walk"
+      },
+      {
+        "id": "f3_escape",
+        "speaker": "zoe",
+        "text": "You are a saint. I owe you an entire bakery crawl for covering my sprint-free dignity.",
+        "expression": "happy",
+        "endingId": "end_f3_dm"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_f3_fries",
+        "title": "The Fry Confession",
+        "subtitle": "Everyone folded in harmony",
+        "summary": "Zoe's leaked note caused a chain reaction of relief—nobody in the chat actually wanted to run 26 miles.",
+        "speaker": "elena",
+        "expression": "amused",
+        "rarity": "rare",
+        "accentColor": "#7C3E5E",
+        "quote": "Walked 12 minutes before ordering fries."
+      },
+      {
+        "id": "end_f3_walk",
+        "title": "5K Latte Strut",
+        "subtitle": "Peak athletic compromise",
+        "summary": "You swapped the brutal dare for a joyful morning walk that every single member actually finished.",
+        "speaker": "maya",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#2E6F52",
+        "quote": "5K iced latte stroll beats knee surgery."
+      },
+      {
+        "id": "end_f3_dm",
+        "title": "Secret Backdoor Exit",
+        "subtitle": "Saved Zoe privately",
+        "summary": "Your private rescue note won Zoe's lasting loyalty and secured a VIP bakery tour.",
+        "speaker": "zoe",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#B84A39",
+        "quote": "You are a saint."
+      }
+    ]
+  }
+]

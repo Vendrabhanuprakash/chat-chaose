@@ -1,0 +1,6 @@
+{
+  "name": "INBOX: Choose Your Chaos",
+  "description": "A branching chat simulation game with 53 original scenarios across 12 genres where every reply shapes relationships, triggers memories, and unlocks multiple endings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

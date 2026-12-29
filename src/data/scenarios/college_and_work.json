@@ -1,0 +1,677 @@
+[
+  {
+    "id": "sc21_lab_explosion",
+    "number": 21,
+    "title": "Purple Ceiling Foam",
+    "category": "school_college",
+    "collectionId": "essentials",
+    "tagline": "Dev microwaved the wrong beaker 18 minutes before Prof. Chen arrives.",
+    "previewText": "Hypothetically how fast does grape foam dry on acoustic tile?",
+    "previewTime": "13:42",
+    "unreadCount": 3,
+    "isGroup": true,
+    "participants": ["dev", "prof_chen"],
+    "primaryCharacter": "dev",
+    "estimatedMinutes": 3,
+    "mood": "bright",
+    "startNodeId": "l1_01",
+    "nodes": [
+      {
+        "id": "l1_01",
+        "speaker": "dev",
+        "text": "hey quick question. hypothetically. how fast does grape-colored foam dry on acoustic ceiling tile?",
+        "expression": "worried",
+        "typingDelayMs": 320,
+        "timestamp": "13:42",
+        "next": "l1_02"
+      },
+      {
+        "id": "l1_02",
+        "speaker": "dev",
+        "type": "sticker",
+        "text": "Disaster sticker",
+        "sticker": { "id": "trash_fire", "caption": "LAB STATUS", "tone": "chaotic" },
+        "timestamp": "13:42",
+        "next": "l1_03"
+      },
+      {
+        "id": "l1_03",
+        "speaker": "dev",
+        "text": "chen inspects bench 4 at 2:00. i hit 90 seconds instead of 9. it sounds like a lava lamp in here",
+        "expression": "shocked",
+        "checkpointLabel": "Before Prof. Chen walks in",
+        "choices": [
+          {
+            "id": "l1_c1",
+            "text": "Call it an intentional visual demo of polymer expansion",
+            "next": "l1_art",
+            "tone": "bold",
+            "relationships": [{ "characterId": "dev", "stat": "respect", "delta": 10 }]
+          },
+          {
+            "id": "l1_c2",
+            "text": "Hide it with poster boards and blame the ventilation",
+            "next": "l1_cover",
+            "tone": "sly",
+            "relationships": [{ "characterId": "dev", "stat": "suspicion", "delta": 12 }]
+          },
+          {
+            "id": "l1_c3",
+            "text": "Confess immediately before it drips onto his clipboard",
+            "next": "l1_honest",
+            "tone": "honest",
+            "relationships": [{ "characterId": "prof_chen", "stat": "respect", "delta": 16 }]
+          }
+        ]
+      },
+      {
+        "id": "l1_art",
+        "speaker": "prof_chen",
+        "text": "I arrived early. Why is there an avant-garde grape stalactite above my lab rubric?",
+        "expression": "confused",
+        "timestamp": "13:46",
+        "choices": [
+          {
+            "id": "l1_art_a",
+            "text": "Present the exact bubble density curve and call it bonus credit",
+            "next": "l1_end_genius",
+            "tone": "calm",
+            "setGlobalFlags": ["campus_foam_legend"]
+          },
+          {
+            "id": "l1_art_b",
+            "text": "Say Dev is studying dramatic lighting for the symposium",
+            "next": "l1_end_chaos",
+            "tone": "funny"
+          }
+        ]
+      },
+      {
+        "id": "l1_cover",
+        "speaker": "system",
+        "type": "system",
+        "text": "Dev tapes three sociology posters horizontally to the ceiling.",
+        "next": "l1_cover_2"
+      },
+      {
+        "id": "l1_cover_2",
+        "speaker": "prof_chen",
+        "text": "Interesting. A poster about urbanization just sneezed purple foam onto my shoe.",
+        "expression": "angry",
+        "sfx": "shock",
+        "choices": [
+          {
+            "id": "l1_cov_a",
+            "text": "Own it completely and offer to scrub every tile tonight",
+            "next": "l1_end_honest",
+            "tone": "honest"
+          },
+          {
+            "id": "l1_cov_b",
+            "text": "Ask politely if the stain matches his syllabus colors",
+            "next": "l1_end_chaos",
+            "tone": "funny"
+          }
+        ]
+      },
+      {
+        "id": "l1_honest",
+        "speaker": "prof_chen",
+        "text": "Thank you for messaging before I stepped under it. Grab the solvent cart and measure the spread radius first.",
+        "expression": "amused",
+        "next": "l1_end_honest"
+      },
+      {
+        "id": "l1_end_genius",
+        "speaker": "prof_chen",
+        "text": "Against my better judgment, that expansion math is genuinely sharp. 96%. Clean the ceiling anyway.",
+        "expression": "smirk",
+        "endingId": "end_l1_genius",
+        "unlockAchievement": "campus_legend"
+      },
+      {
+        "id": "l1_end_honest",
+        "speaker": "dev",
+        "text": "we survived with full points AND he brought us extra paper towels. actual legend behavior",
+        "expression": "happy",
+        "endingId": "end_l1_honest",
+        "unlockAchievement": "campus_legend"
+      },
+      {
+        "id": "l1_end_chaos",
+        "speaker": "dev",
+        "text": "bench 4 is now officially nicknamed 'The Grape Incident' in the campus handbook. proud of us",
+        "expression": "amused",
+        "endingId": "end_l1_chaos",
+        "unlockAchievement": "campus_legend"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_l1_genius",
+        "title": "Accidental Patent Pending",
+        "subtitle": "Turned a microwave disaster into a 96%",
+        "summary": "Prof. Chen respected your quick math enough to grade the foam explosion as live polymer research—right before handing you a mop.",
+        "speaker": "prof_chen",
+        "expression": "smirk",
+        "rarity": "rare",
+        "accentColor": "#3B6E5C",
+        "quote": "Clean the ceiling anyway."
+      },
+      {
+        "id": "end_l1_honest",
+        "title": "Solvent Cart Redemption",
+        "subtitle": "Integrity beats duct tape",
+        "summary": "Coming clean early saved Prof. Chen's shoes and earned both of you a calm cleanup instead of a disciplinary write-up.",
+        "speaker": "dev",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#2E6F52",
+        "quote": "We survived with full points AND extra paper towels."
+      },
+      {
+        "id": "end_l1_chaos",
+        "title": "The Grape Incident",
+        "subtitle": "Forever memorialized on Bench 4",
+        "summary": "You didn't escape the mess, yet somehow the department newsletter framed the purple stalactite as 'fearless curiosity.'",
+        "speaker": "dev",
+        "expression": "amused",
+        "rarity": "chaos",
+        "accentColor": "#7C3E5E",
+        "quote": "A poster about urbanization just sneezed purple foam."
+      }
+    ]
+  },
+  {
+    "id": "sc22_wrong_prof_email",
+    "number": 22,
+    "title": "Reply-All Seminar",
+    "category": "school_college",
+    "collectionId": "essentials",
+    "tagline": "You critiqued the 84-slide lecture deck… with the professor CC'd.",
+    "previewText": "I noticed your feedback on Slide 47.",
+    "previewTime": "10:11",
+    "unreadCount": 2,
+    "isGroup": false,
+    "participants": ["prof_chen", "dev"],
+    "primaryCharacter": "prof_chen",
+    "estimatedMinutes": 2,
+    "mood": "crisp",
+    "startNodeId": "l2_01",
+    "nodes": [
+      {
+        "id": "l2_01",
+        "speaker": "prof_chen",
+        "text": "Good morning. I noticed your message to the seminar list regarding Slide 47 being 'a cure for insomnia invented in Comic Sans.'",
+        "expression": "neutral",
+        "timestamp": "10:11",
+        "next": "l2_02"
+      },
+      {
+        "id": "l2_02",
+        "speaker": "prof_chen",
+        "text": "Two corrections: it is Calibri, and there are 86 slides.",
+        "expression": "smirk",
+        "checkpointLabel": "Defending your critique",
+        "choices": [
+          {
+            "id": "l2_c1",
+            "text": "Apologize humbly and offer to help trim the deck into a 15-slide summary",
+            "next": "l2_trim",
+            "tone": "calm"
+          },
+          {
+            "id": "l2_c2",
+            "text": "Pretend your roommate typed it while stealing your laptop",
+            "next": "l2_excuse",
+            "tone": "sly"
+          },
+          {
+            "id": "l2_c3",
+            "text": "Double down constructively on why interactive slides help retention",
+            "next": "l2_bold",
+            "tone": "bold"
+          }
+        ]
+      },
+      {
+        "id": "l2_trim",
+        "speaker": "prof_chen",
+        "text": "Actually, I have wanted to cut this deck since 2021. If it fits in 15 crisp slides by Friday, you earn teaching-assistant credit.",
+        "expression": "happy",
+        "endingId": "end_l2_ta",
+        "unlockAchievement": "campus_legend"
+      },
+      {
+        "id": "l2_excuse",
+        "speaker": "prof_chen",
+        "text": "Bold claim. Your 'roommate' also attached a sharp bulleted critique of my footnote citations.",
+        "expression": "amused",
+        "choices": [
+          {
+            "id": "l2_ex_a",
+            "text": "Drop the act and admit you actually care about the course",
+            "next": "l2_end_mercy",
+            "tone": "honest"
+          },
+          {
+            "id": "l2_ex_b",
+            "text": "Insist your roommate is weirdly passionate about MLA formatting",
+            "next": "l2_end_roast",
+            "tone": "funny"
+          }
+        ]
+      },
+      {
+        "id": "l2_bold",
+        "speaker": "prof_chen",
+        "text": "Very well. You have five minutes at the start of Thursday's lecture to prove your method holds the room awake.",
+        "expression": "smirk",
+        "endingId": "end_l2_stage"
+      },
+      {
+        "id": "l2_end_mercy",
+        "speaker": "prof_chen",
+        "text": "Fair enough. Bring sharper feedback—and strictly fewer reply-alls—to office hours.",
+        "expression": "happy",
+        "endingId": "end_l2_ta"
+      },
+      {
+        "id": "l2_end_roast",
+        "speaker": "prof_chen",
+        "text": "Tell your roommate to cite page 14 properly next time. See you Thursday in the front row.",
+        "expression": "amused",
+        "endingId": "end_l2_frontrow"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_l2_ta",
+        "title": "Executive Slide Editor",
+        "subtitle": "Promoted by honest panic",
+        "summary": "Your blunt note accidentally fixed a three-year-old presentation backlog and scored you TA credit.",
+        "speaker": "prof_chen",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#364A6B",
+        "quote": "I have wanted to cut this deck since 2021."
+      },
+      {
+        "id": "end_l2_stage",
+        "title": "Five Minutes to Shine",
+        "subtitle": "You now teach the opening act",
+        "summary": "Instead of punishing you, Prof. Chen handed you the clicker. The whole lecture hall gave you a standing ovation.",
+        "speaker": "prof_chen",
+        "expression": "smirk",
+        "rarity": "secret",
+        "accentColor": "#E85D2A",
+        "quote": "Prove your method holds the room awake."
+      },
+      {
+        "id": "end_l2_frontrow",
+        "title": "Permanent Front Row",
+        "subtitle": "Comedy has assigned seating",
+        "summary": "Your roommate story fooled nobody, though Prof. Chen clearly enjoyed roasting you back.",
+        "speaker": "prof_chen",
+        "expression": "amused",
+        "rarity": "common",
+        "accentColor": "#57534E",
+        "quote": "Tell your roommate to cite page 14 properly."
+      }
+    ]
+  },
+  {
+    "id": "sc23_dorm_thermostat",
+    "number": 23,
+    "title": "The 63°F Treaty",
+    "category": "school_college",
+    "collectionId": "essentials",
+    "tagline": "Room 304 is split between an arctic tundra and a tropical greenhouse.",
+    "previewText": "I can literally see my breath next to the cereal.",
+    "previewTime": "22:14",
+    "unreadCount": 4,
+    "isGroup": true,
+    "participants": ["dev", "maya"],
+    "primaryCharacter": "dev",
+    "estimatedMinutes": 2,
+    "mood": "bright",
+    "startNodeId": "l3_01",
+    "nodes": [
+      {
+        "id": "l3_01",
+        "speaker": "dev",
+        "text": "I can literally see my breath next to the cereal. Who moved the thermostat to 63?",
+        "expression": "angry",
+        "next": "l3_02"
+      },
+      {
+        "id": "l3_02",
+        "speaker": "maya",
+        "text": "I live in sweaters year-round! 76 is cozy, 63 is penguin rehab.",
+        "expression": "shocked",
+        "next": "l3_03"
+      },
+      {
+        "id": "l3_03",
+        "speaker": "dev",
+        "text": "Be the tiebreaker before I plug a tiny space heater directly into the hallway outlet.",
+        "expression": "confused",
+        "choices": [
+          {
+            "id": "l3_c1",
+            "text": "Propose a strict 69°F constitutional treaty with hoodie penalties",
+            "next": "l3_treaty",
+            "tone": "calm"
+          },
+          {
+            "id": "l3_c2",
+            "text": "Reveal you're actually the one who changed it to 63",
+            "next": "l3_confess",
+            "tone": "honest"
+          },
+          {
+            "id": "l3_c3",
+            "text": "Tell Maya you'll side with 74°F if she buys midnight noodles",
+            "next": "l3_bribe",
+            "tone": "sly"
+          }
+        ]
+      },
+      {
+        "id": "l3_treaty",
+        "speaker": "maya",
+        "text": "Fine. 69°F. Whoever touches the dial pays the entire Wi-Fi bill next month.",
+        "expression": "smirk",
+        "endingId": "end_l3_peace"
+      },
+      {
+        "id": "l3_confess",
+        "speaker": "dev",
+        "type": "sticker",
+        "text": "Shocked sticker",
+        "sticker": { "id": "side_eye", "caption": "TRAITOR", "tone": "shock" },
+        "next": "l3_confess_2"
+      },
+      {
+        "id": "l3_confess_2",
+        "speaker": "maya",
+        "text": "Wait... YOU were the iceberg monarch this whole time? Unbelievable. Respect the audacity though.",
+        "expression": "amused",
+        "endingId": "end_l3_ice"
+      },
+      {
+        "id": "l3_bribe",
+        "speaker": "dev",
+        "text": "I can't believe diplomacy collapsed over $6 ramen. You know what? I'll pay double for garlic broth if we lock it at 67.",
+        "expression": "happy",
+        "endingId": "end_l3_ramen"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_l3_peace",
+        "title": "The 69°F Accord",
+        "subtitle": "Historic roommate ceasefire",
+        "summary": "Your thermostat constitution survived an entire semester—largely thanks to the terrifying Wi-Fi bill clause.",
+        "speaker": "maya",
+        "expression": "smirk",
+        "rarity": "common",
+        "accentColor": "#2E6F52",
+        "quote": "Whoever touches the dial pays the Wi-Fi bill."
+      },
+      {
+        "id": "end_l3_ice",
+        "title": "Iceberg Monarch",
+        "subtitle": "Plotted from the shadows",
+        "summary": "You confessed to turning the hall into a fjord. Both roommates begrudgingly admitted you sleep better in winter.",
+        "speaker": "maya",
+        "expression": "amused",
+        "rarity": "rare",
+        "accentColor": "#3A5F80",
+        "quote": "Respect the audacity though."
+      },
+      {
+        "id": "end_l3_ramen",
+        "title": "Bidding War Buffet",
+        "subtitle": "Bribed with midnight noodles",
+        "summary": "By starting a bidding war, you got the apartment to a pleasant temperature AND two free bowls of spicy ramen.",
+        "speaker": "dev",
+        "expression": "happy",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "Diplomacy collapsed over $6 ramen."
+      }
+    ]
+  },
+  {
+    "id": "sc24_reply_all_memo",
+    "number": 24,
+    "title": "The Coffee Mutiny",
+    "category": "workplace_comedy",
+    "collectionId": "essentials",
+    "tagline": "Someone unsubscribed the CEO from the office roast poll. Chaos ensued.",
+    "previewText": "Does anyone else smell mutiny in #general?",
+    "previewTime": "09:08",
+    "unreadCount": 5,
+    "isGroup": true,
+    "participants": ["alex", "elena", "victor"],
+    "primaryCharacter": "alex",
+    "estimatedMinutes": 3,
+    "mood": "bright",
+    "startNodeId": "w1_01",
+    "nodes": [
+      {
+        "id": "w1_01",
+        "speaker": "alex",
+        "text": "urgent alert: someone switched the office coffee beans to hazelnut decaf. morale has entered the sea.",
+        "expression": "shocked",
+        "next": "w1_02"
+      },
+      {
+        "id": "w1_02",
+        "speaker": "elena",
+        "text": "Also someone hit 'Remove All Members' on Victor's roast poll and sent a 1-star Yelp review of the breakroom.",
+        "expression": "amused",
+        "next": "w1_03"
+      },
+      {
+        "id": "w1_03",
+        "speaker": "victor",
+        "text": "I am reading this channel. Who switched the beans?",
+        "expression": "angry",
+        "choices": [
+          {
+            "id": "w1_c1",
+            "text": "Blame the vending machine vendor and demand emergency espresso",
+            "next": "w1_vendor",
+            "tone": "bold"
+          },
+          {
+            "id": "w1_c2",
+            "text": "Drop a dramatic popcorn sticker and wait for Alex to crack",
+            "next": "w1_popcorn",
+            "tone": "funny"
+          },
+          {
+            "id": "w1_c3",
+            "text": "Suggest a peaceful blind taste-test tournament on Friday",
+            "next": "w1_tastetest",
+            "tone": "calm"
+          }
+        ]
+      },
+      {
+        "id": "w1_vendor",
+        "speaker": "victor",
+        "text": "You know what? Fair. If they replaced dark roast with hazelnut dust again, we are switching suppliers.",
+        "expression": "smirk",
+        "endingId": "end_w1_hero"
+      },
+      {
+        "id": "w1_popcorn",
+        "speaker": "player",
+        "type": "sticker",
+        "text": "Popcorn sticker",
+        "sticker": { "id": "popcorn", "caption": "WATCHING", "tone": "funny" },
+        "next": "w1_pop_2"
+      },
+      {
+        "id": "w1_pop_2",
+        "speaker": "alex",
+        "text": "okay FINE it was me!! I grabbed the wrong bag in the wholesale aisle at 7am! Please stop roasting me!",
+        "expression": "embarrassed",
+        "endingId": "end_w1_confess"
+      },
+      {
+        "id": "w1_tastetest",
+        "speaker": "elena",
+        "text": "Wait, a blind espresso bracket? Actually genius. Victor just put $200 on the corporate card for beans.",
+        "expression": "happy",
+        "endingId": "end_w1_cup"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_w1_hero",
+        "title": "Espresso Union Leader",
+        "subtitle": "Saved the morning rush",
+        "summary": "Your righteous indignation convinced Victor to replace the entire breakroom brewer with a real espresso bar.",
+        "speaker": "victor",
+        "expression": "smirk",
+        "rarity": "rare",
+        "accentColor": "#3F424A",
+        "quote": "We are switching suppliers."
+      },
+      {
+        "id": "end_w1_confess",
+        "title": "Silent Interrogator",
+        "subtitle": "One sticker broke the suspect",
+        "summary": "You barely typed a sentence and Alex confessed in under thirty seconds. Now he owes everyone lattes for a week.",
+        "speaker": "alex",
+        "expression": "embarrassed",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "I grabbed the wrong bag at 7am!"
+      },
+      {
+        "id": "end_w1_cup",
+        "title": "Barista Championship",
+        "subtitle": "Corporate budget well spent",
+        "summary": "Your Friday taste-test bracket united four warring departments—even Victor ranked dark roast #1.",
+        "speaker": "elena",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#7C3E5E",
+        "quote": "Victor just put $200 on the card for beans."
+      }
+    ]
+  },
+  {
+    "id": "sc25_intern_plant",
+    "number": 25,
+    "title": "The Plastic Fern",
+    "category": "workplace_comedy",
+    "collectionId": "essentials",
+    "tagline": "You watered the lobby fern every morning for 21 days. It's silicone.",
+    "previewText": "Why is there a puddle around Fern #2?",
+    "previewTime": "15:20",
+    "unreadCount": 2,
+    "isGroup": false,
+    "participants": ["victor", "nina"],
+    "primaryCharacter": "victor",
+    "estimatedMinutes": 2,
+    "mood": "crisp",
+    "startNodeId": "w2_01",
+    "nodes": [
+      {
+        "id": "w2_01",
+        "speaker": "victor",
+        "text": "Quick check. Have you been watering the lobby fern by the elevators?",
+        "expression": "confused",
+        "next": "w2_02"
+      },
+      {
+        "id": "w2_02",
+        "speaker": "victor",
+        "text": "It is artificial. Made of recycled polymer. There is a small lagoon forming under its wicker basket.",
+        "expression": "neutral",
+        "choices": [
+          {
+            "id": "w2_c1",
+            "text": "Salute its dedication and say you've never seen it look greener",
+            "next": "w2_joke",
+            "tone": "funny"
+          },
+          {
+            "id": "w2_c2",
+            "text": "Claim you were humidity-testing the carpet seam for Facilities",
+            "next": "w2_spin",
+            "tone": "sly"
+          },
+          {
+            "id": "w2_c3",
+            "text": "Laugh at yourself and swap it with a real pothos tomorrow",
+            "next": "w2_real",
+            "tone": "honest"
+          }
+        ]
+      },
+      {
+        "id": "w2_joke",
+        "speaker": "victor",
+        "text": "I did not expect a sharp botanical comeback today. Towels are in closet B. Keep the watering can away from the printer.",
+        "expression": "amused",
+        "endingId": "end_w2_laugh"
+      },
+      {
+        "id": "w2_spin",
+        "speaker": "victor",
+        "text": "Facilities says the carpet seam is definitely wet. You are now promoted to honorary indoor landscaper.",
+        "expression": "smirk",
+        "endingId": "end_w2_title"
+      },
+      {
+        "id": "w2_real",
+        "speaker": "victor",
+        "text": "Actually, real greenery would help the floor. Expense the pothos. I'll even water it once a week.",
+        "expression": "happy",
+        "endingId": "end_w2_garden"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_w2_laugh",
+        "title": "Evergreen Comedy",
+        "subtitle": "Made Victor break character",
+        "summary": "Dry honesty made the sternest director in the building laugh out loud in the lobby.",
+        "speaker": "victor",
+        "expression": "amused",
+        "rarity": "common",
+        "accentColor": "#3F424A",
+        "quote": "Keep the watering can away from the printer."
+      },
+      {
+        "id": "end_w2_title",
+        "title": "Chief Hydration Officer",
+        "subtitle": "Spin mastery achieved",
+        "summary": "Someone actually printed a tiny desk nameplate for you the next morning—complete with a plastic fern leaf.",
+        "speaker": "victor",
+        "expression": "smirk",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "Honorary indoor landscaper."
+      },
+      {
+        "id": "end_w2_garden",
+        "title": "Lobby Botanical Upgrade",
+        "subtitle": "Real plants win",
+        "summary": "The office swapped out all six fake plants for living ones, and your pothos somehow became the floor mascot.",
+        "speaker": "victor",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#2E6F52",
+        "quote": "I'll even water it once a week."
+      }
+    ]
+  }
+]

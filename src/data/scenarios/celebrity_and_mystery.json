@@ -1,0 +1,488 @@
+[
+  {
+    "id": "sc48_popstar_wrong_dm",
+    "number": 48,
+    "title": "Unreleased Demo DM",
+    "category": "celebrity",
+    "collectionId": "vip_secrets",
+    "tagline": "Indie pop star Juno just sent her secret title track thinking you're her engineer.",
+    "previewText": "tell me honestly if the bridge hits too hard before label hears",
+    "previewTime": "00:24",
+    "unreadCount": 2,
+    "isGroup": false,
+    "participants": ["juno"],
+    "primaryCharacter": "juno",
+    "estimatedMinutes": 3,
+    "mood": "warm",
+    "startNodeId": "c1_01",
+    "nodes": [
+      {
+        "id": "c1_01",
+        "speaker": "juno",
+        "text": "hey!! sent you the rough mix of 'Midnight Static'—tell me honestly if the chorus drops too late before my label hears it at 9am",
+        "expression": "happy",
+        "next": "c1_02"
+      },
+      {
+        "id": "c1_02",
+        "speaker": "juno",
+        "text": "...wait. your profile pic isn't my sound engineer's grumpy pug. WHO DID I JUST SEND MY LEAD SINGLE TO?",
+        "expression": "shocked",
+        "choices": [
+          { "id": "c1_c1", "text": "Promise total secrecy and give calm, honest listener feedback", "next": "c1_trust", "tone": "honest" },
+          { "id": "c1_c2", "text": "Send a crown sticker and tell her it's going straight to #1", "next": "c1_hype", "tone": "bold" },
+          { "id": "c1_c3", "text": "Delete the link immediately so she can breathe easy", "next": "c1_safe", "tone": "kind" }
+        ]
+      },
+      {
+        "id": "c1_trust",
+        "speaker": "juno",
+        "text": "okay wait—nobody ever gives me real unpolished feedback without sycophant energy. keeping you in my VIP contacts for real. want guest list spots Friday?",
+        "expression": "happy",
+        "endingId": "end_c1_vip",
+        "unlockAchievement": "vip_contact"
+      },
+      {
+        "id": "c1_hype",
+        "speaker": "juno",
+        "text": "HA okay confidence boosted to 1000%. When it hits the charts I'm sneaking a thank-you shoutout into the liner notes.",
+        "expression": "amused",
+        "endingId": "end_c1_liner",
+        "unlockAchievement": "vip_contact"
+      },
+      {
+        "id": "c1_safe",
+        "speaker": "juno",
+        "text": "you are literally the rarest person on the internet. thank you for not leaking it—saving you two acoustic front-row seats!",
+        "expression": "happy",
+        "endingId": "end_c1_vault",
+        "unlockAchievement": "vip_contact"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_c1_vip",
+        "title": "Honest Ears Club",
+        "subtitle": "Guest-listed for Friday",
+        "summary": "Your genuine feedback cut through industry noise—and Juno actually kept your note in the final chorus.",
+        "speaker": "juno",
+        "expression": "happy",
+        "rarity": "secret",
+        "accentColor": "#C8523B",
+        "quote": "Keeping you in my VIP contacts for real."
+      },
+      {
+        "id": "end_c1_liner",
+        "title": "Chart-Topper Hype",
+        "subtitle": "Energy matched instantly",
+        "summary": "Juno went into her label meeting grinning ear to ear and snuck your initials into the vinyl credits.",
+        "speaker": "juno",
+        "expression": "amused",
+        "rarity": "rare",
+        "accentColor": "#E85D2A",
+        "quote": "Confidence boosted to 1000%."
+      },
+      {
+        "id": "end_c1_vault",
+        "title": "Vault Guardian",
+        "subtitle": "Integrity earned front-row seats",
+        "summary": "Deleting the misdirected link instantly won Juno's deepest trust.",
+        "speaker": "juno",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#2E6F52",
+        "quote": "The rarest person on the internet."
+      }
+    ]
+  },
+  {
+    "id": "sc49_red_carpet_text",
+    "number": 49,
+    "title": "Backstage Panic Check",
+    "category": "celebrity",
+    "collectionId": "vip_secrets",
+    "tagline": "Ten minutes before live cameras roll, Juno texts her stylist emergency to you.",
+    "previewText": "Does the silver jacket scream icon or baked potato?",
+    "previewTime": "19:50",
+    "unreadCount": 2,
+    "isGroup": false,
+    "participants": ["juno"],
+    "primaryCharacter": "juno",
+    "estimatedMinutes": 2,
+    "mood": "bright",
+    "startNodeId": "c2_01",
+    "nodes": [
+      {
+        "id": "c2_01",
+        "speaker": "juno",
+        "text": "SOS. Live cameras in 10 minutes. My publicist says the metallic cape is 'visionary'—I think I look like a glamorous baked potato.",
+        "expression": "worried",
+        "next": "c2_02"
+      },
+      {
+        "id": "c2_02",
+        "speaker": "juno",
+        "text": "You're the only human who won't sugarcoat it. Keep the cape or ditch it?",
+        "expression": "embarrassed",
+        "choices": [
+          { "id": "c2_c1", "text": "Ditch the cape—let the sharp suit and your grin steal the frame", "next": "c2_suit", "tone": "honest" },
+          { "id": "c2_c2", "text": "Keep the cape and own the baked potato lore in interviews", "next": "c2_cape", "tone": "funny" },
+          { "id": "c2_c3", "text": "Suggest pinning the collar high with zero hesitation", "next": "c2_pin", "tone": "calm" }
+        ]
+      },
+      {
+        "id": "c2_suit",
+        "speaker": "juno",
+        "text": "YOU SAVED ME. Every photographer went silent when I stepped out. Calling you my official pre-show oracle!",
+        "expression": "happy",
+        "endingId": "end_c2_icon",
+        "unlockAchievement": "vip_contact"
+      },
+      {
+        "id": "c2_cape",
+        "speaker": "juno",
+        "text": "I joked on live TV about looking like a gourmet foil potato and it's already trending #1. Iconic chaos!",
+        "expression": "amused",
+        "endingId": "end_c2_trend",
+        "unlockAchievement": "vip_contact"
+      },
+      {
+        "id": "c2_pin",
+        "speaker": "juno",
+        "text": "Pinned high, shoulder crisp, cameras blinded. Thank you for rescuing my posture and my life.",
+        "expression": "happy",
+        "endingId": "end_c2_runway",
+        "unlockAchievement": "vip_contact"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_c2_icon",
+        "title": "Minimalist Showstopper",
+        "subtitle": "Best-dressed headline",
+        "summary": "Dropping the foil cape let the clean tailoring shine—and earned a sweet backstage thank-you.",
+        "speaker": "juno",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#C8523B",
+        "quote": "Every photographer went silent."
+      },
+      {
+        "id": "end_c2_trend",
+        "title": "Trending #1 Foil Icon",
+        "subtitle": "Self-deprecation broke the feed",
+        "summary": "Juno's baked-potato joke charmed every viewer and became the funniest red-carpet clip of the year.",
+        "speaker": "juno",
+        "expression": "amused",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "Already trending #1!"
+      },
+      {
+        "id": "end_c2_runway",
+        "title": "Backstage Pin Fix",
+        "subtitle": "One tweak changed the silhouette",
+        "summary": "A tiny wardrobe note turned an awkward cape into an effortless editorial look.",
+        "speaker": "juno",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#364A6B",
+        "quote": "Rescuing my posture and my life."
+      }
+    ]
+  },
+  {
+    "id": "sc50_diner_incognito",
+    "number": 50,
+    "title": "Booth Four Disguise",
+    "category": "celebrity",
+    "collectionId": "vip_secrets",
+    "tagline": "Cam texts from behind the espresso bar: Juno is hiding in the worst sunglasses ever.",
+    "previewText": "She's reading the menu upside down. Be normal.",
+    "previewTime": "16:40",
+    "unreadCount": 2,
+    "isGroup": false,
+    "participants": ["cam", "juno"],
+    "primaryCharacter": "cam",
+    "estimatedMinutes": 2,
+    "mood": "warm",
+    "startNodeId": "c3_01",
+    "nodes": [
+      {
+        "id": "c3_01",
+        "speaker": "cam",
+        "text": "Do NOT look at booth four. Juno is wearing a giant floppy bucket hat and reading the pastry menu upside down.",
+        "expression": "smirk",
+        "next": "c3_02"
+      },
+      {
+        "id": "c3_02",
+        "speaker": "cam",
+        "text": "Two fans at the window just clocked her. How do we help her enjoy one peaceful latte?",
+        "expression": "worried",
+        "choices": [
+          { "id": "c3_c1", "text": "Casual decoy: loudly debate your favorite bagel so people turn away", "next": "c3_decoy", "tone": "funny" },
+          { "id": "c3_c2", "text": "Have Cam slip her a quiet back-patio table key", "next": "c3_patio", "tone": "kind" },
+          { "id": "c3_c3", "text": "Write 'nice hat' on a napkin and let her laugh off the cover", "next": "c3_napkin", "tone": "bold" }
+        ]
+      },
+      {
+        "id": "c3_decoy",
+        "speaker": "juno",
+        "text": "WAIT was that you arguing passionately about sesame vs cinnamon bagels? Genius diversion. Best iced chai of my tour.",
+        "expression": "amused",
+        "endingId": "end_c3_bagel",
+        "unlockAchievement": "vip_contact"
+      },
+      {
+        "id": "c3_patio",
+        "speaker": "cam",
+        "text": "She slipped peacefully into the garden courtyard, sighed like she'd slept a week, and left a $100 tip for our staff jar.",
+        "expression": "happy",
+        "endingId": "end_c3_tip",
+        "unlockAchievement": "vip_contact"
+      },
+      {
+        "id": "c3_napkin",
+        "speaker": "juno",
+        "text": "Okay that napkin broke me laughing. Come sit—first round of croissants is on me.",
+        "expression": "happy",
+        "endingId": "end_c3_booth",
+        "unlockAchievement": "vip_contact"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_c3_bagel",
+        "title": "The Bagel Diversion",
+        "subtitle": "Stealth powered by carbs",
+        "summary": "Your theatrical bagel debate bought Juno twenty peaceful minutes nobody else noticed.",
+        "speaker": "juno",
+        "expression": "amused",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "Best iced chai of my tour."
+      },
+      {
+        "id": "end_c3_tip",
+        "title": "Courtyard Sanctuary",
+        "subtitle": "Kindness rewarded generously",
+        "summary": "Giving a stressed artist quiet breathing room earned heartfelt gratitude and a massive café tip jar bonus.",
+        "speaker": "cam",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#385C66",
+        "quote": "Left a $100 tip for our staff jar."
+      },
+      {
+        "id": "end_c3_booth",
+        "title": "Coffee With a Headliner",
+        "subtitle": "Best napkin note ever",
+        "summary": "Your low-pressure humor cracked her disguise and led to an unforgettable afternoon chat over croissants.",
+        "speaker": "juno",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#C8523B",
+        "quote": "First round of croissants is on me."
+      }
+    ]
+  },
+  {
+    "id": "sc51_popstar_leak",
+    "number": 51,
+    "title": "The Rehearsal Photo Bluff",
+    "category": "celebrity",
+    "collectionId": "vip_secrets",
+    "tagline": "Someone threatens to post Juno's secret acoustic gig unless bribed with pastries.",
+    "previewText": "Six almond croissants or I drop the blurry roof pic.",
+    "previewTime": "18:19",
+    "unreadCount": 2,
+    "isGroup": true,
+    "participants": ["alex", "juno"],
+    "primaryCharacter": "juno",
+    "estimatedMinutes": 2,
+    "mood": "crisp",
+    "startNodeId": "c4_01",
+    "nodes": [
+      {
+        "id": "c4_01",
+        "speaker": "alex",
+        "text": "I have blurry photographic proof Juno is rehearsing on the bakery roof. Ransom: six almond croissants.",
+        "expression": "smirk",
+        "next": "c4_02"
+      },
+      {
+        "id": "c4_02",
+        "speaker": "juno",
+        "text": "He's clearly joking... right? Wait, should I negotiate or call his bluff?",
+        "expression": "amused",
+        "choices": [
+          { "id": "c4_c1", "text": "Counter-offer: two croissants and front-row acoustic access if he deletes it", "next": "c4_deal", "tone": "sly" },
+          { "id": "c4_c2", "text": "Tease Alex: 'Your camera focus is so blurry it looks like Bigfoot playing guitar'", "next": "c4_blur", "tone": "funny" },
+          { "id": "c4_c3", "text": "Protect the privacy seriously—ask Alex cleanly to skip posting until showtime", "next": "c4_respect", "tone": "calm" }
+        ]
+      },
+      {
+        "id": "c4_deal",
+        "speaker": "alex",
+        "text": "Photo erased instantly. Deal of the century. See you at soundcheck!",
+        "expression": "happy",
+        "endingId": "end_c4_deal",
+        "unlockAchievement": "vip_contact"
+      },
+      {
+        "id": "c4_blur",
+        "speaker": "juno",
+        "text": "I'm crying—Bigfoot acoustic tour coming this fall. Alex just deleted it laughing too hard to post.",
+        "expression": "amused",
+        "endingId": "end_c4_bigfoot",
+        "unlockAchievement": "vip_contact"
+      },
+      {
+        "id": "c4_respect",
+        "speaker": "alex",
+        "text": "Fair point, my bad—I was just excited. Deleted it right away. Enjoy the show, Juno!",
+        "expression": "happy",
+        "endingId": "end_c4_clean",
+        "unlockAchievement": "vip_contact"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_c4_deal",
+        "title": "Croissant Hostage Deal",
+        "subtitle": "Everyone left thrilled",
+        "summary": "A playful pastry counter-offer kept the secret intact until the official rooftop reveal.",
+        "speaker": "alex",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#4B6350",
+        "quote": "Deal of the century."
+      },
+      {
+        "id": "end_c4_bigfoot",
+        "title": "Bigfoot Acoustic Tour",
+        "subtitle": "Roast diffused the leak",
+        "summary": "Mocking the terrible camera focus got the whole chat laughing and wiped the leak immediately.",
+        "speaker": "juno",
+        "expression": "amused",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "Bigfoot acoustic tour coming this fall."
+      },
+      {
+        "id": "end_c4_clean",
+        "title": "Respect the Show",
+        "subtitle": "Privacy preserved cleanly",
+        "summary": "A calm nudge reminded Alex why keeping surprises alive makes live music magical.",
+        "speaker": "alex",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#2E6F52",
+        "quote": "Enjoy the show, Juno!"
+      }
+    ]
+  },
+  {
+    "id": "sc52_museum_heist",
+    "number": 52,
+    "title": "The Swapped Canvas",
+    "category": "mystery",
+    "collectionId": "vip_secrets",
+    "tagline": "Nina spotted a 6-minute gap in the gallery night log—the painting wasn't stolen.",
+    "previewText": "Check the timestamp on Frame 14 before calling security.",
+    "previewTime": "22:50",
+    "unreadCount": 3,
+    "isGroup": false,
+    "participants": ["nina", "adrian"],
+    "primaryCharacter": "nina",
+    "estimatedMinutes": 3,
+    "mood": "noir",
+    "startNodeId": "mys1_01",
+    "nodes": [
+      {
+        "id": "mys1_01",
+        "speaker": "nina",
+        "text": "The Harbor Lantern painting wasn't stolen last night. Someone swapped it for an almost identical print—with one tiny missing detail.",
+        "expression": "worried",
+        "next": "mys1_02"
+      },
+      {
+        "id": "mys1_02",
+        "speaker": "system",
+        "type": "evidence",
+        "text": "Security badge log: Maintenance opened Hall C at 02:14 AM and closed it at 02:20 AM. No broken glass.",
+        "evidence": {
+          "title": "Hall C Log Discrepancy",
+          "detail": "Six-minute window matches the curator's restoration loan form—signature missing.",
+          "source": "Gallery Log · 02:14",
+          "isContradiction": true
+        },
+        "choices": [
+          { "id": "mys1_c1", "text": "Point out the restoration form—it was an urgent conservation pull", "next": "mys1_conserv", "tone": "calm" },
+          { "id": "mys1_c2", "text": "Call the night archivist directly to verify before sounding alarms", "next": "mys1_call", "tone": "bold", "kind": "call_answer" },
+          { "id": "mys1_c3", "text": "Inspect the frame corners for fresh putty marks first", "next": "mys1_putty", "tone": "honest" }
+        ]
+      },
+      {
+        "id": "mys1_conserv",
+        "speaker": "nina",
+        "text": "Sharp catch. A humidity pipe started dripping right behind Frame 14. The curator saved the original and hung a placeholder until dawn.",
+        "expression": "happy",
+        "endingId": "end_mys1_solved",
+        "unlockAchievement": "detective"
+      },
+      {
+        "id": "mys1_call",
+        "speaker": "nina",
+        "text": "Just confirmed on the line—emergency leak save, canvas safe in climate vault B! You just spared the entire museum a false heist headline.",
+        "expression": "happy",
+        "endingId": "end_mys1_vault",
+        "unlockAchievement": "detective"
+      },
+      {
+        "id": "mys1_putty",
+        "speaker": "nina",
+        "text": "Fresh brass clips—museum issue only. Wait, there's a note behind the backing: 'Humidity crisis, moved to Vault B!' Case closed cleanly.",
+        "expression": "smirk",
+        "endingId": "end_mys1_note",
+        "unlockAchievement": "detective"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_mys1_solved",
+        "title": "Climate Vault Hero",
+        "subtitle": "Read the log before panicking",
+        "summary": "Connecting the missing restoration signature solved the midnight swap before a single false siren rang.",
+        "speaker": "nina",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#1D6F63",
+        "quote": "Saved the original and hung a placeholder."
+      },
+      {
+        "id": "end_mys1_vault",
+        "title": "Zero False Alarms",
+        "subtitle": "Direct verification wins",
+        "summary": "One calm phone call spared the gallery a PR nightmare—and got you invited to the real restoration reveal.",
+        "speaker": "nina",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#364A6B",
+        "quote": "Spared the entire museum a false heist headline."
+      },
+      {
+        "id": "end_mys1_note",
+        "title": "Behind the Brass Clips",
+        "subtitle": "Forensic eye rewarded",
+        "summary": "Checking the physical backing uncovered the curator's hurried note and confirmed the canvas was never in danger.",
+        "speaker": "nina",
+        "expression": "smirk",
+        "rarity": "secret",
+        "accentColor": "#7C3E5E",
+        "quote": "Humidity crisis, moved to Vault B!"
+      }
+    ]
+  }
+]

@@ -1,0 +1,569 @@
+[
+  {
+    "id": "sc42_silent_elevator",
+    "number": 42,
+    "title": "Waved at the Wrong Person",
+    "category": "awkward_social",
+    "collectionId": "social_chaos",
+    "tagline": "You waved enthusiastically at someone waving at a golden retriever behind you.",
+    "previewText": "I literally just saw you commit to that high-five.",
+    "previewTime": "09:33",
+    "unreadCount": 2,
+    "isGroup": false,
+    "participants": ["elena"],
+    "primaryCharacter": "elena",
+    "estimatedMinutes": 2,
+    "mood": "bright",
+    "startNodeId": "a1_01",
+    "nodes": [
+      {
+        "id": "a1_01",
+        "speaker": "elena",
+        "text": "I witnessed you sprint-wave at the new VP in the lobby. He was waving at a corgi behind your shoulder.",
+        "expression": "amused",
+        "next": "a1_02"
+      },
+      {
+        "id": "a1_02",
+        "speaker": "elena",
+        "text": "Now he's holding the elevator for you. Save your soul in the next ten seconds.",
+        "expression": "smirk",
+        "choices": [
+          { "id": "a1_c1", "text": "Walk straight in and greet the corgi warmly like you planned it", "next": "a1_corgi", "tone": "bold" },
+          { "id": "a1_c2", "text": "Turn the wave into a smooth hair fix and nod professionally", "next": "a1_hair", "tone": "sly" },
+          { "id": "a1_c3", "text": "Take the stairs six flights up and pretend you needed cardio", "next": "a1_stairs", "tone": "funny" }
+        ]
+      },
+      {
+        "id": "a1_corgi",
+        "speaker": "elena",
+        "text": "You actually pulled off a five-minute chat about corgi ears with the VP. He just asked for you on the kickoff deck.",
+        "expression": "happy",
+        "endingId": "end_a1_win"
+      },
+      {
+        "id": "a1_hair",
+        "speaker": "elena",
+        "text": "Zero recovery on earth is smoother than pretending a wave was a stretch. Honestly, Oscar-worthy.",
+        "expression": "amused",
+        "endingId": "end_a1_smooth"
+      },
+      {
+        "id": "a1_stairs",
+        "speaker": "elena",
+        "text": "You arrived sweating at floor 6 holding a lukewarm tea while yelling 'fitness goals!' Everyone believes you 0%, respects you 100%.",
+        "expression": "amused",
+        "endingId": "end_a1_cardio"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_a1_win",
+        "title": "Corgi Networking",
+        "subtitle": "Confidence beat cringe",
+        "summary": "Embracing the awkward moment turned a mortifying lobby wave into a real executive introduction.",
+        "speaker": "elena",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#7C3E5E",
+        "quote": "He just asked for you on the kickoff deck."
+      },
+      {
+        "id": "end_a1_smooth",
+        "title": "The Phantom Stretch",
+        "subtitle": "Salvaged with theatrical calm",
+        "summary": "Nobody proved it wasn't a shoulder stretch—and Elena clapped silently behind her coffee mug.",
+        "speaker": "elena",
+        "expression": "amused",
+        "rarity": "common",
+        "accentColor": "#3F424A",
+        "quote": "Oscar-worthy recovery."
+      },
+      {
+        "id": "end_a1_cardio",
+        "title": "Six Flights of Dignity",
+        "subtitle": "Sweaty, dramatic, victorious",
+        "summary": "Your emergency stair escape became an office legend about absurd dedication to cardio.",
+        "speaker": "elena",
+        "expression": "amused",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "Respects you 100%."
+      }
+    ]
+  },
+  {
+    "id": "sc43_haircut_lie",
+    "number": 43,
+    "title": "Midnight Bangs Verdict",
+    "category": "awkward_social",
+    "collectionId": "social_chaos",
+    "tagline": "Zoe cut her own bangs at 1 AM with kitchen scissors. She wants honesty.",
+    "previewText": "BRUTAL honesty only. No fake nice replies.",
+    "previewTime": "01:17",
+    "unreadCount": 2,
+    "isGroup": false,
+    "participants": ["zoe"],
+    "primaryCharacter": "zoe",
+    "estimatedMinutes": 2,
+    "mood": "warm",
+    "startNodeId": "a2_01",
+    "nodes": [
+      {
+        "id": "a2_01",
+        "speaker": "zoe",
+        "text": "I got inspired at 1 AM with kitchen scissors. Give me BRUTAL honesty—does this look French chic or medieval peasant?",
+        "expression": "worried",
+        "next": "a2_02"
+      },
+      {
+        "id": "a2_02",
+        "speaker": "zoe",
+        "text": "Do not leave me on seen!! My stylist sleeps like a normal human!",
+        "expression": "embarrassed",
+        "choices": [
+          { "id": "a2_c1", "text": "Be lovingly honest: slightly uneven, totally cute with a headband until a trim", "next": "a2_kind", "tone": "kind" },
+          { "id": "a2_c2", "text": "Call it 'indie film festival protagonist energy' and hype her up", "next": "a2_hype", "tone": "bold" },
+          { "id": "a2_c3", "text": "Send the chef's kiss sticker and ask if she cut it blindfolded", "next": "a2_roast", "tone": "funny" }
+        ]
+      },
+      {
+        "id": "a2_kind",
+        "speaker": "zoe",
+        "text": "THANK YOU for not lying. I found two pearl clips and honestly? I kinda love it now. You're the best reality check.",
+        "expression": "happy",
+        "endingId": "end_a2_clips"
+      },
+      {
+        "id": "a2_hype",
+        "speaker": "zoe",
+        "text": "You know what? I DO look like I write poetry in a dimly lit Parisian bakery. Confidence restored!",
+        "expression": "happy",
+        "endingId": "end_a2_paris"
+      },
+      {
+        "id": "a2_roast",
+        "speaker": "zoe",
+        "text": "Okay rude AND hilarious—yes, the bathroom mirror was fogged up! Bringing you apology muffins tomorrow.",
+        "expression": "amused",
+        "endingId": "end_a2_muffins"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_a2_clips",
+        "title": "Pearl Clip Rescue",
+        "subtitle": "Kind honesty saved the night",
+        "summary": "Balanced truth without cruelty gave Zoe a practical fix—and saved her morning meeting.",
+        "speaker": "zoe",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#2E6F52",
+        "quote": "You're the best reality check."
+      },
+      {
+        "id": "end_a2_paris",
+        "title": "Festival Protagonist",
+        "subtitle": "Pure confidence transformation",
+        "summary": "With the right attitude, midnight kitchen-scissor bangs became Zoe's boldest signature look of the year.",
+        "speaker": "zoe",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#B84A39",
+        "quote": "Confidence restored!"
+      },
+      {
+        "id": "end_a2_muffins",
+        "title": "Fogged Mirror Confession",
+        "subtitle": "Roast accepted graciously",
+        "summary": "She cracked up laughing at her own DIY ambition and dropped off warm bakery muffins before noon.",
+        "speaker": "zoe",
+        "expression": "amused",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "The bathroom mirror was fogged up!"
+      }
+    ]
+  },
+  {
+    "id": "sc44_dinner_split",
+    "number": 44,
+    "title": "Even Split Debate",
+    "category": "awkward_social",
+    "collectionId": "social_chaos",
+    "tagline": "One guest ordered three truffle plates—then asked to split the $240 bill equally.",
+    "previewText": "Hey guys! Let's just split evenly so it's simpler :)",
+    "previewTime": "22:08",
+    "unreadCount": 4,
+    "isGroup": true,
+    "participants": ["alex", "nina", "maya"],
+    "primaryCharacter": "nina",
+    "estimatedMinutes": 2,
+    "mood": "crisp",
+    "startNodeId": "a3_01",
+    "nodes": [
+      {
+        "id": "a3_01",
+        "speaker": "alex",
+        "text": "hey team! the bill is $240, let's just split 4 ways ($60 each) so nobody has to do math :)",
+        "expression": "smirk",
+        "next": "a3_02"
+      },
+      {
+        "id": "a3_02",
+        "speaker": "nina",
+        "text": "Alex. You ordered three truffle dishes and two craft mocktails. I had soup and tap water.",
+        "expression": "angry",
+        "choices": [
+          { "id": "a3_c1", "text": "Drop a tiny violin sticker and send itemized math calmly", "next": "a3_math", "tone": "calm" },
+          { "id": "a3_c2", "text": "Roast gently: 'If you cover dessert next week, we'll call it a truffle tax'", "next": "a3_tax", "tone": "funny" },
+          { "id": "a3_c3", "text": "Back up Nina cleanly—pay for what you ordered", "next": "a3_fair", "tone": "honest" }
+        ]
+      },
+      {
+        "id": "a3_math",
+        "speaker": "nina",
+        "text": "Clean, crisp, undeniable. Alex's real total is $118. Justice achieved with zero shouting.",
+        "expression": "smirk",
+        "endingId": "end_a3_receipts"
+      },
+      {
+        "id": "a3_tax",
+        "speaker": "alex",
+        "text": "Okay fine, guilty as charged. Buying artisanal gelato for the entire table Friday to repent for my truffle greed.",
+        "expression": "embarrassed",
+        "endingId": "end_a3_gelato"
+      },
+      {
+        "id": "a3_fair",
+        "speaker": "maya",
+        "text": "Thank you! Itemized splits forever—still friends, zero hidden resentment.",
+        "expression": "happy",
+        "endingId": "end_a3_peace"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_a3_receipts",
+        "title": "Spreadsheet Justice",
+        "subtitle": "Calm arithmetic wins",
+        "summary": "Nobody yelled, nobody overpaid, and Alex silently switched to ordering pasta next time.",
+        "speaker": "nina",
+        "expression": "smirk",
+        "rarity": "rare",
+        "accentColor": "#1D6F63",
+        "quote": "Justice achieved with zero shouting."
+      },
+      {
+        "id": "end_a3_gelato",
+        "title": "The Truffle Tax",
+        "subtitle": "Humor disarmed the tension",
+        "summary": "Alex laughed at getting caught and made it right with a huge Friday gelato run.",
+        "speaker": "alex",
+        "expression": "embarrassed",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "Repent for my truffle greed."
+      },
+      {
+        "id": "end_a3_peace",
+        "title": "Itemized Harmony",
+        "subtitle": "Healthy group chat norms",
+        "summary": "Clear fairness kept dinner nights fun—and ended 'simple math' disputes forever.",
+        "speaker": "maya",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#2E6F52",
+        "quote": "Still friends, zero hidden resentment."
+      }
+    ]
+  },
+  {
+    "id": "sc45_secret_santa_mutiny",
+    "number": 45,
+    "title": "Bonsai Named Gerald",
+    "category": "group_chaos",
+    "collectionId": "social_chaos",
+    "tagline": "Everyone brought $20 socks—except one rebel who gifted a living bonsai.",
+    "previewText": "Who wrapped a miniature tree in aluminum foil?",
+    "previewTime": "19:22",
+    "unreadCount": 5,
+    "isGroup": true,
+    "participants": ["maya", "dev", "alex"],
+    "primaryCharacter": "maya",
+    "estimatedMinutes": 2,
+    "mood": "bright",
+    "startNodeId": "g1_01",
+    "nodes": [
+      {
+        "id": "g1_01",
+        "speaker": "maya",
+        "text": "Rules were SIMPLE: $20 limit, practical gifts. So why is Alex cradling a miniature bonsai named Gerald wearing a tiny scarf?",
+        "expression": "shocked",
+        "next": "g1_02"
+      },
+      {
+        "id": "g1_02",
+        "speaker": "dev",
+        "text": "Wait, Gerald looks thriving. I'm trading my fuzzy socks for Gerald immediately.",
+        "expression": "amused",
+        "choices": [
+          { "id": "g1_c1", "text": "Confess you gifted Gerald and insist he sparks more joy than socks", "next": "g1_confess", "tone": "bold" },
+          { "id": "g1_c2", "text": "Start a joyful White Elephant steal round for Gerald", "next": "g1_steal", "tone": "funny" },
+          { "id": "g1_c3", "text": "Remind everyone Gerald's care card says 'Mist twice weekly, praise daily'", "next": "g1_card", "tone": "calm" }
+        ]
+      },
+      {
+        "id": "g1_confess",
+        "speaker": "alex",
+        "text": "You are my favorite human on earth. Gerald now has a permanent sunny window seat.",
+        "expression": "happy",
+        "endingId": "end_g1_parent",
+        "unlockAchievement": "group_survivor"
+      },
+      {
+        "id": "g1_steal",
+        "speaker": "maya",
+        "text": "I never thought I'd see grown adults passionately bidding over a four-inch elm. Fine—I'm keeping the crown mug, Gerald is Alex's!",
+        "expression": "amused",
+        "endingId": "end_g1_draft",
+        "unlockAchievement": "group_survivor"
+      },
+      {
+        "id": "g1_card",
+        "speaker": "dev",
+        "text": "I wrote down 'praise daily' in my calendar. Gerald is going to outlive all of us.",
+        "expression": "happy",
+        "endingId": "end_g1_thrive",
+        "unlockAchievement": "group_survivor"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_g1_parent",
+        "title": "Gerald's Proud Owner",
+        "subtitle": "Out-gifted the entire room",
+        "summary": "Forget socks—your tiny scarf-wearing tree instantly became the highlight of the whole holiday party.",
+        "speaker": "alex",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#2E6F52",
+        "quote": "A permanent sunny window seat."
+      },
+      {
+        "id": "end_g1_draft",
+        "title": "The Bonsai Draft",
+        "subtitle": "Peak group chat chaos",
+        "summary": "Your steal rule turned a sleepy gift swap into the most competitive twenty minutes of the year.",
+        "speaker": "maya",
+        "expression": "amused",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "Adults passionately bidding over a four-inch elm."
+      },
+      {
+        "id": "end_g1_thrive",
+        "title": "Mist Twice Weekly",
+        "subtitle": "Wholesome victory",
+        "summary": "Everyone shared care tips and promised monthly photo check-ins of Gerald's growth.",
+        "speaker": "dev",
+        "expression": "happy",
+        "rarity": "common",
+        "accentColor": "#3B6E5C",
+        "quote": "Gerald is going to outlive all of us."
+      }
+    ]
+  },
+  {
+    "id": "sc46_vacation_spreadsheet",
+    "number": 46,
+    "title": "Pancake Spreadsheet War",
+    "category": "group_chaos",
+    "collectionId": "social_chaos",
+    "tagline": "A cabin weekend chat nearly collapsed over one color-coded breakfast tab.",
+    "previewText": "Who put blueberry pancakes under 'High-Risk Logistics'?",
+    "previewTime": "20:14",
+    "unreadCount": 6,
+    "isGroup": true,
+    "participants": ["elena", "zoe", "ryan"],
+    "primaryCharacter": "elena",
+    "estimatedMinutes": 2,
+    "mood": "bright",
+    "startNodeId": "g2_01",
+    "nodes": [
+      {
+        "id": "g2_01",
+        "speaker": "elena",
+        "text": "I color-coded the cabin weekend sheet so nobody forgets maple syrup. Why did Zoe replace my formula with a GIF of a dancing waffle?",
+        "expression": "angry",
+        "next": "g2_02"
+      },
+      {
+        "id": "g2_02",
+        "speaker": "zoe",
+        "text": "Because vacations aren't quarterly audits!! Ryan, back me up!",
+        "expression": "shocked",
+        "choices": [
+          { "id": "g2_c1", "text": "Merge the styles: Elena keeps the grocery list, Zoe picks the fun playlist", "next": "g2_merge", "tone": "calm" },
+          { "id": "g2_c2", "text": "Vote silently for chaos: add a column called 'Emergency Marshmallows'", "next": "g2_chaos", "tone": "funny" },
+          { "id": "g2_c3", "text": "Volunteer to cook brunch so everyone stops fighting", "next": "g2_cook", "tone": "kind" }
+        ]
+      },
+      {
+        "id": "g2_merge",
+        "speaker": "elena",
+        "text": "Structured logistics plus wild vibes? Fine. Best compromise of the year.",
+        "expression": "smirk",
+        "endingId": "end_g2_balance",
+        "unlockAchievement": "group_survivor"
+      },
+      {
+        "id": "g2_chaos",
+        "speaker": "ryan",
+        "text": "I just added 'Midnight Board Game Alliance.' Elena is secretly laughing—she highlighted it gold.",
+        "expression": "amused",
+        "endingId": "end_g2_gold",
+        "unlockAchievement": "group_survivor"
+      },
+      {
+        "id": "g2_cook",
+        "speaker": "zoe",
+        "text": "Wait, you're flipping blueberry pancakes Saturday morning? Sheet deleted! We worship you!",
+        "expression": "happy",
+        "endingId": "end_g2_chef",
+        "unlockAchievement": "group_survivor"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_g2_balance",
+        "title": "Optimal Cabin Vibes",
+        "subtitle": "Everyone wins their lane",
+        "summary": "Elena's checklists kept the pantry stocked while Zoe's playlist kept everyone dancing.",
+        "speaker": "elena",
+        "expression": "smirk",
+        "rarity": "common",
+        "accentColor": "#2E6F52",
+        "quote": "Structured logistics plus wild vibes."
+      },
+      {
+        "id": "end_g2_gold",
+        "title": "Gold-Highlighted Chaos",
+        "subtitle": "Even the planner cracked",
+        "summary": "The absurd spreadsheet tab turned into a hilarious inside joke that defined the whole trip.",
+        "speaker": "ryan",
+        "expression": "amused",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "She highlighted it gold."
+      },
+      {
+        "id": "end_g2_chef",
+        "title": "Pancake Peacemaker",
+        "subtitle": "Breakfast ended the war",
+        "summary": "Offering to handle the griddle instantly ended 40 messages of bickering.",
+        "speaker": "zoe",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#B84A39",
+        "quote": "Sheet deleted! We worship you!"
+      }
+    ]
+  },
+  {
+    "id": "sc47_noise_complaint",
+    "number": 47,
+    "title": "The 11:42 PM Trumpet",
+    "category": "group_chaos",
+    "collectionId": "social_chaos",
+    "tagline": "Every night at 11:42 PM, someone in the building plays exactly ONE trumpet note.",
+    "previewText": "Floor 4 is NOT responsible for the single jazz honk.",
+    "previewTime": "23:45",
+    "unreadCount": 5,
+    "isGroup": true,
+    "participants": ["cam", "adrian", "ryan"],
+    "primaryCharacter": "ryan",
+    "estimatedMinutes": 2,
+    "mood": "eerie",
+    "startNodeId": "g3_01",
+    "nodes": [
+      {
+        "id": "g3_01",
+        "speaker": "adrian",
+        "text": "Third night in a row. 11:42 PM sharp. One confident brass B-flat, then total silence.",
+        "expression": "confused",
+        "next": "g3_02"
+      },
+      {
+        "id": "g3_02",
+        "speaker": "cam",
+        "text": "As an observer of chaos, I respect the discipline. Ryan, suspiciously quiet tonight?",
+        "expression": "smirk",
+        "choices": [
+          { "id": "g3_c1", "text": "Play detective: notice Ryan is an audio producer with suspiciously clean timing", "next": "g3_solve", "tone": "bold" },
+          { "id": "g3_c2", "text": "Request a full melody instead of a dramatic solo note", "next": "g3_song", "tone": "funny" },
+          { "id": "g3_c3", "text": "Suggest everyone clap softly at 11:43 PM to celebrate the ritual", "next": "g3_clap", "tone": "kind" }
+        ]
+      },
+      {
+        "id": "g3_solve",
+        "speaker": "ryan",
+        "text": "Busted! I was testing a vintage brass sample before my morning bounce—thought my headphones were plugged in!",
+        "expression": "embarrassed",
+        "endingId": "end_g3_busted",
+        "unlockAchievement": "group_survivor"
+      },
+      {
+        "id": "g3_song",
+        "speaker": "ryan",
+        "text": "Okay fine, it was my studio speaker misfiring! Tomorrow at 7 PM I owe the courtyard a real three-song acoustic set.",
+        "expression": "happy",
+        "endingId": "end_g3_concert",
+        "unlockAchievement": "group_survivor"
+      },
+      {
+        "id": "g3_clap",
+        "speaker": "ryan",
+        "text": "I'm mortified—that was my speaker glitch! Though hearing three neighbors applaud my accidental jazz note just made my week.",
+        "expression": "amused",
+        "endingId": "end_g3_encore",
+        "unlockAchievement": "group_survivor"
+      }
+    ],
+    "endings": [
+      {
+        "id": "end_g3_busted",
+        "title": "Headphones Unplugged",
+        "subtitle": "Mystery solved in two texts",
+        "summary": "Your sharp catch uncovered Ryan's accidental midnight sound-check—no angry eviction notices needed.",
+        "speaker": "ryan",
+        "expression": "embarrassed",
+        "rarity": "common",
+        "accentColor": "#3A5F80",
+        "quote": "Thought my headphones were plugged in!"
+      },
+      {
+        "id": "end_g3_concert",
+        "title": "Courtyard Jazz Night",
+        "subtitle": "Turned a complaint into a show",
+        "summary": "Ryan made up for the midnight honk with a real golden-hour acoustic set the whole building loved.",
+        "speaker": "ryan",
+        "expression": "happy",
+        "rarity": "rare",
+        "accentColor": "#2E6F52",
+        "quote": "A real three-song acoustic set."
+      },
+      {
+        "id": "end_g3_encore",
+        "title": "Standing Ovation at 11:43",
+        "subtitle": "Neighborhood harmony",
+        "summary": "Turning a mystery nuisance into playful applause bonded three apartments instantly.",
+        "speaker": "ryan",
+        "expression": "amused",
+        "rarity": "chaos",
+        "accentColor": "#E85D2A",
+        "quote": "Applaud my accidental jazz note."
+      }
+    ]
+  }
+]
