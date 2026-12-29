@@ -3,11 +3,11 @@
 A commercial-style HTML5 branching chat simulation game built for Playgama and mobile/desktop web browsers. Players jump straight into **57 original scenarios** across **12 story categories**, where every reply shifts relationships, triggers cross-episode memory, and unlocks one of **196 distinct endings**.
 
 ## Life journey — primary campaign
-Choose Asha or Arjun and grow up in a fictional Andhra Pradesh village across four connected chapters. Eight illustrated recurring characters remember life decisions. The six village outcomes determine the next direction of your education. Town, career and family seasons are future work; the older standalone library remains available.
+Choose Mia, Leo, Asha or Arjun and grow up in a fictional village with a culturally distinctive setting across four connected chapters. Eight illustrated recurring characters remember life decisions. The six village outcomes determine the next direction of your education. Town, career and family seasons are future work; the older standalone library remains available.
 
 ## Highlights
 
-- **57 Unique Playable Scenarios** (**653 authored dialogue nodes**, **352 player choices**, **196 endings**):
+- **57 Unique Playable Scenarios** (**655 authored dialogue nodes**, **354 player choices**, **196 endings**):
   - **20 deep core episodes** (`src/data/episodes/`) with cross-episode memory flags (**43 unique flags**)
   - **33 structured JSON scenarios and 2 original case files** (`src/data/scenarios/*.json`) easily extendable without touching UI code
 - **All 12 Story Categories** (4–5 unique scenarios each): Workplace Comedy, Relationship Drama, Stranger Texts, Funny Misunderstandings, School & College, Friendship & Betrayal, Family Conversations, Mystery Investigations, Awkward Social, Celebrity Encounters, Group Chat Chaos, and Unexpected Secrets.
@@ -42,3 +42,5 @@ An upload-ready archive is packaged at `inbox-choose-your-chaos-playgama.zip` (`
 
 ## Quality update
 The Midnight Relay adds two optional timeline-ordering investigations and a connected story arc. Save backups are available in Settings; valid platform storage can supplement local storage. CI validates the graph and engine, builds a production bundle and exercises browser gameplay. Publishing approval and real-player retention require separate measurement.
+
+See [international release strategy](docs/GLOBAL_AUDIENCE.md) for market priorities and localization gates.

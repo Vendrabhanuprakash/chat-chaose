@@ -72,13 +72,13 @@ try {
     await page.getByRole('button',{name:'Begin your life'}).first().click();
     await page.getByRole('button',{name:'Toggle instant message mode'}).click();
     const pick=async(name)=>{await page.getByRole('button',{name}).click();};
-    await pick(/I am Asha/);
+    await pick(viewport.width===390?/I am Mia/:/I am Leo/);
     if(viewport.width===390){
-      await pick(/Help Savitri auntie/);
+      await pick(/Help our neighbour Savitri/);
       await pick(/Sit with us/);
       await pick(/Ask Kiran to help us/);
       await pick(/Write a letter/);
-      await pick(/Help Amma organize/);
+      await pick(/Help Mom organize/);
       await page.getByRole('button',{name:/Accept the town offer and ask Yusuf/}).waitFor();
       await page.screenshot({path:`screenshots/life-decision-${viewport.width}.png`});
       await pick(/Accept the town offer and ask Yusuf/);

@@ -563,7 +563,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
   const typingChar = typingSpeaker ? CHARACTERS[typingSpeaker] : null;
   const isVillage=episode.id==='ep57_village_roots';
   const villageChapter=isVillage?getVillageChapter(progress):1;
-  const playerName=progress.flags.includes('v_asha')?'Asha':progress.flags.includes('v_arjun')?'Arjun':null;
+  const playerName=progress.flags.includes('v_mia')?'Mia':progress.flags.includes('v_leo')?'Leo':progress.flags.includes('v_asha')?'Asha':progress.flags.includes('v_arjun')?'Arjun':null;
   const isHintUnlocked =
     currentNode?.hintText &&
     hintsUnlockedForNodes.includes(`${episode.id}:${currentNode.id}`);

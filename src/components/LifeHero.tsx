@@ -5,7 +5,7 @@ import type { Episode, EpisodeProgress } from '../engine/types';
 import { Avatar } from './Avatar';
 
 export const VILLAGE_CAST = ['v_tara','v_yusuf','v_kiran','v_lakshmi','v_meera','v_ramesh','v_ammaji','v_savitri'];
-export const VILLAGE_CHAPTERS = ['A village childhood','The science fair','The monsoon','The festival of lights'];
+export const VILLAGE_CHAPTERS = ['A village childhood','The science fair','The great storm','The festival of lights'];
 export function getVillageChapter(progress?: EpisodeProgress) {
   const last=progress?.history.filter(e=>e.speaker==='system'&&e.text.startsWith('Chapter ')).at(-1);
   const n=last ? Number(last.text.match(/^Chapter (\d)/)?.[1]) : 1;
@@ -36,6 +36,6 @@ export function LifeJourney({progress}:{progress?:EpisodeProgress}) {
 }
 export function VillageCastPreview({onOpen}:{onOpen:()=>void}) {
   return <div className="life-cast-preview"><div className="life-journey-heading"><h2>People in your life</h2><button type="button" className="life-text-link" onClick={onOpen}>Meet them <ArrowUpRight size={15}/></button></div>
-    <div className="life-portraits">{VILLAGE_CAST.map((id,i)=><div key={id} className="life-portrait"><Avatar characterId={id} size="lg"/><span>{['Tara','Yusuf','Kiran','Teacher','Amma','Father','Ammamma','Savitri'][i]}</span></div>)}</div>
+    <div className="life-portraits">{VILLAGE_CAST.map((id,i)=><div key={id} className="life-portrait"><Avatar characterId={id} size="lg"/><span>{['Tara','Yusuf','Kiran','Teacher','Mom','Dad','Grandma','Savitri'][i]}</span></div>)}</div>
   </div>;
 }
