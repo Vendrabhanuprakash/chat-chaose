@@ -50,6 +50,7 @@ import { ImageAttachmentCard, VoiceNoteCard } from './AttachmentCard';
 import { StickerCard } from './StickerCard';
 import { EndingCard } from './EndingCard';
 import { OrderingPuzzle } from './OrderingPuzzle';
+import { getVillageChapter, VILLAGE_CHAPTERS } from './LifeHero';
 
 interface ChatViewProps {
   episode: Episode;
@@ -560,6 +561,9 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
   const primaryChar = CHARACTERS[episode.primaryCharacter] ?? CHARACTERS.unknown;
   const typingChar = typingSpeaker ? CHARACTERS[typingSpeaker] : null;
+  const isVillage=episode.id==='ep57_village_roots';
+  const villageChapter=isVillage?getVillageChapter(progress):1;
+  const playerName=progress.flags.includes('v_asha')?'Asha':progress.flags.includes('v_arjun')?'Arjun':null;
   const isHintUnlocked =
     currentNode?.hintText &&
     hintsUnlockedForNodes.includes(`${episode.id}:${currentNode.id}`);
@@ -614,9 +618,9 @@ export const ChatView: React.FC<ChatViewProps> = ({
   }
 
   return (
-    <div className="flex flex-col h-full bg-[var(--chat-bg)]">
+    <div className={`life-chat flex flex-col h-full bg-[var(--chat-bg)] ${isVillage?'life-village-chat':''}`} data-chapter={isVillage?villageChapter:undefined}>
       {/* Compact Messaging Header */}
-      <header className="safe-top shrink-0 h-14 px-3 sm:px-5 bg-[var(--bg-surface)] border-b border-[var(--border-hairline)] flex items-center justify-between gap-2 z-20">
+      <header className="life-chat-header safe-top shrink-0 px-3 sm:px-5 bg-[var(--bg-surface)] border-b border-[var(--border-hairline)] flex items-center justify-between gap-2 z-20">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
@@ -648,7 +652,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-0.5 shrink-0">
+        <div className="life-chat-controls flex items-center gap-0.5 shrink-0">
           {progress.checkpoints.length > 0 && (
             <button
               type="button"
@@ -694,6 +698,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
         </div>
       </header>
 
+      {isVillage&&<div className="life-chapter-bar" aria-label={`Chapter ${villageChapter} of 4: ${VILLAGE_CHAPTERS[villageChapter-1]}`}><div><span>{playerName??'Your life'} · Age {[11,13,15,16][villageChapter-1]}</span><strong>{VILLAGE_CHAPTERS[villageChapter-1]}</strong></div><div className="life-chapter-dots" aria-hidden="true">{VILLAGE_CHAPTERS.map((_,i)=><i key={i} className={i<villageChapter?'active':''}/>)}</div></div>}
       <div className="cc-thread-tools">
         <div className="min-w-0 truncate text-xs text-[var(--text-secondary)]">
           <span className="font-semibold text-[var(--text-primary)]">{progress.history.filter((entry) => entry.choiceId).length} replies</span> · {progress.unlockedEndingIds.length}/{episode.endings.length} endings
@@ -883,6 +888,9 @@ export const ChatView: React.FC<ChatViewProps> = ({
               );
             }
 
+            if (isVillage && entry.speaker==='system' && entry.text.startsWith('Chapter ')) {
+              return <div key={`${entry.nodeId}_${idx}`} className="life-chapter-scene"><img src="./village/village-hero.webp" alt="" loading="lazy"/><div><span>Life story</span><h2>{entry.text.replace(/Chapter \d · /,'')}</h2></div></div>;
+            }
             if (entry.type === 'system' || entry.speaker === 'system') {
               return (
                 <div key={`${entry.nodeId}_${idx}`} className="py-1.5 text-center">
@@ -943,7 +951,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                   )}
 
                   <div
-                    className={`relative rounded-2xl px-3.5 py-2.5 shadow-[0_1px_1px_rgba(0,0,0,0.04)] ${
+                    className={`life-bubble relative rounded-2xl px-3.5 py-2.5 shadow-[0_1px_1px_rgba(0,0,0,0.04)] ${
                       isPlayer
                         ? 'bg-[var(--bg-bubble-out)] text-[var(--text-bubble-out)] rounded-br-md'
                         : 'bg-[var(--bg-bubble-in)] text-[var(--text-bubble-in)] rounded-bl-md border border-[var(--border-hairline)]'
@@ -1027,7 +1035,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
             <div className="space-y-2 animate-screen-fade">
               <div className="flex items-center justify-between gap-2 px-1">
                 <span className="text-[11px] font-medium text-[var(--text-muted)]">
-                  Choose your reply
+                  {isVillage?'What will you do?':'Choose your reply'}
                 </span>
                 {currentNode?.hintText && (
                   <button
@@ -1077,7 +1085,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                       type="button"
                       onClick={() => handleSelectChoice(choice)}
                       disabled={showCaseFile || showCheckpoints}
-                      className="group cc-reply min-h-[48px] w-full text-left px-4 py-2.5 rounded-2xl bg-[var(--bg-surface-muted)] hover:bg-[var(--accent)] hover:text-white text-[var(--text-primary)] text-sm font-medium transition-all active:scale-[0.985] flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                      className="group cc-reply life-choice min-h-[48px] w-full text-left px-4 py-2.5 rounded-2xl bg-[var(--bg-surface-muted)] hover:bg-[var(--accent)] hover:text-white text-[var(--text-primary)] text-sm font-medium transition-all active:scale-[0.985] flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                     >
                       <span className="w-6 h-6 rounded-md bg-black/5 dark:bg-white/10 group-hover:bg-white/20 text-[11px] font-mono tabular-nums flex items-center justify-center shrink-0 text-[var(--text-muted)] group-hover:text-white">
                         {KindIcon ? <KindIcon className="w-3.5 h-3.5" /> : idx + 1}

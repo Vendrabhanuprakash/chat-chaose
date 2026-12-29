@@ -55,8 +55,8 @@ export const EndingCard: React.FC<EndingCardProps> = ({
     <div className="w-full h-full overflow-y-auto thin-scroll p-4 sm:p-8 flex flex-col items-center">
       <div className="w-full max-w-lg animate-screen-fade my-auto space-y-5 pb-6">
         {/* Main Ending Presentation */}
-        <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] overflow-hidden shadow-sm">
-          <div className="h-2 w-full" style={{ backgroundColor: ending.accentColor }} />
+        <div className="life-ending-card rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] overflow-hidden shadow-sm">
+          {episode.id==='ep57_village_roots'?<div className="life-ending-landscape"><img src="./village/village-hero.webp" alt="The village at golden hour"/><span>Village years · Chapter complete</span></div>:<div className="h-2 w-full" style={{ backgroundColor: ending.accentColor }} /> }
           <div className="p-6 sm:p-8 flex flex-col items-center text-center space-y-4">
             <Avatar
               characterId={ending.speaker}
@@ -151,7 +151,7 @@ export const EndingCard: React.FC<EndingCardProps> = ({
                   onClick={onNextEpisode}
                   className="min-h-[46px] px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
                 >
-                  <span>{episode.id==='ep54_gallery_switch'?'Continue story arc':'Next Story'}</span>
+                  <span>{episode.id==='ep54_gallery_switch'?'Continue story arc':episode.id==='ep57_village_roots'?'More standalone stories':'Next Story'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               )}

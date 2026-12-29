@@ -17,6 +17,7 @@ import { ALL_EPISODES, CATEGORY_META, CATEGORY_ORDER } from '../data/episodes';
 import { CategoryId, CollectionId, DailyChallenge, Episode, SaveData } from '../engine/types';
 import { getEpisodeStatusText, getTotalCompletedEpisodes } from '../engine/engine';
 import { Avatar, GroupAvatar } from './Avatar';
+import { LifeHero, VillageCastPreview } from './LifeHero';
 
 export type NavTab = 'inbox' | 'endings' | 'cast' | 'settings';
 
@@ -87,16 +88,16 @@ export const InboxView: React.FC<InboxViewProps> = ({
   }, [category, collection, query, status, save.episodes]);
 
   return (
-    <div className="flex flex-col h-full bg-[var(--bg-surface)] border-r border-[var(--border-hairline)]">
+    <div className="life-inbox flex flex-col h-full bg-[var(--bg-surface)] border-r border-[var(--border-hairline)]">
       {/* Clean Top Bar (Brand Wordmark Only) */}
-      <header className="safe-top shrink-0 h-14 px-4 flex items-center justify-between gap-4 border-b border-[var(--border-hairline)]">
+      <header className="life-top safe-top shrink-0 px-4 flex items-center justify-between gap-4 border-b border-[var(--border-hairline)]">
         <button
           type="button"
           onClick={() => onChangeTab('inbox')}
           className="text-xl font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          INBOX
+          <span className="life-wordmark">INBOX<span>.</span></span><span className="life-wordmark-sub">Interactive life stories</span>
         </button>
         <div className="text-xs text-[var(--text-muted)] font-mono tabular-nums whitespace-nowrap shrink-0">
           {unlockedEndingsCount}/{totalEndingsCount} endings
@@ -106,8 +107,10 @@ export const InboxView: React.FC<InboxViewProps> = ({
       {/* Scrollable Inbox Body */}
       <div className="flex-1 min-h-0 overflow-y-auto thin-scroll">
         <div className="p-3.5 space-y-3">
+          <LifeHero compact progress={save.episodes.ep57_village_roots} onOpen={onSelectEpisode} />
+          <div className="lg:hidden"><VillageCastPreview onOpen={()=>onChangeTab('cast')}/></div>
           {/* Continue Active Thread */}
-          {continueEpisode && (
+          {continueEpisode && continueEpisode.id!=='ep57_village_roots' && (
             <button
               type="button"
               onClick={() => onSelectEpisode(continueEpisode)}
@@ -131,12 +134,13 @@ export const InboxView: React.FC<InboxViewProps> = ({
           )}
 
           {/* Give the player an immediate, meaningful route into a story. */}
+          <div className="life-browse-heading"><h2>Other stories</h2><span>Standalone chats</span></div>
           <div className="cc-discover">
             <div className="flex items-start gap-3">
               <div className="cc-discover-icon"><Sparkles className="w-6 h-6" aria-hidden="true" /></div>
               <div className="min-w-0 flex-1">
-                <h1 className="text-lg font-bold leading-tight">Every reply changes the story.</h1>
-                <p className="text-xs opacity-85 mt-1">{quickPool.length ? `${quickPool.length} unread stories. One reply changes everything.` : 'Your inbox is full of paths to replay.'}</p>
+                <h2 className="text-base font-bold leading-tight">A different story every time.</h2>
+                <p className="text-xs opacity-85 mt-1">{quickPool.length ? `${quickPool.length} unread conversations.` : 'Your inbox is full of paths to replay.'}</p>
               </div>
             </div>
             {completedEpisodes === 0 && !continueEpisode && starter && <button type="button" className="cc-quick-start" onClick={() => onSelectEpisode(starter)}><Play className="w-4 h-4" /> Start your first story <ChevronRight className="w-4 h-4 ml-auto" /></button>}
@@ -268,7 +272,7 @@ export const InboxView: React.FC<InboxViewProps> = ({
                 key={ep.id}
                 type="button"
                 onClick={() => onSelectEpisode(ep)}
-                className={`w-full px-4 py-3 text-left flex items-center gap-3 transition-colors ${
+                className={`life-inbox-row w-full px-4 py-3 text-left flex items-center gap-3 transition-colors ${
                   isSelected
                     ? 'bg-[var(--accent-soft)]'
                     : 'hover:bg-[var(--bg-surface-muted)]/70'
@@ -333,13 +337,13 @@ export const InboxView: React.FC<InboxViewProps> = ({
       {/* Bottom Tab Navigation (Natural Thumb Zone) */}
       <nav
         aria-label="Primary sections"
-        className="safe-bottom shrink-0 h-16 grid grid-cols-4 bg-[var(--bg-surface)] border-t border-[var(--border-hairline)]"
+        className="life-nav safe-bottom shrink-0 grid grid-cols-4 bg-[var(--bg-surface)] border-t border-[var(--border-hairline)]"
       >
         {(
           [
-            { id: 'inbox', label: 'Inbox', icon: MessageSquare },
+            { id: 'inbox', label: 'Stories', icon: MessageSquare },
             { id: 'endings', label: 'Endings', icon: BookOpen },
-            { id: 'cast', label: 'Cast', icon: Users },
+            { id: 'cast', label: 'People', icon: Users },
             { id: 'settings', label: 'Settings', icon: Settings },
           ] as const
         ).map(({ id, label, icon: Icon }) => {

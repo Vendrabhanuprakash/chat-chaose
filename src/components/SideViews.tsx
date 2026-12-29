@@ -7,6 +7,7 @@ import { GameSettings, RelationshipStat, SaveData, ThemeId } from '../engine/typ
 import { getTotalCompletedEpisodes, getTotalUnlockedEndings } from '../engine/engine';
 import { playgama } from '../engine/playgama';
 import { Avatar } from './Avatar';
+import { VILLAGE_CAST } from './LifeHero';
 
 interface SharedBackProps {
   onBack?: () => void;
@@ -189,10 +190,10 @@ export const CastProfilesView: React.FC<
       <div className="flex-1 min-h-0 overflow-y-auto thin-scroll p-4 sm:p-6">
         <div className="max-w-3xl mx-auto space-y-4 pb-8">
           <p className="text-sm text-[var(--text-secondary)]">
-            Every character in INBOX: Choose Your Chaos is a fictional adult with their own texting voice and memory of your past decisions.
+            Meet the fictional people in the village and our standalone stories. Their personalities and memories influence how your conversations unfold.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            {MAIN_CAST_IDS.map((id) => {
+            {[...VILLAGE_CAST,...MAIN_CAST_IDS].map((id) => {
               const char = CHARACTERS[id];
               const stats = relationships[id] ?? char.defaultStats;
               return (

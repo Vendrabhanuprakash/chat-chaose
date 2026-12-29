@@ -2,6 +2,7 @@ import { CategoryId, CollectionId, DailyChallenge, Episode } from '../../engine/
 import { ACT_PACKS_A } from './act_packs_a';
 import { ACT_PACKS_B } from './act_packs_b';
 import { COMEDY_EPISODES } from './comedy';
+import { VILLAGE_EPISODE } from './village';
 import { RELAY_EPISODE } from './relay';
 import { CASE_FILE_EPISODES } from './case_files';
 import { DRAMA_EPISODES } from './drama';
@@ -60,7 +61,7 @@ const JSON_SCENARIOS: Episode[] = [
   collectionId: ep.collectionId ?? COLLECTION_BY_CATEGORY[ep.category],
 }));
 
-export const ALL_EPISODES: Episode[] = [...EXPANDED_CORE, ...JSON_SCENARIOS, ...CASE_FILE_EPISODES, RELAY_EPISODE].sort(
+export const ALL_EPISODES: Episode[] = [...EXPANDED_CORE, ...JSON_SCENARIOS, ...CASE_FILE_EPISODES, RELAY_EPISODE, VILLAGE_EPISODE].sort(
   (a, b) => a.number - b.number
 );
 

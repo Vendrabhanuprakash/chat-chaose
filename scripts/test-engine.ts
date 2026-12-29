@@ -336,4 +336,28 @@ test('Save normalization and backup reject malformed progress without losing val
   assert.ok(parseSaveBackup(JSON.stringify(cleaned),initial));
 });
 
+test('Village life branches preserve real decisions: every ending is state-reachable',()=>{
+  const ep=ALL_EPISODES.find(e=>e.id==='ep57_village_roots')!;
+  const relationships=buildInitialRelationships();
+  const visited=new Set<string>(), endings=new Set<string>();
+  const walk=(id:string,flags:string[])=>{
+    const n=getNodeById(ep,id)!;
+    const nextFlags=appendUniqueFlags(flags,n.setFlags);
+    const key=id+':'+[...nextFlags].sort().join(',');
+    if(visited.has(key))return;
+    visited.add(key);
+    if(n.endingId){endings.add(n.endingId);return;}
+    const choices=getAvailableChoices(n,nextFlags,[],relationships);
+    if(n.choices?.length){assert.ok(choices.length);for(const ch of choices)walk(ch.next,appendUniqueFlags(nextFlags,ch.setFlags));}
+    else {const next=resolveNextNodeId(n,nextFlags,[],relationships);assert.ok(next);walk(next,nextFlags);}
+  };
+  walk(ep.startNodeId,[]);
+  assert.equal(endings.size,ep.endings.length);
+  assert.equal(ep.participants.length,8);
+  assert.equal(resolveNextNodeId(getNodeById(ep,'v40')!,['v_letter'],[],relationships),'v41');
+  assert.equal(resolveNextNodeId(getNodeById(ep,'v40')!,[],[],relationships),'v43');
+  const final=getNodeById(ep,'v50')!;
+  assert.ok(!getAvailableChoices(final,[],[],relationships).some(c=>c.id==='v_town_alone'));
+  assert.ok(getAvailableChoices(final,['v_admitted'],[],relationships).some(c=>c.id==='v_town_alone'));
+});
 console.log(`\nALL ${passed} AUTOMATED TEST SUITES PASSED.`);

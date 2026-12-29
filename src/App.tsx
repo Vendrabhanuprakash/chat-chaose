@@ -307,12 +307,12 @@ export default function App() {
 
   return (
     <div
-      className="w-full h-dvh overflow-hidden flex bg-[var(--bg-canvas)] text-[var(--text-primary)]"
+      className="life-shell w-full h-dvh overflow-hidden flex bg-[var(--bg-canvas)] text-[var(--text-primary)]"
       onPointerDown={() => soundEngine.unlock()}
     >
       {/* Left Rail: Inbox List (Full width on mobile when viewing inbox, fixed 360px on desktop) */}
       <aside
-        className={`w-full lg:w-[370px] xl:w-[390px] shrink-0 h-full ${
+        className={`w-full lg:w-[340px] xl:w-[360px] shrink-0 h-full ${
           mobileShowPane ? 'hidden lg:block' : 'block'
         }`}
       >
@@ -402,6 +402,8 @@ export default function App() {
             unlockedEndingsCount={unlockedEndingsCount}
             completedEpisodesCount={completedEpisodesCount}
             onStartEpisode={handleSelectEpisode}
+            onOpenCast={()=>handleChangeTab('cast')}
+            villageProgress={save.episodes.ep57_village_roots}
           />
         )}
       </main>
